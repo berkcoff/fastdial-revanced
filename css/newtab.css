@@ -600,3 +600,10 @@ body {
 .back-button{border:1px solid rgba(139,106,200,.14);border-radius:16px;box-shadow:var(--fd-shadow)}.back-button:hover{border-color:rgba(139,106,200,.38);box-shadow:var(--fd-shadow-hover)}.back-button svg{fill:var(--fd-purple-600)}.back-button span{color:#443653}
 @media(max-width:768px){.header{gap:14px;padding:16px 18px}.search-container{width:100%;max-width:none;margin:0}.main-content{padding:22px 18px 34px}.bookmarks-grid{gap:14px}}
 @media(prefers-reduced-motion:reduce){.bookmark-item,.controls button,#searchBox,.back-button{transition:none}.bookmark-item:hover,.back-button:hover{transform:none}}
+/* Configured title panel height: preserve the original tile/folder layout. */
+.bookmark-info {
+    height: var(--fd-title-height, 48px);
+    min-height: var(--fd-title-height, 48px);
+    box-sizing: border-box;
+    overflow: hidden;
+}
