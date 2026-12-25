@@ -31,11 +31,11 @@ class FastDialService {
   }
   
   async init() {
-    console.log('Fast Dial Service Worker starting...');
+    console.log('FastDial Revanced service worker starting...');
     await this.initSettings();
     await this.initRootFolder();
     await this.setupContextMenu();
-    console.log('Fast Dial Service Worker initialized');
+    console.log('FastDial Revanced service worker initialized');
   }
   
   async initSettings() {
@@ -111,7 +111,7 @@ class FastDialService {
       await chrome.storage.local.set({ rootFolderId: this.rootFolderId });
       await this.createDefaultBookmarks();
     } catch (error) {
-      console.error('Failed to create Fast Dial folder:', error);
+      console.error('Failed to create FastDial Revanced folder:', error);
     }
   }
 
@@ -289,7 +289,7 @@ class FastDialService {
     chrome.runtime.onInstalled.addListener(() => {
       chrome.contextMenus.create({
         id: 'fastdial-options',
-        title: 'Р В РЎСљР В Р’В°Р РЋР С“Р РЋРІР‚С™Р РЋР вЂљР В РЎвЂўР В РІвЂћвЂ“Р В РЎвЂќР В РЎвЂ Fast Dial',
+        title: chrome.i18n.getMessage('openSettingsTitle'),
         contexts: ['action']
       });
     });
@@ -528,7 +528,7 @@ class FastDialService {
     try {
       await chrome.bookmarks.create({
         parentId: targetParentId,
-        title: title || 'Untitled',
+        title: title || chrome.i18n.getMessage('untitled'),
         url: url
       });
     
@@ -553,7 +553,7 @@ class FastDialService {
     try {
       const folder = await chrome.bookmarks.create({
         parentId: targetParentId,
-        title: title || 'New Folder'
+        title: title || chrome.i18n.getMessage('newFolder')
       });
       // Р В РЎСџР В Р’В°Р В РЎвЂ”Р В РЎвЂќР В РЎвЂ Р В Р вЂ  API Р В Р’В·Р В Р’В°Р В РЎвЂќР В Р’В»Р В Р’В°Р В РўвЂР В РЎвЂўР В РЎвЂќ Р В Р вЂ¦Р В Р’Вµ Р В РЎвЂР В РЎВР В Р’ВµР РЋР вЂ№Р РЋРІР‚С™ URL. Р В РЎСљР В Р’В°Р В Р вЂ Р В РЎвЂР В РЎвЂ“Р В Р’В°Р РЋРІР‚В Р В РЎвЂР РЋР РЏ Р В РЎвЂ”Р В РЎвЂў Р В Р вЂ¦Р В РЎвЂР В РЎВ Р РЋР вЂљР В Р’ВµР В Р’В°Р В Р’В»Р В РЎвЂР В Р’В·Р РЋРЎвЂњР В Р’ВµР РЋРІР‚С™Р РЋР С“Р РЋР РЏ Р В Р вЂ¦Р В Р’В° Р РЋРІР‚С›Р РЋР вЂљР В РЎвЂўР В Р вЂ¦Р РЋРІР‚С™Р В Р’ВµР В Р вЂ¦Р В РўвЂР В Р’Вµ Р РЋРІР‚РЋР В Р’ВµР РЋР вЂљР В Р’ВµР В Р’В· newtab.html?id=<id>
       console.log('Folder created:', title, 'id:', folder.id);
@@ -568,7 +568,7 @@ class FastDialService {
     try {
       await chrome.bookmarks.create({
         parentId: folderId,
-        title: title || 'Untitled',
+        title: title || chrome.i18n.getMessage('untitled'),
         url: url
       });
     
@@ -1476,10 +1476,10 @@ class FastDialService {
 const fastDialService = new FastDialService();
 
 chrome.runtime.onInstalled.addListener((details) => {
-  console.log('Fast Dial extension installed/updated:', details.reason);
+  console.log('FastDial Revanced extension installed/updated:', details.reason);
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  console.log('Fast Dial extension started');
+  console.log('FastDial Revanced extension started');
 });
 

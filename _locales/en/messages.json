@@ -36,7 +36,7 @@
     "message": "Open links in a new tab"
   },
   "saveTitle": {
-    "message": "Save"
+    "message": "Save to FastDial Revanced"
   },
   "cancelTitle": {
     "message": "Cancel"
@@ -52,5 +52,14 @@
   },
   "captureScreenshotTitle": {
     "message": "Create screenshot of this page"
+  },
+  "openSettingsTitle": {
+    "message": "Open FastDial Revanced settings"
+  },
+  "untitled": {
+    "message": "Untitled"
+  },
+  "newFolder": {
+    "message": "New folder"
   }
 }
