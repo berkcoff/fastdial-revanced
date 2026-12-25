@@ -1,0 +1,51 @@
+#jqContextMenu {
+  margin: 0;
+  padding: 0;
+  min-width: 112px;
+  max-width: 280px;
+  cursor: default;
+  white-space: nowrap;
+  background-color: #ffffff;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 2px 0 rgba(0, 0, 0, .14),
+    0 3px 1px -2px rgba(0, 0, 0, .2),
+    0 1px 5px 0 rgba(0, 0, 0, .12),
+    0 2px 4px 0 rgba(0, 0, 0, .12);
+}
+
+#jqContextMenu li.cmenu-separator {
+  height: 1px;
+  margin: 8px 0 8px 0;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+#jqContextMenu li.cmenu-header {
+  height: 24px;
+  line-height: 24px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(63, 81, 181);
+  text-transform: uppercase;
+}
+
+#jqContextMenu ul {
+  padding: 8px 0;
+  list-style: none;
+}
+
+#jqContextMenu ul li {
+  height: 32px;
+  font-size: 13px;
+  padding: 0 16px;
+  line-height: 32px;
+}
+
+#jqContextMenu ul li:not([class="cmenu-separator"]):not([class="cmenu-header"]):hover {
+  cursor: pointer;
+  background: rgb(63, 81, 181, 0.04);
+}
+
+#jqContextMenu ul li:not([class="cmenu-separator"]):not([class="cmenu-header"]):active {
+  background: rgb(63, 81, 181, 0.04);
+}

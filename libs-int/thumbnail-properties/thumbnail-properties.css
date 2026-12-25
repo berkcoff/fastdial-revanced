@@ -1,0 +1,33 @@
+.thumbnail-properties__text-fields {
+  width: 450px;
+}
+
+.thumbnail-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbnail-logo__image {
+  height: 136px;
+  width: 242px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  border-radius: 4px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbnail-logo__button{
+  width: 32px;
+  height: 136px;
+  margin-left: 4px;
+}
+
+#add-thumbnail-image {
+  display: none;
+}

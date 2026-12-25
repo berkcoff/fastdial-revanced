@@ -1,0 +1,56 @@
+{
+  "appName": {
+    "message": "FastDial Revanced"
+  },
+  "appDesc": {
+    "message": "Customizable visual bookmarks dashboard for Chrome"
+  },
+  "popupHeaderTitle": {
+    "message": "Quick settings"
+  },
+  "optNumColumnsTitle": {
+    "message": "Number of columns"
+  },
+  "optMaxPageWidthTitle": {
+    "message": "Page width"
+  },
+  "optThumbnailIndentTitle": {
+    "message": "Tile spacing"
+  },
+  "optShowAppsBarTitle": {
+    "message": "Show applications bar"
+  },
+  "optHideAppsBarScrollTitle": {
+    "message": "Hide applications bar when scrolling"
+  },
+  "optShowBackLinkTitle": {
+    "message": "Show back link"
+  },
+  "optShowPlusButtonTitle": {
+    "message": "Show add button"
+  },
+  "optRefreshFolderScreenshotTitle": {
+    "message": "Refresh folder screenshot"
+  },
+  "optOpenLinksInNewTabTitle": {
+    "message": "Open links in a new tab"
+  },
+  "saveTitle": {
+    "message": "Save"
+  },
+  "cancelTitle": {
+    "message": "Cancel"
+  },
+  "fdIntroHeader": {
+    "message": "Welcome to FastDial Revanced!"
+  },
+  "fdIntroText1": {
+    "message": "Manage bookmarks and open your favorite websites from your new tab."
+  },
+  "fdIntroText2": {
+    "message": "Bookmarks are stored in the FastDial Revanced folder. Add them with the plus button."
+  },
+  "captureScreenshotTitle": {
+    "message": "Create screenshot of this page"
+  }
+}

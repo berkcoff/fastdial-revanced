@@ -1,0 +1,45 @@
+.border-style-widget {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.border-style {
+  width: 28px;
+  height: 28px;
+  border: 2px rgb(63, 81, 181);
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.border-style:not(:last-child) {
+  margin-right: 2px;
+}
+
+.border-style:hover {
+  background: rgb(0, 0, 0, 0.04);
+}
+
+.border-style[checked]:before {
+  content: "done";
+  font-family: "Material Icons";
+  position: absolute;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: rgb(63, 81, 181);
+  background: rgb(63, 81, 181, 0.08)
+}
+
+.border-style_solid {
+  border-style: solid;
+}
+
+.border-style_dotted {
+  border-style: dotted;
+}
+
+.border-style_dashed {
+  border-style: dashed;
+}

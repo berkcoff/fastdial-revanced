@@ -1,0 +1,1 @@
+'use strict';(function(){window.addEventListener("DOMContentLoaded",function(){var a=document.querySelectorAll(".font-style-widget");if(a)for(var b,c=0;c<a.length;c++)b=a[c],b.addEventListener("click",function(a){a.target!==this&&(a.target.hasAttribute("checked")?a.target.removeAttribute("checked"):a.target.setAttribute("checked","checked"))})},!0)})();

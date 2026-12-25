@@ -1,0 +1,126 @@
+.bm-chooser-container {
+  user-select: none;
+  -webkit-user-select: none;
+  /* box-sizing: border-box; */
+  position: relative;
+}
+
+.bm-chooser-item {
+  /* height: 40px; */
+  /* position: relative; */
+  /* box-sizing: border-box; */
+  /* white-space: nowrap; */
+  /* width: 100%; */
+}
+
+.bm-chooser-item__expand-button {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  /* position: relative; */
+  /* box-sizing: border-box; */
+}
+
+.bm-chooser-item__expand-button::before {
+  content: "arrow_drop_down";
+  font-family: "Material Icons";
+  /* font-style: normal; */
+  /* font-weight: normal; */
+  /* text-decoration: inherit; */
+  position: absolute;
+  font-size: 24px;
+  transform: rotate(-90deg);
+  -webkit-transform: rotate(-90deg);
+  height: 24px;
+  width: 24px;
+  line-height: 24px;
+}
+
+.bm-chooser-item__label {
+  /* margin-left: 8px; */
+  /* box-sizing: border-box; */
+  position: relative;
+  display: inline-block;
+  height: 24px;
+  line-height: 24px;
+  /* vertical-align: top; */
+  /* width: 100%; */
+}
+
+.bm-chooser-item__label::before {
+  content: "folder";
+  font-family: "Material Icons";
+  /* font-style: normal; */
+  /* font-weight: normal; */
+  /* text-decoration: inherit; */
+  position: absolute;
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+  line-height: 24px;
+}
+
+.bm-chooser-item__label_link::before {
+  content: "";
+}
+
+.bm-chooser-item__label_link {
+  background-position: left center;
+  background-repeat: no-repeat;
+  position: relative;
+  background-position: top 4px left 4px;
+  /* margin-left: 2px; */
+  width: 100%;
+}
+
+.bm-chooser-item__label:hover {
+  cursor: pointer;
+}
+
+.bm-chooser-item__label-text {
+  padding-left: 40px;
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  height: 24px;
+  line-height: 24px;
+  font-weight: 500;
+  width: 100%;
+}
+
+:not(.bm-chooser-item_has-children)>.bm-chooser-item__expand-button {
+  visibility: hidden;
+}
+
+.bm-chooser-item_expanded>.bm-chooser-item__expand-button::before {
+  transform: rotate(0deg);
+  -webkit-transform: rotate(0deg);
+}
+
+.bm-chooser-item_expanded.bm-chooser-item_has-children>.bm-chooser-item__label::before {
+  content: "folder_open";
+  font-family: "Material Icons";
+  /* font-style: normal; */
+  /* font-weight: normal; */
+  /* text-decoration: inherit; */
+  position: absolute;
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+  line-height: 24px;
+}
+
+.bm-chooser-item__label_selected {
+  color: rgb(66, 133, 244, 1);
+}
+
+.bm-chooser-item__children {
+  padding-left: 24px;
+}
+
+:not(.bm-chooser-item_expanded)>.bm-chooser-item__children {
+  display: none;
+}

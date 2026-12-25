@@ -1,0 +1,18 @@
+.mdl-dialog {
+  border-radius: 4px;
+  box-sizing: border-box;
+  padding: 24px 0 0 24px;
+  position: absolute;
+}
+
+.mdl-dialog__title {
+  font-size: 20px;
+  font-weight: 400;
+  padding: 0px 24px 24px 0px;
+}
+
+.mdl-dialog__content {
+  margin: 0px 8px 0px 0px;
+  overflow: scroll;
+  padding: 0px 16px 0px 0px;
+}

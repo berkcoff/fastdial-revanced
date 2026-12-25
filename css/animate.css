@@ -1,0 +1,184 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.animated {
+  animation-duration: 200ms;
+  animation-fill-mode: both;
+}
+
+.animated.duration-100ms {
+  animation-duration: 100ms;
+}
+
+.animated.duration-200ms {
+  animation-duration: 200ms;
+}
+
+.animated.duration-300ms {
+  animation-duration: 300ms;
+}
+
+.animated.duration-400ms {
+  animation-duration: 400ms;
+}
+
+.animated.duration-500ms {
+  animation-duration: 500ms;
+}
+
+.animated.duration-600ms {
+  animation-duration: 600ms;
+}
+
+.animated.duration-700ms {
+  animation-duration: 700ms;
+}
+
+.animated.duration-800ms {
+  animation-duration: 800ms;
+}
+
+.animated.duration-900ms {
+  animation-duration: 900ms;
+}
+
+.animated.duration-1s {
+  animation-duration: 1s;
+}
+
+.animated.duration-2s {
+  animation-duration: 2s;
+}
+
+.animated.duration-3s {
+  animation-duration: 3s;
+}
+
+.animated.duration-4s {
+  animation-duration: 4s;
+}
+
+.animated.duration-5s {
+  animation-duration: 5s;
+}
+
+.fadeIn {
+  animation-name: fadeIn;
+}
+
+.fadeOut {
+  animation-name: fadeOut;
+}
+
+.fadeInUp {
+  animation-name: fadeInUp;
+}
+
+.fadeInDown {
+  animation-name: fadeInDown;
+}
+
+.slideInUp {
+  animation-name: slideInUp;
+}
+
+.slideInDown {
+  animation-name: slideInDown;
+}
+
+.zoomIn {
+  animation-name: zoomIn;
+}
+
+.zoomOut {
+  animation-name: zoomOut;
+}

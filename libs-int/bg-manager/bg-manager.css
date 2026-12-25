@@ -1,0 +1,31 @@
+.bg-grid {
+  line-height: 0;
+}
+
+.bg-grid__item {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 2px;
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+}
+
+.bg-grid__item:hover {
+  cursor: pointer;
+}
+
+.bg-grid__item_selected {
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSIjNDI4NUY0Ij48cGF0aCBkPSJNMCAwaDQ4djQ4SDB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTI0IDRDMTIuOTUgNCA0IDEyLjk1IDQgMjRjMCAxMS4wNCA4Ljk1IDIwIDIwIDIwIDExLjA0IDAgMjAtOC45NiAyMC0yMCAwLTExLjA1LTguOTYtMjAtMjAtMjB6bS00IDMwTDEwIDI0bDIuODMtMi44M0wyMCAyOC4zNGwxNS4xNy0xNS4xN0wzOCAxNiAyMCAzNHoiLz48L3N2Zz4=);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  height: 24px;
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 24px;
+}

@@ -1,0 +1,51 @@
+.font-style-widget {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-style {
+  width: 28px;
+  height: 28px;
+  border:1px solid rgb(63, 81, 181);
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.font-style:not(:last-child) {
+  margin-right: 0px;
+}
+
+.font-style:hover {
+  background: rgb(0, 0, 0, 0.04);
+}
+
+.font-style[checked]:before {
+  color: rgb(63, 81, 181);
+  background: rgb(63, 81, 181, 0.08)
+}
+
+.font-style_bold:before {
+  content: "format_bold";
+  font-family: "Material Icons";
+  position: absolute;
+  font-size: 24px;
+  line-height: 28px;
+  text-align: center;
+  color:#616161;
+  width: 28px;
+  height: 28px;
+}
+
+.font-style_italic:before {
+  content: "format_italic";
+  font-family: "Material Icons";
+  position: absolute;
+  font-size: 24px;
+  line-height: 28px;
+  text-align: center;
+  color: #616161;
+  width: 28px;
+  height: 28px;
+}
