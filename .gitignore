@@ -10,4 +10,6 @@ Thumbs.db
 .env.*
 .DS_Store
 Thumbs.db
-\n
+\ndist/
+
+dist/

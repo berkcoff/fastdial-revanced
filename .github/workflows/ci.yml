@@ -1,0 +1,43 @@
+name: Extension CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    name: Validate and package extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run extension validation tests
+        run: npm test
+      - name: Prepare Chrome Web Store package
+        run: node scripts/prepare-release.js
+      - name: Create ZIP package
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          cd dist/extension
+          zip -qr "../../fastdial-revanced-${VERSION}.zip" .
+      - name: Upload extension package
+        uses: actions/upload-artifact@v6
+        with:
+          name: fastdial-revanced-${{ github.sha }}
+          path: fastdial-revanced-*.zip
+          if-no-files-found: error
+          retention-days: 30
