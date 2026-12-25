@@ -1,4 +1,4 @@
-﻿# Chrome Web Store"пїЅпїЅyпїЅпїЅyпїЅ FastDial Revanced
+# Chrome Web Store"пїЅпїЅyпїЅпїЅyпїЅ FastDial Revanced
 
 Updated: 2026-12-25 | Release candidate: 1.0.1
 
@@ -57,9 +57,9 @@ Re-check every justification against the implementation before submission. Updat
 ## Privacy and data use
 
 Policy file: `privacy.html`
-Suggested public URL after push: https://github.com/berkcoff/fastdial-revanced/blob/main/privacy.html
+Suggested public URL after push: https://berkcoff.github.io/fastdial-revanced/privacy.html
 
-Open this URL in a logged-out browser and confirm public access before entering it in the Developer Dashboard. A stable GitHub Pages URL is preferable if Pages is enabled.
+GitHub Pages has been enabled for the public main branch. Verify the live URL from a logged-out browser before entering it in the Developer Dashboard.
 
 Data handled locally: bookmark titles, URLs and folder structure; Chrome Top Sites data during first-run setup; extension settings; locally generated screenshots and thumbnail cache; page title/preview metadata when the user requests a preview.
 
