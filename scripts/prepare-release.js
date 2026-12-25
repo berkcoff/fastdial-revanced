@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist', 'extension');
-const files = ['manifest.json','background.js','newtab.html','options.html','popup.html','privacy.html'];
+const files = ['manifest.json','background.js','newtab.html','options.html','options-simple.html','popup.html','privacy.html'];
 const dirs = ['css','images','js','libs','libs-ext','libs-int','_locales'];
 fs.rmSync(path.join(root,'dist'),{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});

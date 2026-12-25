@@ -33,7 +33,8 @@ const required = [
   manifest.icons?.['16'],
   manifest.icons?.['48'],
   manifest.icons?.['128'],
-  'privacy.html'
+  'privacy.html',
+  'options-simple.html'
 ].filter(Boolean);
 
 for (const relative of required) {
@@ -67,7 +68,7 @@ for (const relative of runtimeJs) {
   }
 }
 
-for (const html of ['newtab.html', 'popup.html', 'options.html']) {
+for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html']) {
   if (!exists(html)) continue;
   const source = fs.readFileSync(path.join(root, html), 'utf8');
   if (/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(source)) {
@@ -85,6 +86,10 @@ if (!['http://*/*', 'https://*/*'].every((origin) => manifest.optional_host_perm
   fail('Optional site access must be limited to HTTP and HTTPS origins.');
 }
 if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry points must resolve to one canonical page.');
+const legacyOptions = fs.readFileSync(path.join(root, 'options-simple.html'), 'utf8');
+if (!/http-equiv=["']refresh["'][^>]*url=options\.html/i.test(legacyOptions)) {
+  fail('Legacy options-simple.html must redirect to canonical options.html.');
+}
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log('PASS: Manifest V3, required files, active JS syntax, local HTML references and basic MV3 safety checks.');
