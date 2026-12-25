@@ -20,13 +20,14 @@ Run `npm test` to validate the extension. Load this directory from `chrome://ext
 Screenshots are captured locally through Chrome `captureVisibleTab` and stored in `chrome.storage.local`. No third-party screenshot service is used.
 
 ## License
-MIT
-
+MIT (see [LICENSE](LICENSE)).
 
 ## Maintainer
 
-kot-begem0t Ú¿‘ berckof@gmail.com
+**kot-begem0t**
+
+Contact: [berckof@gmail.com](mailto:berckof@gmail.com)
 
 ## CI and release package
 
-GitHub Actions runs npm ci, npm test, and prepares a clean extension package on pushes and pull requests. Run npm run package locally to prepare dist/extension for Chrome Web Store packaging. Store listing and submission notes are in CHROMEWEBSTORE.md.
+GitHub Actions runs `npm ci`, `npm test`, and prepares a clean extension package on pushes and pull requests. Run `npm run package` locally to prepare `dist/extension` for Chrome Web Store packaging. Store listing and submission notes are in [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).
