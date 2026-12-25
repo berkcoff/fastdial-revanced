@@ -297,7 +297,7 @@ class FastDialService {
     // Р В РЎвЂєР В Р’В±Р РЋР вЂљР В Р’В°Р В Р’В±Р В РЎвЂўР РЋРІР‚С™Р РЋРІР‚РЋР В РЎвЂР В РЎвЂќ Р В РўвЂР В Р’В»Р РЋР РЏ Р В РЎвЂўР РЋРІР‚С™Р В РЎвЂќР РЋР вЂљР РЋРІР‚в„–Р РЋРІР‚С™Р В РЎвЂР РЋР РЏ Р В Р вЂ¦Р В Р’В°Р РЋР С“Р РЋРІР‚С™Р РЋР вЂљР В РЎвЂўР В Р’ВµР В РЎвЂќ
     chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       if (request.action === 'openOptions') {
-        chrome.tabs.create({ url: 'options-simple.html' });
+        chrome.tabs.create({ url: 'options.html' });
         sendResponse({ success: true });
       }
     });
@@ -386,7 +386,7 @@ class FastDialService {
           }, captureDelay);
         });
       } else if (info.menuItemId === 'fastdial-options') {
-        chrome.tabs.create({ url: 'options-simple.html' });
+        chrome.tabs.create({ url: 'options.html' });
       }
     });
     
@@ -472,7 +472,7 @@ class FastDialService {
       for (const { title, url } of allUrls) {
         try {
           // Р В Р’ВР РЋР С“Р В РЎвЂ”Р В РЎвЂўР В Р’В»Р РЋР Р‰Р В Р’В·Р РЋРЎвЂњР В Р’ВµР В РЎВ userInitiated = false Р В РўвЂР В Р’В»Р РЋР РЏ Р В РЎвЂ”Р РЋР вЂљР В РЎвЂўР В РЎвЂ“Р РЋР вЂљР В Р’В°Р В РЎВР В РЎВР В Р вЂ¦Р В РЎвЂўР В РЎвЂ“Р В РЎвЂў Р РЋР С“Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р вЂ¦Р В РЎвЂР РЋР РЏ, 
-          // Р В Р вЂ¦Р В РЎвЂў Р РЋРЎвЂњ Р В Р вЂ¦Р В Р’В°Р РЋР С“ Р В Р’ВµР РЋР С“Р РЋРІР‚С™Р РЋР Р‰ <all_urls> Р РЋР вЂљР В Р’В°Р В Р’В·Р РЋР вЂљР В Р’ВµР РЋРІвЂљВ¬Р В Р’ВµР В Р вЂ¦Р В РЎвЂР В Р’Вµ
+          // Optional site access is requested at runtime for each user-initiated screenshot.
           await this.createScreenshotForUrl(url, 0, false, this.originalActiveTabId);
           console.log('Р Р†РЎС™РІР‚В¦ Screenshot created for:', title || url);
           successCount++;
@@ -663,7 +663,7 @@ class FastDialService {
         }
 
         // Р В РІР‚в„ў Manifest V3 activeTab Р РЋР вЂљР В Р’В°Р В Р’В±Р В РЎвЂўР РЋРІР‚С™Р В Р’В°Р В Р’ВµР РЋРІР‚С™ Р РЋРІР‚С™Р В РЎвЂўР В Р’В»Р РЋР Р‰Р В РЎвЂќР В РЎвЂў Р В РЎвЂ”Р В РЎвЂўР РЋР С“Р В Р’В»Р В Р’Вµ Р В РЎвЂ”Р В РЎвЂўР В Р’В»Р РЋР Р‰Р В Р’В·Р В РЎвЂўР В Р вЂ Р В Р’В°Р РЋРІР‚С™Р В Р’ВµР В Р’В»Р РЋР Р‰Р РЋР С“Р В РЎвЂќР В РЎвЂўР В РЎвЂ“Р В РЎвЂў Р В Р вЂ Р В Р’В·Р В Р’В°Р В РЎвЂР В РЎВР В РЎвЂўР В РўвЂР В Р’ВµР В РІвЂћвЂ“Р РЋР С“Р РЋРІР‚С™Р В Р вЂ Р В РЎвЂР РЋР РЏ
-        // Р В РЎСљР В РЎвЂў Р РЋРЎвЂњ Р В Р вЂ¦Р В Р’В°Р РЋР С“ Р В Р’ВµР РЋР С“Р РЋРІР‚С™Р РЋР Р‰ <all_urls> Р РЋР вЂљР В Р’В°Р В Р’В·Р РЋР вЂљР В Р’ВµР РЋРІвЂљВ¬Р В Р’ВµР В Р вЂ¦Р В РЎвЂР В Р’Вµ, Р В РЎвЂ”Р В РЎвЂўР РЋР РЉР РЋРІР‚С™Р В РЎвЂўР В РЎВР РЋРЎвЂњ Р В РЎВР В РЎвЂўР В Р’В¶Р В Р’ВµР В РЎВ Р РЋР С“Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р вЂ Р В Р’В°Р РЋРІР‚С™Р РЋР Р‰ Р РЋР С“Р В РЎвЂќР РЋР вЂљР В РЎвЂР В Р вЂ¦Р РЋРІвЂљВ¬Р В РЎвЂўР РЋРІР‚С™Р РЋРІР‚в„– Р В РЎвЂ”Р РЋР вЂљР В РЎвЂўР В РЎвЂ“Р РЋР вЂљР В Р’В°Р В РЎВР В РЎВР В Р вЂ¦Р В РЎвЂў
+          // Optional site access is requested at runtime for each user-initiated screenshot.
         if (!userInitiated) {
           console.log('Creating screenshot programmatically (using temporary tab)');
         }

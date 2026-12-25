@@ -67,7 +67,7 @@ for (const relative of runtimeJs) {
   }
 }
 
-for (const html of ['newtab.html', 'popup.html', 'options-simple.html']) {
+for (const html of ['newtab.html', 'popup.html', 'options.html']) {
   if (!exists(html)) continue;
   const source = fs.readFileSync(path.join(root, html), 'utf8');
   if (/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(source)) {
@@ -80,9 +80,11 @@ for (const html of ['newtab.html', 'popup.html', 'options-simple.html']) {
   }
 }
 
-if (manifest.host_permissions?.includes('<all_urls>')) {
-  console.warn('WARN: manifest requests <all_urls>; retain only with a documented, necessary screenshot/preview use case.');
+if (manifest.host_permissions?.length) fail('Required host permissions must remain empty; use optional per-site access.');
+if (!['http://*/*', 'https://*/*'].every((origin) => manifest.optional_host_permissions?.includes(origin))) {
+  fail('Optional site access must be limited to HTTP and HTTPS origins.');
 }
+if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry points must resolve to one canonical page.');
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log('PASS: Manifest V3, required files, active JS syntax, local HTML references and basic MV3 safety checks.');

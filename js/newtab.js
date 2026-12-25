@@ -756,7 +756,7 @@ class FastDialNewTab {
           await chrome.runtime.sendMessage({ action: 'openOptions' });
         } catch (error) {
           // Fallback - РїСЂСЏРјРѕР№ РїРµСЂРµС…РѕРґ
-          chrome.tabs.create({ url: 'options-simple.html', active: true });
+          chrome.tabs.create({ url: 'options.html', active: true });
         }
         break;
     }

@@ -27,9 +27,9 @@
     "chrome_url_overrides":  {
                                  "newtab":  "newtab.html"
                              },
-    "options_page":  "options-simple.html",
+    "options_page":  "options.html",
     "options_ui":  {
-                       "page":  "options-simple.html",
+                       "page":  "options.html",
                        "open_in_tab":  true
                    },
     "permissions":  [
@@ -43,9 +43,6 @@
                         "favicon",
                         "unlimitedStorage"
                     ],
-    "host_permissions":  [
-                             "\u003call_urls\u003e"
-                         ],
     "content_security_policy":  {
                                     "extension_pages":  "script-src \u0027self\u0027; object-src \u0027none\u0027;"
                                 },
@@ -62,5 +59,9 @@
                                                                                },
                                                              "description":  "Create screenshots for all FastDial Revanced bookmarks"
                                                          }
-                 }
+                 },
+    "optional_host_permissions":  [
+                                      "http://*/*",
+                                      "https://*/*"
+                                  ]
 }

@@ -1,139 +1,14 @@
 'use strict';
-
-// Логика настроек для упрощённой страницы options-simple.html
-
-const simpleSettings = {
-  quantityX: 6,
-  maxPageWidth: 90,
-  showAppsBar: true,
-  openLinksInNewTab: false,
-  thumbnailMode: 'auto',
-  thumbnailSize: 256,
-  columnWidth: 220,
-};
-
-async function loadSimpleSettings() {
-  try {
-    const result = await chrome.storage.local.get(null);
-
-    if (result.quantityX) simpleSettings.quantityX = result.quantityX;
-    if (result.maxPageWidth) simpleSettings.maxPageWidth = result.maxPageWidth;
-    if (result.showAppsBar !== undefined) {
-      simpleSettings.showAppsBar = result.showAppsBar;
-    }
-    if (result.openLinksInNewTab !== undefined) {
-      simpleSettings.openLinksInNewTab = result.openLinksInNewTab;
-    }
-    if (result.thumbnailMode) simpleSettings.thumbnailMode = result.thumbnailMode;
-    if (result.thumbnailSize) simpleSettings.thumbnailSize = result.thumbnailSize;
-    if (result.columnWidth) simpleSettings.columnWidth = result.columnWidth;
-
-    updateSimpleUI();
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error('Failed to load settings:', error);
-  }
-}
-
-function updateSimpleUI() {
-  document.getElementById('columns').value = simpleSettings.quantityX;
-  document.getElementById('pageWidth').value = simpleSettings.maxPageWidth;
-  document.getElementById('showAppsBar').checked = simpleSettings.showAppsBar;
-  document.getElementById('openLinksInNewTab').checked =
-    simpleSettings.openLinksInNewTab;
-  document.getElementById('thumbnailMode').value = simpleSettings.thumbnailMode;
-  document.getElementById('thumbnailSize').value = simpleSettings.thumbnailSize;
-  document.getElementById('columnWidth').value = simpleSettings.columnWidth;
-}
-
-async function saveSimpleSettings() {
-  try {
-    const newSettings = {
-      quantityX: parseInt(document.getElementById('columns').value, 10),
-      maxPageWidth: parseInt(document.getElementById('pageWidth').value, 10),
-      showAppsBar: document.getElementById('showAppsBar').checked,
-      openLinksInNewTab: document.getElementById('openLinksInNewTab').checked,
-      thumbnailMode: document.getElementById('thumbnailMode').value,
-      thumbnailSize: parseInt(document.getElementById('thumbnailSize').value, 10),
-      columnWidth: parseInt(document.getElementById('columnWidth').value, 10),
-    };
-
-    await chrome.storage.local.set(newSettings);
-    Object.assign(simpleSettings, newSettings);
-
-    showSimpleStatus(t('saveSuccess'), 'success');
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error('Failed to save settings:', error);
-    showSimpleStatus(t('saveError'), 'error');
-  }
-}
-
-async function resetSimpleSettings() {
-  // confirm() допустим в MV3, это не нарушает CSP
-  // eslint-disable-next-line no-alert
-  if (confirm(t('resetConfirm'))) {
-    const defaults = {
-      quantityX: 6,
-      maxPageWidth: 90,
-      showAppsBar: true,
-      openLinksInNewTab: false,
-      thumbnailMode: 'auto',
-      thumbnailSize: 256,
-      columnWidth: 220,
-    };
-
-    await chrome.storage.local.set(defaults);
-    Object.assign(simpleSettings, defaults);
-    updateSimpleUI();
-    showSimpleStatus(t('resetSuccess'), 'success');
-  }
-}
-
-function openSimpleNewTab() {
-  chrome.tabs.create({ url: 'chrome://newtab/' });
-}
-
-function showSimpleStatus(message, type) {
-  const status = document.getElementById('status');
-  status.textContent = message;
-  status.className = `status ${type}`;
-  status.style.display = 'block';
-
-  setTimeout(() => {
-    status.style.display = 'none';
-  }, 3000);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // загрузка настроек
-  loadSimpleSettings();
-
-  // привязка обработчиков без inline-атрибутов
-  const saveBtn = document.getElementById('saveSettingsBtn');
-  const resetBtn = document.getElementById('resetSettingsBtn');
-  const openNewTabBtn = document.getElementById('openNewTabBtn');
-
-  if (saveBtn) {
-    saveBtn.addEventListener('click', () => {
-      saveSimpleSettings();
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      resetSimpleSettings();
-    });
-  }
-
-  if (openNewTabBtn) {
-    openNewTabBtn.addEventListener('click', () => {
-      openSimpleNewTab();
-    });
-  }
-});
-
-
+const simpleSettings={quantityX:6,maxPageWidth:90,showAppsBar:true,openLinksInNewTab:false,thumbnailMode:'auto',thumbnailSize:256,columnWidth:220};
+const appearanceDefaults={backgroundMode:'default',backgroundColor:'#667eea',gradientColor:'#764ba2',backgroundImageUrl:'',folderFontFamily:'Segoe UI',folderFontSize:'15',folderFontWeight:'500',folderFontColor:'#333333',folderFontItalic:false,titleFieldHeight:48,titleFieldColor:'#ffffff',titleTextAlign:'left'};
+const appearanceSettingIds=Object.keys(appearanceDefaults);
+function updateSimpleUI(){document.getElementById('columns').value=simpleSettings.quantityX;document.getElementById('pageWidth').value=simpleSettings.maxPageWidth;document.getElementById('showAppsBar').checked=simpleSettings.showAppsBar;document.getElementById('openLinksInNewTab').checked=simpleSettings.openLinksInNewTab;document.getElementById('thumbnailMode').value=simpleSettings.thumbnailMode;document.getElementById('thumbnailSize').value=simpleSettings.thumbnailSize;document.getElementById('columnWidth').value=simpleSettings.columnWidth;}
+function showSimpleStatus(message,type){const el=document.getElementById('status');if(!el)return;el.textContent=message;el.className='status '+type;el.style.display='block';setTimeout(()=>{el.style.display='none';},3000);}
+async function loadSimpleSettings(){try{const data=await chrome.storage.local.get(null);['quantityX','maxPageWidth','showAppsBar','openLinksInNewTab','thumbnailMode','thumbnailSize','columnWidth'].forEach(k=>{if(data[k]!==undefined)simpleSettings[k]=data[k];});updateSimpleUI();appearanceSettingIds.forEach(id=>{const el=document.getElementById(id);if(el&&data[id]!==undefined){if(el.type==='checkbox')el.checked=!!data[id];else el.value=data[id];}});const lang=document.getElementById('uiLanguage');if(lang){lang.value=data.uiLanguage||(chrome.i18n.getUILanguage().toLowerCase().startsWith('ru')?'ru':'en');applyOptionsLanguage(lang.value);}}catch(error){console.error('Failed to load settings:',error);showSimpleStatus(t('saveError'),'error');}}
+async function saveSimpleSettings(){try{const values={quantityX:parseInt(document.getElementById('columns').value,10),maxPageWidth:parseInt(document.getElementById('pageWidth').value,10),showAppsBar:document.getElementById('showAppsBar').checked,openLinksInNewTab:document.getElementById('openLinksInNewTab').checked,thumbnailMode:document.getElementById('thumbnailMode').value,thumbnailSize:parseInt(document.getElementById('thumbnailSize').value,10),columnWidth:parseInt(document.getElementById('columnWidth').value,10)};appearanceSettingIds.forEach(id=>{const el=document.getElementById(id);if(el)values[id]=el.type==='checkbox'?el.checked:(id==='titleFieldHeight'?parseInt(el.value,10):el.value);});values.uiLanguage=document.getElementById('uiLanguage').value;await chrome.storage.local.set(values);Object.assign(simpleSettings,values);applyOptionsLanguage(values.uiLanguage);showSimpleStatus(t('saveSuccess'),'success');}catch(error){console.error('Failed to save settings:',error);showSimpleStatus(t('saveError'),'error');}}
+async function resetSimpleSettings(){if(!confirm(t('resetConfirm')))return;const lang=document.getElementById('uiLanguage')?.value||'en';const defaults={quantityX:6,maxPageWidth:90,showAppsBar:true,openLinksInNewTab:false,thumbnailMode:'auto',thumbnailSize:256,columnWidth:220,...appearanceDefaults,uiLanguage:lang};await chrome.storage.local.set(defaults);await chrome.storage.local.remove('backgroundImageDataUrl');Object.assign(simpleSettings,defaults);updateSimpleUI();Object.entries(appearanceDefaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=!!value;else el.value=value;}});applyOptionsLanguage(lang);showSimpleStatus(t('resetSuccess'),'success');}
+function openSimpleNewTab(){chrome.tabs.create({url:'chrome://newtab/'});}
+document.addEventListener('DOMContentLoaded',()=>{loadSimpleSettings();document.getElementById('saveSettingsBtn')?.addEventListener('click',saveSimpleSettings);document.getElementById('resetSettingsBtn')?.addEventListener('click',resetSimpleSettings);document.getElementById('openNewTabBtn')?.addEventListener('click',openSimpleNewTab);document.getElementById('uiLanguage')?.addEventListener('change',event=>applyOptionsLanguage(event.target.value));});
 
 // FastDial backup format: settings + bookmark tree + optional screenshot cache.
 const FASTDIAL_BACKUP_FORMAT = 'fastdial-backup';

@@ -1,9 +1,27 @@
 'use strict';
-document.addEventListener('DOMContentLoaded',async()=>{
-const ids=['titleFieldHeight','titleFieldColor','titleTextAlign'];const d=await chrome.storage.local.get([...ids,'backgroundImageDataUrl']);ids.forEach(id=>{const e=document.getElementById(id);if(e&&d[id]!==undefined)e.value=d[id];});
-const lang=()=>document.getElementById('uiLanguage')?.value||'en';
-const ru={backgroundLocalFile:'\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435',backgroundLocalHint:'\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u043e\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f \u0432 Chrome.',titleFieldHeight:'\u0412\u044b\u0441\u043e\u0442\u0430 \u043f\u043e\u043b\u044f \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f (px)',titleFieldColor:'\u0426\u0432\u0435\u0442 \u0444\u043e\u043d\u0430 \u043f\u043e\u043b\u044f \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f',titleTextAlign:'\u0412\u044b\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u043d\u0438\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f',alignLeft:'\u0421\u043b\u0435\u0432\u0430',alignCenter:'\u041f\u043e \u0446\u0435\u043d\u0442\u0440\u0443',alignRight:'\u0421\u043f\u0440\u0430\u0432\u0430'};
-const en={backgroundLocalFile:'Choose local image',backgroundLocalHint:'Local image is stored in Chrome extension storage.',titleFieldHeight:'Title field height (px)',titleFieldColor:'Title field background',titleTextAlign:'Title alignment',alignLeft:'Left',alignCenter:'Center',alignRight:'Right'};const apply=()=>document.querySelectorAll('[data-i18n]').forEach(e=>{const v=(lang()==='ru'?ru:en)[e.dataset.i18n];if(v)e.textContent=v;});apply();document.getElementById('uiLanguage')?.addEventListener('change',apply);
-document.getElementById('saveSettingsBtn')?.addEventListener('click',async()=>{const v={};ids.forEach(id=>{const e=document.getElementById(id);if(e)v[id]=e.value;});await chrome.storage.local.set(v);});
-document.getElementById('backgroundLocalFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')||!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)||f.size>8*1024*1024){alert(lang()==='ru'?'\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 PNG, JPEG, WebP \u0438\u043b\u0438 GIF \u0434\u043e 8 \u041c\u0411.':'Choose PNG, JPEG, WebP or GIF up to 8 MB.');e.target.value='';return;}const r=new FileReader();r.onload=async()=>{await chrome.storage.local.set({backgroundImageDataUrl:r.result,backgroundMode:'localImage'});document.getElementById('backgroundMode').value='localImage';const s=document.getElementById('status');s.textContent=lang()==='ru'?'\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0444\u043e\u043d \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.':'Local background saved.';s.className='status success';s.style.display='block';};r.readAsDataURL(f);});
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('backgroundLocalFile');
+  if (!input) return;
+  input.addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      alert('Choose PNG, JPEG, WebP or GIF up to 8 MB.');
+      input.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      await chrome.storage.local.set({ backgroundImageDataUrl: reader.result, backgroundMode: 'localImage' });
+      const mode = document.getElementById('backgroundMode');
+      if (mode) mode.value = 'localImage';
+      const status = document.getElementById('status');
+      if (status) {
+        status.textContent = t('localBackgroundSaved');
+        status.className = 'status success';
+        status.style.display = 'block';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
 });

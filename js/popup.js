@@ -11,7 +11,7 @@ class FastDialPopup {
     document.getElementById('showAppsBar').addEventListener('change',e=>{this.settings.showAppsBar=e.target.checked;this.saveSettings();});
     document.getElementById('openLinksInNewTab').addEventListener('change',e=>{this.settings.openLinksInNewTab=e.target.checked;this.saveSettings();});
     document.getElementById('openNewTab').addEventListener('click',()=>{chrome.tabs.create({url:'chrome://newtab/'});window.close();});
-    document.getElementById('openOptions').addEventListener('click',async()=>{try{await chrome.runtime.sendMessage({action:'openOptions'});}catch(_){chrome.tabs.create({url:'options-simple.html'});}window.close();});
+    document.getElementById('openOptions').addEventListener('click',async()=>{try{await chrome.runtime.sendMessage({action:'openOptions'});}catch(_){chrome.tabs.create({url:'options.html'});}window.close();});
     document.getElementById('refreshAll').addEventListener('click',()=>this.refreshAllScreenshots());
   }
   async saveSettings(){const v={...this.settings};await chrome.storage.local.set(v);try{await chrome.runtime.sendMessage({action:'updateSettings',settings:v});this.showStatus(this.t('saved'),'success');}catch(_){this.showStatus(this.t('saveError'),'error');}}
