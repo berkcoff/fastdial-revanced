@@ -466,18 +466,9 @@ body {
     background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
 }
 
-.bookmark-item.folder .bookmark-screenshot::before {
-    content: "📁";
-    font-size: 48px;
-    opacity: 0.7;
-}
+.bookmark-item.folder .bookmark-screenshot::before { content: ""; width: 76px; height: 76px; opacity: 1; background: url("../images/folder-icon.png") center/contain no-repeat; }
 
-.bookmark-item.folder .bookmark-title::after {
-    content: " (Folder)";
-    font-size: 12px;
-    color: #888;
-    font-weight: normal;
-}
+.bookmark-item.folder .bookmark-title::after { content: none; }
 
 /* Back button */
 .back-button {
@@ -564,3 +555,7 @@ body {
 
 .bookmark-item.folder .bookmark-title{font-family:var(--fd-folder-font,'Segoe UI');font-size:var(--fd-folder-size,15px);font-weight:var(--fd-folder-weight,500);color:var(--fd-folder-color,#333);font-style:var(--fd-folder-style,normal)}
 .bookmark-item.folder .bookmark-title::after{content:none}
+
+/* User-configurable bookmark title field and typography */
+.bookmark-info{min-height:var(--fd-title-height,48px);background:var(--fd-title-bg,#fff);text-align:var(--fd-title-align,left)}
+.bookmark-title{font-family:var(--fd-folder-font,"Segoe UI");font-size:var(--fd-folder-size,15px);font-weight:var(--fd-folder-weight,500);color:var(--fd-folder-color,#333);font-style:var(--fd-folder-style,normal);text-align:inherit}

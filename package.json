@@ -1,6 +1,6 @@
 {
   "name": "fastdial-revanced",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "main": "background.js",
   "scripts": {
     "test": "node scripts/validate-extension.js"
@@ -11,3 +11,4 @@
   "description": "Customizable visual bookmarks dashboard for Chrome",
   "private": false
 }
+

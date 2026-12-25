@@ -970,11 +970,12 @@ class FastDialNewTab {
     const search=document.getElementById('searchBox'); if(search) search.placeholder=this.i18n.search || 'Search or enter URL...';
     const settings=document.getElementById('settingsBtn'); if(settings) settings.title=this.i18n.settings;
     const add=document.getElementById('addBookmarkBtn'); if(add) add.title=this.i18n.add;
-    const ap=await chrome.storage.local.get(['backgroundMode','backgroundColor','gradientColor','backgroundImageUrl','folderFontFamily','folderFontSize','folderFontWeight','folderFontColor','folderFontItalic']);
+    const ap=await chrome.storage.local.get(['backgroundMode','backgroundColor','gradientColor','backgroundImageUrl','backgroundImageDataUrl','folderFontFamily','folderFontSize','folderFontWeight','folderFontColor','folderFontItalic','titleFieldHeight','titleFieldColor','titleTextAlign']);
     if(ap.backgroundMode==='solid')document.body.style.background=ap.backgroundColor||'#667eea';
     else if(ap.backgroundMode==='gradient')document.body.style.background='linear-gradient(135deg,'+(ap.backgroundColor||'#667eea')+','+(ap.gradientColor||'#764ba2')+')';
     else if(ap.backgroundMode==='image'){try{const u=new URL(ap.backgroundImageUrl||'');if(u.protocol==='https:'){document.body.style.backgroundImage='url('+u.href+')';document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';}}catch(_){}}
-    const rs=document.documentElement.style;rs.setProperty('--fd-folder-font',ap.folderFontFamily||'Segoe UI');rs.setProperty('--fd-folder-size',(Number(ap.folderFontSize)||15)+'px');rs.setProperty('--fd-folder-weight',ap.folderFontWeight||'500');rs.setProperty('--fd-folder-color',ap.folderFontColor||'#333333');rs.setProperty('--fd-folder-style',ap.folderFontItalic?'italic':'normal');
+    else if(ap.backgroundMode==='localImage'&&typeof ap.backgroundImageDataUrl==='string'&&ap.backgroundImageDataUrl.startsWith('data:image/')){document.body.style.backgroundImage='url('+ap.backgroundImageDataUrl+')';document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed';}
+    const rs=document.documentElement.style;rs.setProperty('--fd-folder-font',ap.folderFontFamily||'Segoe UI');rs.setProperty('--fd-folder-size',(Number(ap.folderFontSize)||15)+'px');rs.setProperty('--fd-folder-weight',ap.folderFontWeight||'500');rs.setProperty('--fd-folder-color',ap.folderFontColor||'#333333');rs.setProperty('--fd-folder-style',ap.folderFontItalic?'italic':'normal');rs.setProperty('--fd-title-height',(Math.min(120,Math.max(36,Number(ap.titleFieldHeight)||48)))+'px');rs.setProperty('--fd-title-bg',ap.titleFieldColor||'#ffffff');rs.setProperty('--fd-title-align',['left','center','right'].includes(ap.titleTextAlign)?ap.titleTextAlign:'left');
     const menu=document.getElementById('contextMenu'); if(menu){const labels={refresh:this.i18n.refresh,edit:this.i18n.edit,delete:this.i18n.del};menu.querySelectorAll('.context-menu-item').forEach(el=>{const key=el.dataset.action;if(labels[key])el.lastChild.textContent=' '+labels[key];});}
     const disclosure=document.querySelector('.screenshot-disclosure'); if(disclosure) disclosure.textContent=this.i18n.screenshotDisclosure || '';
     const create=document.getElementById('createDefaultBookmarksBtn'); if(create) create.lastChild.textContent=' '+(this.i18n.create || 'Create Default Bookmarks');
@@ -1119,10 +1120,10 @@ class FastDialNewTab {
               parentId: targetBookmarkId
             });
             await this.loadBookmarks();
-            this.showDragFeedback('Р—Р°РєР»Р°РґРєР° РїРµСЂРµРјРµС‰РµРЅР° РІ РїР°РїРєСѓ');
+            this.showDragFeedback(this.i18n.moveToFolderSuccess || 'Bookmark moved into folder');
           } catch (error) {
             console.error('Failed to move bookmark to folder:', error);
-            this.showDragFeedback('РћС€РёР±РєР° РїРµСЂРµРјРµС‰РµРЅРёСЏ', 'error');
+            this.showDragFeedback(this.i18n.moveError || 'Could not move bookmark', 'error');
           }
         }
       } else {
@@ -1130,10 +1131,10 @@ class FastDialNewTab {
         try {
           await this.swapBookmarks(draggedBookmarkId, targetBookmarkId, draggedIndex, targetIndex);
           await this.loadBookmarks();
-          this.showDragFeedback('Р—Р°РєР»Р°РґРєРё РїРµСЂРµРјРµС‰РµРЅС‹');
+          this.showDragFeedback(this.i18n.reorderSuccess || 'Bookmark order updated');
         } catch (error) {
           console.error('Failed to swap bookmarks:', error);
-          this.showDragFeedback('РћС€РёР±РєР° РїРµСЂРµРјРµС‰РµРЅРёСЏ', 'error');
+          this.showDragFeedback(this.i18n.moveError || 'Could not move bookmark', 'error');
         }
       }
 
