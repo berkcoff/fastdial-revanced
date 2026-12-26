@@ -16,13 +16,110 @@ function readJson(relative) {
   try {
     return JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
   } catch (error) {
-    fail(`${relative}: ${error.message}`);
+    fail(relative + ': ' + error.message);
     return {};
   }
 }
 
+function walkFiles(directory) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(directory, entry.name);
+    return entry.isDirectory() ? walkFiles(full) : [full];
+  });
+}
+
 const manifest = readJson('manifest.json');
-if (manifest.manifest_version !== 3) fail('manifest_version must be 3');
+const packageJson = readJson('package.json');
+const packageLock = readJson('package-lock.json');
+
+if (manifest.manifest_version !== 3) fail('manifest_version must be 3.');
+if (manifest.version !== packageJson.version) fail('manifest and package versions must match.');
+if (packageLock.version && packageLock.version !== packageJson.version) fail('package-lock version must match package.json.');
+if (!manifest.permissions?.includes('search')) fail('New Tab search must use the Chrome Search API permission.');
+if (manifest.permissions?.includes('tabs') || manifest.optional_permissions?.includes('tabs')) {
+  fail('The broad tabs permission is not needed and must not be requested.');
+}
+if (manifest.permissions?.includes('scripting')) fail('The scripting permission is not needed.');
+if (manifest.permissions?.includes('topSites')) fail('topSites must be optional.');
+if (!manifest.optional_permissions?.includes('topSites')) fail('topSites must be declared optional.');
+if (!manifest.optional_host_permissions?.includes('<all_urls>')) {
+  fail('Bulk captureVisibleTab requires optional <all_urls> permission; HTTP(S) host patterns alone are insufficient.');
+}
+if (manifest.host_permissions?.length) fail('Required host permissions must remain empty.');
+if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry points must resolve to one canonical page.');
+
+const newtabSource = fs.readFileSync(path.join(root, 'js/newtab.js'), 'utf8');
+const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
+if (/donate\\.html|donation-link/i.test(newtabHtml)) fail('Donation UI must not be included in the Chrome Web Store build.');
+if (!/chrome\.search\.query\s*\(/.test(newtabSource)) fail('New Tab search must call chrome.search.query().');
+if (/google\.com\/search\?q=/i.test(newtabSource)) fail('Do not hardcode a search provider in the New Tab page.');
+if (!/async refreshAllBookmarks\(\)[\s\S]*?chrome\.permissions\.request/.test(newtabSource)) {
+  fail('The New Tab bulk screenshot action must request optional site access from the user gesture.');
+}
+if (!/async refreshAllBookmarks\(\)[\s\S]*?refreshScreenshotUrls\(urls\)/.test(newtabSource)) {
+  fail('New Tab bulk refresh must process individual screenshot messages to avoid a long-lived message channel.');
+}
+if (!newtabSource.includes("data-action=\"refresh-folder\"") || !newtabSource.includes("async refreshFolderScreenshots(folderId)")) {
+  fail('Bookmark folder context menu must expose refresh-all screenshots for that folder.');
+}
+if (!newtabSource.includes("async getBookmarkUrlsRecursive(folderId)")) {
+  fail('Folder screenshot refresh must recursively include nested bookmarks.');
+}
+
+const backgroundSource = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
+if (/chrome\\.omnibox|onInputEntered|Omnibox action/i.test(backgroundSource)) fail('Omnibox handler must be removed from the CWS build.');
+if (!backgroundSource.includes('async waitForTabComplete(tabId, timeoutMs = 60000)')) {
+  fail('Temporary-tab screenshot capture requires a defined waitForTabComplete helper.');
+}
+if (!/chrome\.tabs\.onUpdated\.addListener\(onUpdated\)/.test(backgroundSource) ||
+    !/chrome\.tabs\.onRemoved\.addListener\(onRemoved\)/.test(backgroundSource)) {
+  fail('Screenshot tab waiting must observe completion and tab removal events.');
+}
+if (!/Screenshot page did not finish loading before timeout; capturing the current page/.test(backgroundSource)) {
+  fail('Screenshot timeout must fall back to capturing the currently rendered page.');
+}
+const previewMethod = backgroundSource.match(/async getPreviewImage\(url\)\s*\{([\s\S]*?)\n  \}/);
+if (!previewMethod || !/new URL\(url\)/.test(previewMethod[1]) ||
+    !/chrome\.permissions\.contains/.test(previewMethod[1]) ||
+    !/fetch\(target\.href/.test(previewMethod[1])) {
+  fail('Page Preview must fetch metadata from the supplied bookmark URL after checking its origin permission.');
+}
+if (/chrome\.scripting\.executeScript/.test(backgroundSource)) fail('Preview must not inspect the currently active tab.');
+if (/fetchScreenshotFromAPI/.test(backgroundSource)) fail('Disabled third-party screenshot API code must be removed.');
+const bulkCommandIndex = backgroundSource.indexOf("else if (command === 'fastdial-create-all-screenshots')");
+const bulkPermissionIndex = backgroundSource.indexOf("chrome.permissions.request", bulkCommandIndex);
+const bulkStartIndex = backgroundSource.indexOf('this.handleExtensionClick()', bulkCommandIndex);
+if (bulkCommandIndex < 0 || bulkPermissionIndex < bulkCommandIndex || bulkStartIndex < bulkPermissionIndex) {
+  fail('The bulk keyboard shortcut must request optional site access before starting capture.');
+}
+const singleMessageIndex = backgroundSource.indexOf("case 'createScreenshot':");
+const singlePermissionIndex = backgroundSource.indexOf('chrome.permissions.contains', singleMessageIndex);
+const singleCaptureIndex = backgroundSource.indexOf('this.createScreenshotForUrl', singleMessageIndex);
+if (singleMessageIndex < 0 || singlePermissionIndex < singleMessageIndex || singleCaptureIndex < singlePermissionIndex) {
+  fail('Individual background screenshot requests must verify optional origin access.');
+}
+
+const deleteBookmarkStart = newtabSource.indexOf('async deleteBookmark(');
+const deleteBookmarkEnd = newtabSource.indexOf('showBookmarkModal(', deleteBookmarkStart);
+const deleteBookmarkMethod = newtabSource.slice(deleteBookmarkStart, deleteBookmarkEnd);
+if (deleteBookmarkStart < 0 || !deleteBookmarkMethod.includes('chrome.bookmarks.get(bookmarkId)') || !deleteBookmarkMethod.includes('chrome.bookmarks.removeTree(bookmarkId)')) {
+  fail('Deleting a folder must use chrome.bookmarks.removeTree().');
+}
+
+const popupSource = fs.readFileSync(path.join(root, 'js/popup.js'), 'utf8');
+for (const method of ['loadSettings()', 'bind()', 'refreshAllScreenshots()']) {
+  if (!popupSource.includes(method)) fail('Popup is missing required method: ' + method);
+}
+if (!/chrome\.permissions\.request/.test(popupSource) || !/action:\s*'createScreenshot'/.test(popupSource) ||
+    !popupSource.includes('getBookmarkUrlsRecursive')) {
+  fail('Popup bulk screenshot action must request optional site access and process individual screenshot messages.');
+}
+
+const privacySource = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+const limitedUse = 'The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.';
+if (!privacySource.includes(limitedUse)) fail('Privacy policy is missing the exact Limited Use statement.');
+if (!exists('THIRD_PARTY_NOTICES.md')) fail('THIRD_PARTY_NOTICES.md is required for release documentation.');
 
 const required = [
   manifest.background?.service_worker,
@@ -34,64 +131,61 @@ const required = [
   manifest.icons?.['48'],
   manifest.icons?.['128'],
   'privacy.html',
-  'options-simple.html',
-  'donate.html'
+  'options-simple.html'
 ].filter(Boolean);
 
 for (const relative of required) {
-  if (!exists(relative)) fail(`Missing manifest/resource file: ${relative}`);
+  if (!exists(relative)) fail('Missing manifest/resource file: ' + relative);
 }
 
-if (manifest.permissions?.includes('management')) {
-  fail('Unused management permission must not be requested.');
-}
+if (manifest.permissions?.includes('management')) fail('Unused management permission must not be requested.');
 if (manifest.web_accessible_resources?.some((entry) => entry.matches?.includes('<all_urls>'))) {
   fail('Avoid exposing extension resources to every website.');
 }
 
+const excludedJs = new Set(['options.js', 'content-script.js']);
 const runtimeJs = [
   manifest.background?.service_worker,
-  'js/newtab.js',
-  'js/popup.js',
-  'js/options-simple.js',
-  'js/donate.js'
+  ...walkFiles(path.join(root, 'js'))
+    .filter((file) => file.endsWith('.js') && !excludedJs.has(path.basename(file)))
+    .map((file) => path.relative(root, file))
 ].filter(Boolean);
 
 for (const relative of runtimeJs) {
   const full = path.join(root, relative);
-  if (!fs.existsSync(full)) continue;
+  if (!fs.existsSync(full)) {
+    fail('Missing JavaScript file: ' + relative);
+    continue;
+  }
   const check = spawnSync(process.execPath, ['--check', full], { encoding: 'utf8' });
-  if (check.status !== 0) fail(`JavaScript syntax error in ${relative}: ${check.stderr || check.stdout}`);
+  if (check.status !== 0) fail('JavaScript syntax error in ' + relative + ': ' + (check.stderr || check.stdout));
   const source = fs.readFileSync(full, 'utf8');
-  if (/<script[^>]+src=["']https?:\/\//i.test(source)) fail(`Remote script reference in ${relative}`);
-  if (/\beval\s*\(|\bnew\s+Function\s*\(/.test(source)) fail(`Dynamic code execution pattern in ${relative}`);
+  if (/<script[^>]+src=["']https?:\/\//i.test(source)) fail('Remote script reference in ' + relative);
+  if (/\beval\s*\(|\bnew\s+Function\s*\(/.test(source)) fail('Dynamic code execution pattern in ' + relative);
   if (/s\.wordpress\.com\/mshots|screenshotmachine\.com|favicon\.yandex\.net|logo\.clearbit\.com|google\.com\/s2\/favicons/i.test(source)) {
-    fail(`Third-party thumbnail provider reference remains in ${relative}`);
+    fail('Third-party thumbnail provider reference remains in ' + relative);
   }
 }
 
-for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html', 'donate.html']) {
+for (const locale of ['_locales/en/messages.json', '_locales/ru/messages.json']) readJson(locale);
+
+for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html']) {
   if (!exists(html)) continue;
   const source = fs.readFileSync(path.join(root, html), 'utf8');
   if (/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(source)) {
-    fail(`Inline script found in ${html}`);
+    fail('Inline script found in ' + html);
   }
   for (const match of source.matchAll(/<(?:script|link)[^>]+(?:src|href)=["']([^"']+)["']/gi)) {
     const reference = match[1];
-    if (/^(?:https?:|data:|chrome:)/i.test(reference)) continue;
-    if (!exists(reference)) fail(`Missing local reference ${reference} in ${html}`);
+    if (/^(?:https?:|data:|chrome:|mailto:)/i.test(reference)) continue;
+    if (!exists(reference)) fail('Missing local reference ' + reference + ' in ' + html);
   }
 }
 
-if (manifest.host_permissions?.length) fail('Required host permissions must remain empty; use optional per-site access.');
-if (!['http://*/*', 'https://*/*'].every((origin) => manifest.optional_host_permissions?.includes(origin))) {
-  fail('Optional site access must be limited to HTTP and HTTPS origins.');
-}
-if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry points must resolve to one canonical page.');
 const legacyOptions = fs.readFileSync(path.join(root, 'options-simple.html'), 'utf8');
 if (!/http-equiv=["']refresh["'][^>]*url=options\.html/i.test(legacyOptions)) {
   fail('Legacy options-simple.html must redirect to canonical options.html.');
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('PASS: Manifest V3, required files, active JS syntax, local HTML references and basic MV3 safety checks.');
+console.log('PASS: Manifest V3, Chrome Search API, Limited Use, optional permissions, Preview URL handling, screenshot flows, popup bindings, all packaged JS syntax, locales and local HTML references.');

@@ -4,30 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FastDial Revanced - Privacy Policy</title>
-<style>body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:36px auto;padding:0 20px;color:#24212d}h1,h2{line-height:1.25;color:#38265f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#6242b2}</style>
+<style>
+body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:36px auto;padding:0 20px;color:#24212d}
+h1,h2{line-height:1.25;color:#38265f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#6242b2}
+</style>
 </head>
 <body>
 <h1>FastDial Revanced - Privacy Policy</h1>
-<p><strong>Last updated: December 25, 2026</strong></p>
+<p><strong>Last updated: December 26, 2026</strong></p>
+
 <h2>Overview</h2>
-<p>FastDial Revanced replaces the Chrome new-tab page with a visual dashboard for bookmarks. The extension is designed to process its data locally in your browser. The developer does not operate an account service, analytics service, advertising service, or remote storage service for the extension.</p>
+<p>FastDial Revanced replaces the Chrome New Tab page with a visual dashboard for viewing and organizing bookmarks. The extension is designed to process its data locally in your browser. The developer does not operate an account service, analytics service, advertising service, or remote storage service for the extension.</p>
+
 <h2>Information used by the extension</h2>
 <ul>
-<li><strong>Bookmarks:</strong> bookmark titles, URLs, and folder structure are read and changed only to display and manage the bookmark tiles and folders you choose.</li>
-<li><strong>Most-visited sites:</strong> Chrome Top Sites information may be read during initial setup to offer a starting set of bookmark tiles. This information is handled locally.</li>
+<li><strong>Bookmarks:</strong> bookmark titles, URLs, and folder structure are read and changed to display and manage the bookmark tiles and folders you choose.</li>
+<li><strong>Most-visited sites:</strong> Chrome Top Sites data is accessed only after you choose the import action and grant the optional Top Sites permission. It is used to create bookmark entries in your FastDial folder.</li>
+<li><strong>Search text:</strong> when you search from the New Tab page, the query is passed to Chrome's Search API, which uses the default search provider configured in Chrome.</li>
 <li><strong>Preferences:</strong> layout, language, appearance, and other settings are stored in Chrome extension storage on your device.</li>
 <li><strong>Thumbnails and screenshots:</strong> images generated at your request and their local cache are stored in Chrome extension storage on your device.</li>
-<li><strong>Page preview information:</strong> when you request a preview, the extension may read the title and preview-image metadata from the selected page. This is used locally for that feature.</li>
+<li><strong>Page preview information:</strong> when you enable Preview mode and grant optional access to saved bookmark sites, the extension retrieves the page's Open Graph or Twitter image metadata for the corresponding bookmark. The preview request is made to that bookmark's website.</li>
 </ul>
+
+<h2>Google API data and Limited Use</h2>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<p>Chrome Top Sites data is accessed only after you explicitly choose to import your most-visited sites and grant the optional Top Sites permission. It is used only to create bookmark entries in your FastDial folder. The extension does not build profiles, track browsing activity, or transmit Top Sites data to the developer or other parties.</p>
+
 <h2>Storage and sharing</h2>
-<p>The extension does not send bookmark data, Top Sites information, settings, page metadata, or screenshots to the developer. It does not sell or share this information with third parties. The extension does not include analytics or advertising trackers.</p>
-<p>When you open a bookmark or choose an image hosted by a website, Chrome makes the normal network request to that website. That website may receive the request and process it under its own privacy policy. This is separate from sending your extension data to the developer.</p>
+<p>The extension does not send bookmark data, Top Sites information, search text, settings, page metadata, or screenshots to the developer. It does not sell or share this information with third parties. The extension does not include analytics or advertising trackers.</p>
+<p>When a tile uses a website favicon, remote logo, background image, or page preview, the browser may request that image or page from the relevant website or image host. When you open a bookmark, Chrome requests the selected website. Those sites may receive your IP address and normal browser request metadata. For page previews, the requested site also receives a request for the bookmark URL. For bulk screenshot capture, Chrome may ask you to grant the optional <code>&lt;all_urls&gt;</code> permission, which grants access to all websites. FastDial requests it only after you start bulk screenshot capture, because Chrome requires it (or <code>activeTab</code>) to capture pages in temporary tabs. The permission is used only for the FastDial bookmarks included in that action. You can revoke it in Chrome's extension settings. This is separate from sending your extension data to the developer.</p>
+<p>Search queries are handled by the default search provider configured in Chrome. That provider receives the query according to its own terms and privacy policy; FastDial does not choose or override the provider.</p>
+
 <h2>Permissions</h2>
-<p>Bookmarks and Top Sites access support the bookmark dashboard and optional initial setup. Storage keeps your settings and locally generated images. Tabs, activeTab, scripting, and optional per-site access support user-initiated tab, screenshot, and preview actions. Context menus provide extension shortcuts. Favicon access displays site icons. Unlimited storage supports locally cached screenshots and settings.</p>
+<p>Bookmarks access supports the dashboard and bookmark management. Top Sites is optional and is requested only when you choose to import your most-visited sites. Search permission lets the search box use your configured default Chrome search provider through the Chrome Search API. ActiveTab supports screenshots of the current tab. Optional per-site access supports page previews, and the optional <code>&lt;all_urls&gt;</code> permission is requested only when you start bulk screenshot capture, because Chrome requires it for capturing temporary tabs. Context menus provide extension shortcuts. Favicon access displays site icons. Storage and unlimitedStorage keep preferences and locally cached images.</p>
+
 <h2>Retention and deletion</h2>
-<p>Settings, cached previews, and screenshots remain in the browser's extension storage until you clear the extension data or remove the extension. Bookmarks are stored by Chrome and are not automatically deleted when FastDial Revanced is removed; manage or delete them in Chrome's bookmark manager.</p>
+<p>Settings, cached previews, and screenshots remain in the browser's extension storage until you clear the extension data or remove the extension. Bookmarks are stored by Chrome and are not automatically deleted when FastDial Revanced is removed; manage or delete them in Chrome's bookmark manager. Site permissions can be reviewed and revoked in Chrome's extension settings.</p>
+
 <h2>Changes to this policy</h2>
 <p>This policy will be updated if the extension's data practices change. The revision date above will be changed accordingly.</p>
+
 <h2>Contact</h2>
 <p>For privacy questions, contact <a href="mailto:berckof@gmail.com">berckof@gmail.com</a>.</p>
 </body>

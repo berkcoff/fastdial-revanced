@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FastDial Revanced",
   "short_name": "__MSG_appName__",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "default_locale": "en",
   "description": "__MSG_appDesc__",
   "icons": {
@@ -21,9 +21,6 @@
   "background": {
     "service_worker": "background.js"
   },
-  "omnibox": {
-    "keyword": "fd"
-  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
@@ -33,15 +30,13 @@
     "open_in_tab": true
   },
   "permissions": [
-    "tabs",
     "activeTab",
     "bookmarks",
     "storage",
-    "topSites",
     "contextMenus",
-    "scripting",
     "favicon",
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "search"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none';"
@@ -60,8 +55,10 @@
       "description": "Create screenshots for all FastDial Revanced bookmarks"
     }
   },
+  "optional_permissions": [
+    "topSites"
+  ],
   "optional_host_permissions": [
-    "http://*/*",
-    "https://*/*"
+    "<all_urls>"
   ]
 }

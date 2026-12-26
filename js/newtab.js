@@ -49,6 +49,7 @@ class FastDialNewTab {
     
     // РќР°СЃС‚СЂР°РёРІР°РµРј РѕР±СЂР°Р±РѕС‚С‡РёРєРё СЃРѕР±С‹С‚РёР№
     this.setupEventListeners();
+    this.bindBackgroundUpdates();
     
     // Р—Р°РіСЂСѓР¶Р°РµРј РїРµСЂРµРІРѕРґС‹
     await this.loadI18n();
@@ -233,6 +234,11 @@ class FastDialNewTab {
   async createBookmarkElement(bookmark) {
     const div = document.createElement('div');
     div.className = 'bookmark-item';
+    div.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.showContextMenu(event, div);
+    });
     div.dataset.bookmarkId = bookmark.id;
     div.dataset.index = bookmark.index || 0;
     
@@ -539,34 +545,25 @@ class FastDialNewTab {
     // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј drag-and-drop
     this.initDragAndDrop();
     
-    // РљРѕРЅС‚РµРєСЃС‚РЅРѕРµ РјРµРЅСЋ
-    document.getElementById('bookmarksGrid').addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      const bookmarkItem = e.target.closest('.bookmark-item');
-      if (bookmarkItem) {
-        this.showContextMenu(e, bookmarkItem);
-      }
-    });
-    
-    // Р—Р°РєСЂС‹С‚РёРµ РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ
-    document.addEventListener('click', () => {
-      this.hideContextMenu();
-    });
-
-    // РљРѕРЅС‚РµРєСЃС‚РЅРѕРµ РјРµРЅСЋ СЃС‚СЂР°РЅРёС†С‹ (РєР°Рє РІ РѕСЂРёРіРёРЅР°Р»Рµ)
+    // Right-clicking empty space opens the page-level menu; bookmark tiles handle their own menu.
     document.addEventListener('contextmenu', (e) => {
-      // РџРѕРєР°Р·С‹РІР°РµРј РєРѕРЅС‚РµРєСЃС‚РЅРѕРµ РјРµРЅСЋ С‚РѕР»СЊРєРѕ РµСЃР»Рё РєР»РёРє РЅРµ РїРѕ Р·Р°РєР»Р°РґРєРµ
       if (!e.target.closest('.bookmark-item')) {
         e.preventDefault();
         this.showPageContextMenu(e);
       }
     });
-    
+
+    // Close the context menu after an outside click.
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#contextMenu')) this.hideContextMenu();
+    });
+
     // РћР±СЂР°Р±РѕС‚С‡РёРєРё РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ
     document.getElementById('contextMenu').addEventListener('click', (e) => {
       const action = e.target.closest('.context-menu-item')?.dataset.action;
-      if (action && this.currentContextBookmark) {
-        this.handleContextAction(action, this.currentContextBookmark);
+      if (action) {
+        if (this.currentContextBookmark) this.handleContextAction(action, this.currentContextBookmark);
+        else this.handlePageContextAction(action);
       }
       this.hideContextMenu();
     });
@@ -620,17 +617,15 @@ class FastDialNewTab {
     });
   }
   
-  handleSearch(query) {
-    if (!query.trim()) return;
-    
-    // Р•СЃР»Рё СЌС‚Рѕ URL, РѕС‚РєСЂС‹РІР°РµРј РЅР°РїСЂСЏРјСѓСЋ
-    if (this.isValidUrl(query)) {
-      this.openUrl(query);
-    } else {
-      // РРЅР°С‡Рµ РІС‹РїРѕР»РЅСЏРµРј РїРѕРёСЃРє РІ Google
-      const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-      this.openUrl(searchUrl);
-    }
+  async handleSearch(query) {
+    const text = String(query || "").trim();
+    if (!text) return;
+    if (this.isValidUrl(text)) { this.openUrl(text); return; }
+    try {
+      const response = await chrome.runtime.sendMessage({ action: "getSettings" });
+      const openInNewTab = !!(response && response.success && response.data && response.data.openLinksInNewTab);
+      await chrome.search.query({ text, disposition: openInNewTab ? "NEW_TAB" : "CURRENT_TAB" });
+    } catch (error) { console.error("Default-provider search failed:", error); }
   }
   
   isValidUrl(string) {
@@ -681,22 +676,39 @@ class FastDialNewTab {
   
   showContextMenu(e, bookmarkItem) {
     const contextMenu = document.getElementById('contextMenu');
+    if (!contextMenu) return;
     this.currentContextBookmark = bookmarkItem;
-    
-    contextMenu.style.display = 'block';
+    const isFolder = bookmarkItem.dataset.isFolder === 'true';
+    const refreshLabel = this.t('refresh');
+    const folderRefreshLabel = this.t('refreshFolder');
+
+    contextMenu.innerHTML = `
+      <div class="context-menu-item" data-action="refresh" style="display: ${isFolder ? 'none' : 'flex'};">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/></svg>
+        ${this.escapeHtml(refreshLabel)}
+      </div>
+      <div class="context-menu-item" data-action="refresh-folder" style="display: ${isFolder ? 'flex' : 'none'};">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/></svg>
+        ${this.escapeHtml(folderRefreshLabel)}
+      </div>
+      <div class="context-menu-item" data-action="edit">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/></svg>
+        ${this.escapeHtml(this.t('edit'))}
+      </div>
+      <div class="context-menu-item" data-action="delete">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>
+        ${this.escapeHtml(this.t('del'))}
+      </div>
+    `;
+
     contextMenu.style.left = e.clientX + 'px';
     contextMenu.style.top = e.clientY + 'px';
-    
-    // РџСЂРѕРІРµСЂСЏРµРј, РЅРµ РІС‹С…РѕРґРёС‚ Р»Рё РјРµРЅСЋ Р·Р° РіСЂР°РЅРёС†С‹ СЌРєСЂР°РЅР°
+    contextMenu.style.display = 'block';
     const rect = contextMenu.getBoundingClientRect();
-    if (rect.right > window.innerWidth) {
-      contextMenu.style.left = (e.clientX - rect.width) + 'px';
-    }
-    if (rect.bottom > window.innerHeight) {
-      contextMenu.style.top = (e.clientY - rect.height) + 'px';
-    }
+    if (rect.right > window.innerWidth) contextMenu.style.left = (e.clientX - rect.width) + 'px';
+    if (rect.bottom > window.innerHeight) contextMenu.style.top = (e.clientY - rect.height) + 'px';
   }
-  
+
   hideContextMenu() {
     document.getElementById('contextMenu').style.display = 'none';
     this.currentContextBookmark = null;
@@ -705,6 +717,11 @@ class FastDialNewTab {
   showPageContextMenu(e) {
     const contextMenu = document.getElementById('contextMenu');
     if (!contextMenu) return;
+    this.currentContextBookmark = null;
+    const refreshOneItem = contextMenu.querySelector('[data-action="refresh"]');
+    const refreshFolderItem = contextMenu.querySelector('[data-action="refresh-folder"]');
+    if (refreshOneItem) refreshOneItem.style.display = 'none';
+    if (refreshFolderItem) refreshFolderItem.style.display = 'none';
 
     // РЎРѕР·РґР°РµРј РјРµРЅСЋ СЃС‚СЂР°РЅРёС†С‹ РєР°Рє РІ РѕСЂРёРіРёРЅР°Р»Рµ
     contextMenu.innerHTML = `
@@ -734,13 +751,6 @@ class FastDialNewTab {
     contextMenu.style.display = 'block';
 
     // РћР±СЂР°Р±РѕС‚С‡РёРєРё РґР»СЏ РјРµРЅСЋ СЃС‚СЂР°РЅРёС†С‹
-    contextMenu.addEventListener('click', (e) => {
-      const action = e.target.closest('.context-menu-item')?.dataset.action;
-      if (action) {
-        this.handlePageContextAction(action);
-        this.hideContextMenu();
-      }
-    });
   }
 
   async handlePageContextAction(action) {
@@ -762,27 +772,63 @@ class FastDialNewTab {
     }
   }
 
-  async refreshAllBookmarks() {
-    // РћР±РЅРѕРІР»СЏРµРј РІСЃРµ СЃРєСЂРёРЅС€РѕС‚С‹
-    for (const bookmark of this.bookmarks) {
-      if (bookmark.url && !bookmark.url.includes('newtab.html?id=')) {
-        try {
-          await chrome.runtime.sendMessage({
-            action: 'createScreenshot',
-            url: bookmark.url
-          });
-        } catch (error) {
-          console.error('Failed to refresh screenshot for:', bookmark.url);
-        }
+  async getBookmarkUrlsRecursive(folderId) {
+    if (!folderId) return [];
+    const urls = [];
+    const children = await chrome.bookmarks.getChildren(folderId);
+    for (const child of children) {
+      if (child.url) {
+        if (this.isValidUrl(child.url) && /^https?:/i.test(child.url)) urls.push(child.url);
+      } else if (child.id) {
+        urls.push(...await this.getBookmarkUrlsRecursive(child.id));
       }
     }
-    
-    // РџРµСЂРµР·Р°РіСЂСѓР¶Р°РµРј СЃС‚СЂР°РЅРёС†Сѓ
-    setTimeout(() => {
-      window.location.reload();
-    }, 1000);
+    return urls;
   }
-  
+
+  async refreshScreenshotUrls(urls) {
+    const uniqueUrls = [...new Set(urls)];
+    if (!uniqueUrls.length) {
+      this.showDragFeedback(this.t('noBookmarks'), 'error');
+      return { count: 0, total: 0, errors: 0 };
+    }
+
+    let count = 0;
+    const failures = [];
+    for (let index = 0; index < uniqueUrls.length; index++) {
+      const url = uniqueUrls[index];
+      this.showDragFeedback((this.t('refreshing') || 'Refreshing') + ' ' + (index + 1) + '/' + uniqueUrls.length, 'info');
+      try {
+        const result = await chrome.runtime.sendMessage({ action: 'createScreenshot', url });
+        if (!result || !result.success) throw new Error(result?.error || 'Screenshot request failed');
+        count++;
+      } catch (error) {
+        failures.push({ url, error: error.message });
+        console.error('Screenshot refresh failed:', url, error);
+      }
+    }
+
+    const summary = (this.t('refreshProgress') || 'Screenshots created') + ': ' + count + '/' + uniqueUrls.length +
+      (failures.length ? ' (' + failures.length + ' ' + (this.t('failed') || 'failed') + ')' : '');
+    this.showDragFeedback(summary, failures.length ? 'error' : 'success');
+    setTimeout(() => this.renderBookmarks(), 300);
+    return { count, total: uniqueUrls.length, errors: failures.length, failures: failures.slice(0, 20) };
+  }
+
+  async refreshAllBookmarks() {
+    try {
+      const granted = await this.requestScreenshotPermission();
+      if (!granted) return;
+      const rootResponse = await chrome.runtime.sendMessage({ action: 'getRootFolderId' });
+      if (!rootResponse?.success || !rootResponse.rootFolderId) throw new Error('FastDial bookmark folder was not found.');
+      const urls = await this.getBookmarkUrlsRecursive(rootResponse.rootFolderId);
+      await this.refreshScreenshotUrls(urls);
+    } catch (error) {
+      console.error('Failed to refresh bookmark screenshots:', error);
+      this.showDragFeedback((this.t('refreshError') || 'Refresh failed') + ': ' + error.message, 'error');
+    }
+  }
+
   async handleContextAction(action, bookmarkItem) {
     const bookmarkId = bookmarkItem.dataset.bookmarkId;
     const url = bookmarkItem.dataset.url;
@@ -790,6 +836,9 @@ class FastDialNewTab {
     switch (action) {
       case 'refresh':
         await this.refreshScreenshot(url, bookmarkItem);
+        break;
+      case 'refresh-folder':
+        await this.refreshFolderScreenshots(bookmarkId);
         break;
       case 'edit':
         this.editBookmark(bookmarkId);
@@ -800,34 +849,39 @@ class FastDialNewTab {
     }
   }
   
-  async refreshScreenshot(url, bookmarkItem) {
+  async requestScreenshotPermission() {
+    const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
+    if (!granted) {
+      this.showDragFeedback(this.t('permissionDenied'), 'error');
+      return false;
+    }
+    return true;
+  }
+
+  async refreshScreenshot(url) {
     try {
-      console.log('Refreshing screenshot for:', url);
-      
-      // РџРѕРєР°Р·С‹РІР°РµРј РёРЅСЃС‚СЂСѓРєС†РёРё РґР»СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
-      const userConfirmed = confirm(this.t('refreshGuide'));
-      
-      if (!userConfirmed) {
-        return;
-      }
-      
-      // РћС‚РєСЂС‹РІР°РµРј СЃС‚СЂР°РЅРёС†Сѓ РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ
-      chrome.tabs.create({ url: url }, (tab) => {
-        if (chrome.runtime.lastError) {
-          console.error('Failed to open tab:', chrome.runtime.lastError.message);
-          alert(this.t('openError') + ': ' + chrome.runtime.lastError.message);
-          return;
-        }
-        
-        // РџРѕРєР°Р·С‹РІР°РµРј РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅСѓСЋ РёРЅСЃС‚СЂСѓРєС†РёСЋ
-   });
-      
+      if (!url || !await this.requestScreenshotPermission()) return;
+      this.showDragFeedback(this.t('refreshing') || this.t('refresh'), 'info');
+      const result = await chrome.runtime.sendMessage({ action: 'createScreenshot', url });
+      if (!result || !result.success) throw new Error(result?.error || 'Screenshot refresh failed');
+      this.showDragFeedback(this.t('refreshDone') || this.t('refresh'), 'success');
     } catch (error) {
       console.error('Failed to refresh screenshot:', error);
-      alert(this.t('refreshError') + ': ' + error.message);
+      this.showDragFeedback((this.t('refreshError') || 'Refresh failed') + ': ' + error.message, 'error');
     }
   }
-  
+
+  async refreshFolderScreenshots(folderId) {
+    try {
+      if (!folderId || !await this.requestScreenshotPermission()) return;
+      const urls = await this.getBookmarkUrlsRecursive(folderId);
+      await this.refreshScreenshotUrls(urls);
+    } catch (error) {
+      console.error('Failed to refresh folder screenshots:', error);
+      this.showDragFeedback((this.t('refreshError') || 'Refresh failed') + ': ' + error.message, 'error');
+    }
+  }
+
   editBookmark(bookmarkId) {
     // РќР°Р№РґРµРј Р·Р°РєР»Р°РґРєСѓ РїРѕ ID
     const bookmark = this.bookmarks.find(b => b.id === bookmarkId);
@@ -839,7 +893,13 @@ class FastDialNewTab {
   async deleteBookmark(bookmarkId) {
     if (confirm(this.t('deleteConfirm'))) {
       try {
-        await chrome.bookmarks.remove(bookmarkId);
+        const [bookmark] = await chrome.bookmarks.get(bookmarkId);
+        if (!bookmark) throw new Error('Bookmark or folder was not found.');
+        if (bookmark.url) {
+          await chrome.bookmarks.remove(bookmarkId);
+        } else {
+          await chrome.bookmarks.removeTree(bookmarkId);
+        }
         await this.loadBookmarks();
       } catch (error) {
         console.error('Failed to delete bookmark:', error);
@@ -940,6 +1000,8 @@ class FastDialNewTab {
     
     try {
       // РџРѕР»СѓС‡Р°РµРј С‚РѕРї-СЃР°Р№С‚С‹ Рё СЃРѕР·РґР°РµРј Р·Р°РєР»Р°РґРєРё
+      const granted = await chrome.permissions.request({ permissions: ["topSites"] });
+      if (!granted) throw new Error("Top Sites permission was not granted.");
       const topSites = await chrome.topSites.get();
       
       for (const site of topSites.slice(0, 12)) {
@@ -954,13 +1016,19 @@ class FastDialNewTab {
       
     } catch (error) {
       console.error('Failed to create default bookmarks:', error);
-      alert(this.t('createError'));
+      alert(error && /permission/i.test(error.message || '') ? this.t('permissionDenied') : this.t('createError'));
     } finally {
       btn.innerHTML = originalText;
       btn.disabled = false;
     }
   }
   
+  bindBackgroundUpdates() {
+    chrome.runtime.onMessage.addListener((message) => {
+      if (message && message.action === 'reloadFastDialData') this.loadBookmarks();
+    });
+  }
+
   async loadI18n() {
     const stored = await chrome.storage.local.get('uiLanguage');
     const lang = stored.uiLanguage || (chrome.i18n.getUILanguage().toLowerCase().startsWith('ru') ? 'ru' : 'en');
