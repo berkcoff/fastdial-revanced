@@ -683,7 +683,7 @@ class FastDialNewTab {
       const openInNewTab = response.success && response.data.openLinksInNewTab;
       
       if (openInNewTab) {
-        window.open(url, '_blank');
+        await chrome.tabs.create({ url, active: true });
       } else {
         this.openUrl(url);
       }
