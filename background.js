@@ -24,6 +24,8 @@ function screenshotStorageKey(url) { return 'screenshot_' + encodeURIComponent(u
 class FastDialService {
   constructor() {
     this.rootFolderId = null;
+    this.contextMenuUpdatePromise = null;
+    this.contextMenuUpdateRequested = false;
     this.settings = new Map();
     this.originalActiveTabId = null;
     this.setupEventListeners();
@@ -180,77 +182,140 @@ class FastDialService {
 }
 
   async setupContextMenu() {
-    // Р В РІР‚в„ўР В РЎвЂ™Р В РІР‚вЂњР В РЎСљР В РЎвЂє: Р В Р в‚¬Р В РўвЂР В Р’В°Р В Р’В»Р РЋР РЏР В Р’ВµР В РЎВ Р В Р вЂ Р РЋР С“Р В Р’Вµ Р РЋР С“Р РЋРЎвЂњР РЋРІР‚В°Р В Р’ВµР РЋР С“Р РЋРІР‚С™Р В Р вЂ Р РЋРЎвЂњР РЋР вЂ№Р РЋРІР‚В°Р В РЎвЂР В Р’Вµ Р РЋР РЉР В Р’В»Р В Р’ВµР В РЎВР В Р’ВµР В Р вЂ¦Р РЋРІР‚С™Р РЋРІР‚в„– Р В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№ Р В РЎвЂ”Р В Р’ВµР РЋР вЂљР В Р’ВµР В РўвЂ Р РЋР С“Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р вЂ¦Р В РЎвЂР В Р’ВµР В РЎВ Р В Р вЂ¦Р В РЎвЂўР В Р вЂ Р РЋРІР‚в„–Р РЋРІР‚В¦
-    chrome.contextMenus.removeAll();
-    
-    if (this.rootFolderId) {
+    this.contextMenuUpdateRequested = true;
+    if (this.contextMenuUpdatePromise) return this.contextMenuUpdatePromise;
+
+    this.contextMenuUpdatePromise = (async () => {
+      while (this.contextMenuUpdateRequested) {
+        this.contextMenuUpdateRequested = false;
+        await this.rebuildContextMenu();
+      }
+    })().catch((error) => {
+      console.error('Failed to rebuild FastDial context menu:', error);
+    }).finally(() => {
+      this.contextMenuUpdatePromise = null;
+      if (this.contextMenuUpdateRequested) this.setupContextMenu();
+    });
+
+    return this.contextMenuUpdatePromise;
+  }
+
+  async removeAllContextMenus() {
+    await new Promise((resolve, reject) => {
       try {
-        // Р В РЎСџР В РЎвЂўР В Р’В»Р РЋРЎвЂњР РЋРІР‚РЋР В Р’В°Р В Р’ВµР В РЎВ Р РЋР С“Р РЋРІР‚С™Р РЋР вЂљР РЋРЎвЂњР В РЎвЂќР РЋРІР‚С™Р РЋРЎвЂњР РЋР вЂљР РЋРЎвЂњ Р В РЎвЂ”Р В Р’В°Р В РЎвЂ”Р В РЎвЂўР В РЎвЂќ
-        const folders = await this.getBookmarkFolders();
-        
-        // Р В Р Р‹Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р’ВµР В РЎВ Р В РЎвЂ“Р В Р’В»Р В Р’В°Р В Р вЂ Р В Р вЂ¦Р В РЎвЂўР В Р’Вµ Р В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№ "Fast Dial"
-        chrome.contextMenus.create({
-          id: 'fastdial-main',
-          title: 'FastDial Revanced',
-          contexts: ['all']
+        chrome.contextMenus.removeAll(() => {
+          const error = chrome.runtime.lastError;
+          if (error) reject(new Error(error.message));
+          else resolve();
         });
-        
-        // Р В Р Р‹Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р’ВµР В РЎВ Р В РЎвЂ”Р РЋРЎвЂњР В Р вЂ¦Р В РЎвЂќР РЋРІР‚С™ "Save" Р В Р вЂ  Р В РЎвЂќР В РЎвЂўР РЋР вЂљР В Р вЂ¦Р В Р’ВµР В Р вЂ Р В РЎвЂўР В РІвЂћвЂ“ Р В РЎвЂ”Р В Р’В°Р В РЎвЂ”Р В РЎвЂќР В Р’Вµ
-          chrome.contextMenus.create({
-          id: `save-to-${this.rootFolderId}`,
-          title: chrome.i18n.getMessage('saveTitle'),
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  async createContextMenuItem(properties) {
+    await new Promise((resolve, reject) => {
+      try {
+        chrome.contextMenus.create(properties, () => {
+          const error = chrome.runtime.lastError;
+          if (error) reject(new Error(error.message));
+          else resolve();
+        });
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  async rebuildContextMenu() {
+    await this.removeAllContextMenus();
+
+    const items = [];
+    if (this.rootFolderId) {
+      const folders = await this.getBookmarkFolders();
+      items.push({
+        id: 'fastdial-main',
+        title: 'FastDial Revanced',
+        contexts: ['all']
+      });
+      items.push({
+        id: `save-to-${this.rootFolderId}`,
+        title: chrome.i18n.getMessage('saveTitle'),
+        contexts: ['all'],
+        parentId: 'fastdial-main'
+      });
+
+      if (folders.length > 0) {
+        items.push({
+          id: 'fastdial-separator',
+          type: 'separator',
           contexts: ['all'],
           parentId: 'fastdial-main'
         });
-        
-        // Р В Р Р‹Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р’ВµР В РЎВ Р В РЎвЂ”Р В РЎвЂўР В РўвЂР В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№ Р В РўвЂР В Р’В»Р РЋР РЏ Р В РЎвЂќР В Р’В°Р В Р’В¶Р В РўвЂР В РЎвЂўР В РІвЂћвЂ“ Р В РЎвЂ”Р В Р’В°Р В РЎвЂ”Р В РЎвЂќР В РЎвЂ
-        if (folders.length > 0) {
-          chrome.contextMenus.create({
-            id: 'fastdial-separator',
-            type: 'separator',
+
+        for (const folder of folders) {
+          items.push({
+            id: `folder-${folder.id}`,
+            title: folder.title,
             contexts: ['all'],
             parentId: 'fastdial-main'
           });
-          
-          for (const folder of folders) {
-                chrome.contextMenus.create({
-              id: `folder-${folder.id}`,
-              title: folder.title,
-              contexts: ['all'],
-              parentId: 'fastdial-main'
-            });
-            
-            chrome.contextMenus.create({
-              id: `save-to-${folder.id}`,
-              title: chrome.i18n.getMessage('saveTitle'),
-              contexts: ['all'],
-              parentId: `folder-${folder.id}`
-            });
-          }
+          items.push({
+            id: `save-to-${folder.id}`,
+            title: chrome.i18n.getMessage('saveTitle'),
+            contexts: ['all'],
+            parentId: `folder-${folder.id}`
+          });
         }
-        
-        console.log('Context menu created successfully');
+      }
+    } else {
+      items.push({
+        id: 'save-to-fastdial-simple',
+        title: chrome.i18n.getMessage('saveTitle'),
+        contexts: ['all']
+      });
+    }
 
-        // Р В РЎСџР РЋРЎвЂњР В Р вЂ¦Р В РЎвЂќР РЋРІР‚С™ Р В РЎвЂќР В РЎвЂўР В Р вЂ¦Р РЋРІР‚С™Р В Р’ВµР В РЎвЂќР РЋР С“Р РЋРІР‚С™Р В Р вЂ¦Р В РЎвЂўР В РЎвЂ“Р В РЎвЂў Р В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№ Р В РўвЂР В Р’В»Р РЋР РЏ Р РЋР С“Р В РЎвЂўР В Р’В·Р В РўвЂР В Р’В°Р В Р вЂ¦Р В РЎвЂР РЋР РЏ Р РЋР С“Р В РЎвЂќР РЋР вЂљР В РЎвЂР В Р вЂ¦Р РЋРІвЂљВ¬Р В РЎвЂўР РЋРІР‚С™Р В Р’В° Р РЋРІР‚С™Р В Р’ВµР В РЎвЂќР РЋРЎвЂњР РЋРІР‚В°Р В Р’ВµР В РІвЂћвЂ“ Р В Р вЂ Р В РЎвЂќР В Р’В»Р В Р’В°Р В РўвЂР В РЎвЂќР В РЎвЂ
-        chrome.contextMenus.create({
-          id: 'fastdial-capture-current',
-          title: chrome.i18n.getMessage('captureScreenshotTitle'),
-          contexts: ['page']
-        });
+    items.push({
+      id: 'fastdial-capture-current',
+      title: chrome.i18n.getMessage('captureScreenshotTitle'),
+      contexts: ['page']
+    });
+    items.push({
+      id: 'fastdial-options',
+      title: chrome.i18n.getMessage('openSettingsTitle'),
+      contexts: ['action']
+    });
+
+    try {
+      for (const item of items) await this.createContextMenuItem(item);
+      console.log('FastDial context menu rebuilt successfully');
     } catch (error) {
-        console.error('Failed to create context menu:', error);
-        
-        // Fallback - Р В РЎвЂ”Р РЋР вЂљР В РЎвЂўР РЋР С“Р РЋРІР‚С™Р В РЎвЂўР В Р’Вµ Р В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№
-        chrome.contextMenus.create({
-          id: 'save-to-fastdial-simple',
-          title: chrome.i18n.getMessage('saveTitle'),
-          contexts: ['all']
-        });
-        chrome.contextMenus.create({
-          id: 'fastdial-capture-current',
-          title: chrome.i18n.getMessage('captureScreenshotTitle'),
-          contexts: ['page']
-        });
+      console.error('Failed to create FastDial context menu item:', error);
+      try {
+        await this.removeAllContextMenus();
+        const fallbackItems = [
+          {
+            id: 'save-to-fastdial-simple',
+            title: chrome.i18n.getMessage('saveTitle'),
+            contexts: ['all']
+          },
+          {
+            id: 'fastdial-capture-current',
+            title: chrome.i18n.getMessage('captureScreenshotTitle'),
+            contexts: ['page']
+          },
+          {
+            id: 'fastdial-options',
+            title: chrome.i18n.getMessage('openSettingsTitle'),
+            contexts: ['action']
+          }
+        ];
+        for (const item of fallbackItems) await this.createContextMenuItem(item);
+        console.warn('FastDial fallback context menu created');
+      } catch (fallbackError) {
+        console.error('Failed to create FastDial fallback context menu:', fallbackError);
       }
     }
   }
@@ -287,11 +352,7 @@ class FastDialService {
 
     // Р В РІР‚СњР В РЎвЂўР В Р’В±Р В Р’В°Р В Р вЂ Р В Р’В»Р РЋР РЏР В Р’ВµР В РЎВ Р В РЎвЂќР В РЎвЂўР В Р вЂ¦Р РЋРІР‚С™Р В Р’ВµР В РЎвЂќР РЋР С“Р РЋРІР‚С™Р В Р вЂ¦Р В РЎвЂўР В Р’Вµ Р В РЎВР В Р’ВµР В Р вЂ¦Р РЋР вЂ№ Р В РўвЂР В Р’В»Р РЋР РЏ Р В РЎвЂР В РЎвЂќР В РЎвЂўР В Р вЂ¦Р В РЎвЂќР В РЎвЂ Р РЋР вЂљР В Р’В°Р РЋР С“Р РЋРІвЂљВ¬Р В РЎвЂР РЋР вЂљР В Р’ВµР В Р вЂ¦Р В РЎвЂР РЋР РЏ
     chrome.runtime.onInstalled.addListener(() => {
-      chrome.contextMenus.create({
-        id: 'fastdial-options',
-        title: chrome.i18n.getMessage('openSettingsTitle'),
-        contexts: ['action']
-      });
+      console.log('FastDial Revanced installed or updated');
     });
 
     // Р В РЎвЂєР В Р’В±Р РЋР вЂљР В Р’В°Р В Р’В±Р В РЎвЂўР РЋРІР‚С™Р РЋРІР‚РЋР В РЎвЂР В РЎвЂќ Р В РўвЂР В Р’В»Р РЋР РЏ Р В РЎвЂўР РЋРІР‚С™Р В РЎвЂќР РЋР вЂљР РЋРІР‚в„–Р РЋРІР‚С™Р В РЎвЂР РЋР РЏ Р В Р вЂ¦Р В Р’В°Р РЋР С“Р РЋРІР‚С™Р РЋР вЂљР В РЎвЂўР В Р’ВµР В РЎвЂќ

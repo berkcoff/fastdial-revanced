@@ -10,9 +10,12 @@ async function resetSimpleSettings(){if(!confirm(t('resetConfirm')))return;const
 function openSimpleNewTab(){chrome.tabs.create({url:'chrome://newtab/'});}
 document.addEventListener('DOMContentLoaded',()=>{loadSimpleSettings();document.getElementById('saveSettingsBtn')?.addEventListener('click',saveSimpleSettings);document.getElementById('resetSettingsBtn')?.addEventListener('click',resetSimpleSettings);document.getElementById('openNewTabBtn')?.addEventListener('click',openSimpleNewTab);document.getElementById('uiLanguage')?.addEventListener('change',async event=>{const lang=event.target.value;applyOptionsLanguage(lang);try{await chrome.storage.local.set({uiLanguage:lang});}catch(error){console.error('Failed to save interface language:',error);showSimpleStatus(t('saveError'),'error');}});});
 
-// FastDial backup format: settings + bookmark tree + optional screenshot cache.
+// FastDial backup format: complete snapshot of extension storage and bookmark tree.
 const FASTDIAL_BACKUP_FORMAT = 'fastdial-backup';
-const FASTDIAL_BACKUP_VERSION = 1;
+const FASTDIAL_BACKUP_VERSION = 2;
+const FASTDIAL_MAX_BOOKMARKS = 20000;
+const FASTDIAL_MAX_DEPTH = 32;
+
 function downloadFastDialJson(data, filename) {
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   const objectUrl = URL.createObjectURL(blob);
@@ -21,74 +24,160 @@ function downloadFastDialJson(data, filename) {
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
 }
-async function createFastDialBackup(includeScreenshots) {
+function fastDialTimestamp() { return new Date().toISOString().replace(/[:.]/g, '-'); }
+function splitFastDialStorage(data) {
+  const settings = {}; const screenshots = {};
+  for (const [key, value] of Object.entries(data)) {
+    if (key === 'rootFolderId') continue;
+    if (key.startsWith('screenshot_')) screenshots[key] = value;
+    else settings[key] = value;
+  }
+  return { settings, screenshots };
+}
+async function calculateFastDialChecksum(data) {
+  const payload = { ...data };
+  delete payload.checksum;
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+async function createFastDialBackup() {
   const localData = await chrome.storage.local.get(null);
   const rootFolderId = localData.rootFolderId;
   if (!rootFolderId) throw new Error(t('rootMissing'));
   const treeResult = await chrome.bookmarks.getSubTree(rootFolderId);
-  if (!treeResult || !treeResult[0]) throw new Error(t('folderReadError'));
-  const settings = {}; const screenshots = {};
-  for (const [key, value] of Object.entries(localData)) {
-    if (key === 'rootFolderId') continue;
-    if (key.startsWith('screenshot_')) { if (includeScreenshots) screenshots[key] = value; }
-    else settings[key] = value;
-  }
-  return { format: FASTDIAL_BACKUP_FORMAT, version: FASTDIAL_BACKUP_VERSION, exportedAt: new Date().toISOString(), settings, bookmarks: treeResult[0], screenshots, includesScreenshots: Boolean(includeScreenshots) };
+  if (!treeResult || !treeResult[0] || !Array.isArray(treeResult[0].children)) throw new Error(t('folderReadError'));
+  const { settings, screenshots } = splitFastDialStorage(localData);
+  const backup = {
+    format: FASTDIAL_BACKUP_FORMAT,
+    version: FASTDIAL_BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    settings,
+    bookmarks: treeResult[0],
+    screenshots,
+    includesScreenshots: true
+  };
+  backup.checksum = await calculateFastDialChecksum(backup);
+  return backup;
 }
 function countFastDialNodes(node) {
   const result = { bookmarks: 0, folders: 0 };
   for (const child of node.children || []) {
-    if (child.url) result.bookmarks += 1;
+    if (typeof child.url === 'string') result.bookmarks += 1;
     else { result.folders += 1; const nested = countFastDialNodes(child); result.bookmarks += nested.bookmarks; result.folders += nested.folders; }
   }
   return result;
 }
+async function validateFastDialBackup(data) {
+  if (!data || data.format !== FASTDIAL_BACKUP_FORMAT || ![1, FASTDIAL_BACKUP_VERSION].includes(data.version) || data.includesScreenshots !== true) throw new Error(t('invalidBackup'));
+  if (!data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings)) throw new Error(t('invalidSettings'));
+  if (Object.prototype.hasOwnProperty.call(data.settings, 'rootFolderId') || Object.keys(data.settings).some(key => key.startsWith('screenshot_'))) throw new Error(t('invalidSettings'));
+  if (!data.bookmarks || typeof data.bookmarks !== 'object' || !Array.isArray(data.bookmarks.children)) throw new Error(t('invalidTiles'));
+  if (!data.screenshots || typeof data.screenshots !== 'object' || Array.isArray(data.screenshots)) throw new Error(t('invalidScreenshots'));
+  let total = 0;
+  function checkNode(node, depth) {
+    total += 1;
+    if (total > FASTDIAL_MAX_BOOKMARKS || depth > FASTDIAL_MAX_DEPTH || !node || typeof node !== 'object' || typeof node.title !== 'string') throw new Error(t('invalidTiles'));
+    if (typeof node.url === 'string') {
+      let parsed;
+      try { parsed = new URL(node.url); } catch (_) { throw new Error(t('invalidTiles')); }
+      if (!['http:', 'https:', 'ftp:', 'file:'].includes(parsed.protocol)) throw new Error(t('invalidTiles'));
+      if (node.children !== undefined) throw new Error(t('invalidTiles'));
+    } else {
+      if (!Array.isArray(node.children)) throw new Error(t('invalidTiles'));
+      for (const child of node.children) checkNode(child, depth + 1);
+    }
+  }
+  for (const child of data.bookmarks.children) checkNode(child, 1);
+  for (const [key, value] of Object.entries(data.screenshots)) {
+    if (!key.startsWith('screenshot_') || typeof value !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/i.test(value)) throw new Error(t('invalidScreenshots'));
+  }
+  if (data.version === FASTDIAL_BACKUP_VERSION) {
+    if (typeof data.checksum !== 'string' || !/^[a-f0-9]{64}$/i.test(data.checksum) || await calculateFastDialChecksum(data) !== data.checksum.toLowerCase()) throw new Error(t('backupIntegrityError'));
+  }
+  return total;
+}
+async function createFastDialBookmarkNode(node, parentId, stats) {
+  if (typeof node.url === 'string') {
+    await chrome.bookmarks.create({ parentId, title: node.title, url: node.url });
+    stats.bookmarks += 1;
+    return;
+  }
+  const folder = await chrome.bookmarks.create({ parentId, title: node.title });
+  stats.folders += 1;
+  for (const child of node.children) await createFastDialBookmarkNode(child, folder.id, stats);
+}
+async function replaceFastDialBookmarkChildren(rootId, tree, stats) {
+  const existing = await chrome.bookmarks.getChildren(rootId);
+  for (const child of existing) {
+    if (child.url) await chrome.bookmarks.remove(child.id);
+    else await chrome.bookmarks.removeTree(child.id);
+  }
+  for (const child of tree.children) await createFastDialBookmarkNode(child, rootId, stats);
+}
+async function writeFastDialStorageSnapshot(snapshot, rootFolderId) {
+  const current = await chrome.storage.local.get(null);
+  const removeKeys = Object.keys(current).filter(key => key !== 'rootFolderId');
+  for (let i = 0; i < removeKeys.length; i += 100) await chrome.storage.local.remove(removeKeys.slice(i, i + 100));
+  const allEntries = { ...snapshot.settings, ...snapshot.screenshots, rootFolderId };
+  const entries = Object.entries(allEntries);
+  for (let i = 0; i < entries.length; i += 25) await chrome.storage.local.set(Object.fromEntries(entries.slice(i, i + 25)));
+}
 async function exportFastDialData() {
   try {
-    const backup = await createFastDialBackup(document.getElementById('includeScreenshots').checked);
-    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    downloadFastDialJson(backup, 'fastdial-backup-' + stamp + '.json');
+    const backup = await createFastDialBackup();
     const counts = countFastDialNodes(backup.bookmarks);
-    showSimpleStatus(t('exportReady') + ': ' + counts.bookmarks + ', ' + Object.keys(backup.screenshots).length + '.', 'success');
-  } catch (error) { console.error('FastDial export failed:', error); showSimpleStatus(t('exportError') + ': ' + error.message, 'error'); }
-}
-function validateFastDialBackup(data) {
-  if (!data || data.format !== FASTDIAL_BACKUP_FORMAT || data.version !== FASTDIAL_BACKUP_VERSION) throw new Error(t('invalidBackup'));
-  if (!data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings)) throw new Error(t('invalidSettings'));
-  if (!data.bookmarks || typeof data.bookmarks !== 'object' || !Array.isArray(data.bookmarks.children)) throw new Error(t('invalidTiles'));
-  if (data.screenshots !== undefined && (!data.screenshots || typeof data.screenshots !== 'object' || Array.isArray(data.screenshots))) throw new Error(t('invalidScreenshots'));
-}
-async function mergeFastDialBookmarkNode(node, parentId, stats) {
-  if (!node || typeof node.title !== 'string') return;
-  const children = await chrome.bookmarks.getChildren(parentId);
-  if (typeof node.url === 'string') {
-    let parsed; try { parsed = new URL(node.url); } catch (_) { stats.skipped += 1; return; }
-    if (!['http:', 'https:', 'ftp:', 'file:'].includes(parsed.protocol)) { stats.skipped += 1; return; }
-    if (children.some(child => child.url === node.url)) { stats.skipped += 1; return; }
-    await chrome.bookmarks.create({ parentId, title: node.title, url: node.url }); stats.bookmarks += 1; return;
+    downloadFastDialJson(backup, 'fastdial-backup-' + fastDialTimestamp() + '.json');
+    showSimpleStatus(t('exportReady') + ': ' + counts.bookmarks + ', ' + counts.folders + ', ' + Object.keys(backup.settings).length + ', ' + Object.keys(backup.screenshots).length + '.', 'success');
+  } catch (error) {
+    console.error('FastDial export failed:', error);
+    showSimpleStatus(t('exportError') + ': ' + error.message, 'error');
   }
-  let folder = children.find(child => !child.url && child.title === node.title);
-  if (!folder) { folder = await chrome.bookmarks.create({ parentId, title: node.title }); stats.folders += 1; }
-  for (const child of node.children || []) await mergeFastDialBookmarkNode(child, folder.id, stats);
 }
 async function importFastDialData(file) {
+  let safetySnapshot = null;
+  let rootFolderId = null;
+  let mutationStarted = false;
   try {
-    const backup = JSON.parse(await file.text()); validateFastDialBackup(backup);
-    if (!confirm(t('importConfirm'))) return;
-    const before = await createFastDialBackup(true);
-    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    downloadFastDialJson(before, 'fastdial-before-import-' + stamp + '.json');
+    if (!file || file.size > 100 * 1024 * 1024) throw new Error(t('invalidBackup'));
+    const backup = JSON.parse(await file.text());
+    await validateFastDialBackup(backup);
     const current = await chrome.storage.local.get('rootFolderId');
-    if (!current.rootFolderId) throw new Error(t('rootMissing'));
-    const settingsToRestore = { ...backup.settings }; delete settingsToRestore.rootFolderId;
-    for (const key of Object.keys(settingsToRestore)) if (key.startsWith('screenshot_')) delete settingsToRestore[key];
-    await chrome.storage.local.set(settingsToRestore);
-    const stats = { bookmarks: 0, folders: 0, skipped: 0 };
-    for (const child of backup.bookmarks.children || []) await mergeFastDialBookmarkNode(child, current.rootFolderId, stats);
-    const screenshotEntries = Object.entries(backup.screenshots || {}).filter(([key, value]) => key.startsWith('screenshot_') && typeof value === 'string' && value.startsWith('data:image/'));
-    for (let i = 0; i < screenshotEntries.length; i += 5) await chrome.storage.local.set(Object.fromEntries(screenshotEntries.slice(i, i + 5)));
-    showSimpleStatus(t('importComplete') + ': ' + stats.bookmarks + ', ' + stats.folders + ', ' + stats.skipped + ', ' + screenshotEntries.length + '.', 'success');
-  } catch (error) { console.error('FastDial import failed:', error); showSimpleStatus(t('importError') + ': ' + error.message, 'error'); }
+    rootFolderId = current.rootFolderId;
+    if (!rootFolderId) throw new Error(t('rootMissing'));
+    const rootTree = await chrome.bookmarks.getSubTree(rootFolderId);
+    if (!rootTree || !rootTree[0] || !Array.isArray(rootTree[0].children)) throw new Error(t('folderReadError'));
+    if (!confirm(t('importConfirm'))) return;
+
+    safetySnapshot = await createFastDialBackup();
+    downloadFastDialJson(safetySnapshot, 'fastdial-before-restore-' + fastDialTimestamp() + '.json');
+
+    mutationStarted = true;
+    const bookmarkStats = { bookmarks: 0, folders: 0 };
+    await replaceFastDialBookmarkChildren(rootFolderId, backup.bookmarks, bookmarkStats);
+    await writeFastDialStorageSnapshot(backup, rootFolderId);
+
+    const counts = countFastDialNodes(backup.bookmarks);
+    showSimpleStatus(t('importComplete') + ': ' + counts.bookmarks + ', ' + counts.folders + ', ' + Object.keys(backup.settings).length + ', ' + Object.keys(backup.screenshots).length + '.', 'success');
+    setTimeout(() => location.reload(), 1200);
+  } catch (error) {
+    console.error('FastDial import failed:', error);
+    if (mutationStarted && safetySnapshot && rootFolderId) {
+      try {
+        const rollbackStats = { bookmarks: 0, folders: 0 };
+        await replaceFastDialBookmarkChildren(rootFolderId, safetySnapshot.bookmarks, rollbackStats);
+        await writeFastDialStorageSnapshot(safetySnapshot, rootFolderId);
+        showSimpleStatus(t('importRolledBack') + ' ' + error.message, 'error');
+        setTimeout(() => location.reload(), 1800);
+        return;
+      } catch (rollbackError) {
+        console.error('FastDial rollback failed:', rollbackError);
+        showSimpleStatus(t('importRollbackFailed') + ' ' + error.message, 'error');
+        return;
+      }
+    }
+    showSimpleStatus(t('importError') + ': ' + error.message, 'error');
+  }
 }
 document.addEventListener('DOMContentLoaded', () => {
   const exportButton = document.getElementById('exportFastDialBtn');
