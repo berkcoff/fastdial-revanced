@@ -34,7 +34,8 @@ const required = [
   manifest.icons?.['48'],
   manifest.icons?.['128'],
   'privacy.html',
-  'options-simple.html'
+  'options-simple.html',
+  'donate.html'
 ].filter(Boolean);
 
 for (const relative of required) {
@@ -52,7 +53,8 @@ const runtimeJs = [
   manifest.background?.service_worker,
   'js/newtab.js',
   'js/popup.js',
-  'js/options-simple.js'
+  'js/options-simple.js',
+  'js/donate.js'
 ].filter(Boolean);
 
 for (const relative of runtimeJs) {
@@ -68,7 +70,7 @@ for (const relative of runtimeJs) {
   }
 }
 
-for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html']) {
+for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html', 'donate.html']) {
   if (!exists(html)) continue;
   const source = fs.readFileSync(path.join(root, html), 'utf8');
   if (/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(source)) {

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>FastDial Revanced - Donations</title><link rel="stylesheet" href="css/donate.css"></head>
+<body><main class="donate-shell">
+<header class="topbar"><a class="brand" href="newtab.html"><img src="images/icon48.png" alt=""><span>FastDial Revanced</span></a><a class="back-link" href="newtab.html" data-i18n="donateBack">Back to FastDial</a></header>
+<section class="intro"><p class="eyebrow" data-i18n="donateEyebrow">SUPPORT THE PROJECT</p><h1 data-i18n="donateTitle">Support FastDial Revanced</h1><p data-i18n="donateIntro">Donations go directly to my Trust Wallet. Choose an asset below.</p></section>
+<section class="donation-card" aria-label="Donation details" data-i18n-attr="aria-label:donateDetails"><div class="selectors">
+<div class="field"><label for="assetSelect" data-i18n="donateAssetLabel">Cryptocurrency</label><select id="assetSelect"></select></div>
+<div class="field" id="networkField" hidden><label for="networkSelect" data-i18n="donateNetworkLabel">Network</label><select id="networkSelect"></select></div></div>
+<div class="network-banner"><span class="network-caption" data-i18n="donateSendOn">SEND ONLY ON THIS NETWORK</span><strong id="networkName"></strong></div>
+<div class="qr-wrap"><img id="qrImage" src="images/donations/bitcoin.png" alt="Donation QR code" data-i18n-attr="alt:donateQrAlt"></div>
+<div class="address-block"><label for="walletAddress" data-i18n="donateAddressLabel">Wallet address</label><div class="address-row"><code id="walletAddress"></code><button id="copyAddress" type="button" data-i18n="donateCopy">Copy address</button></div><p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p></div>
+<p class="warning" data-i18n="donateWarning">Important: check the selected cryptocurrency and network in your wallet before sending. Transfers on the wrong network may be lost.</p></section>
+<p class="inactive-note" data-i18n="donateXrpNote">XRP donations are temporarily unavailable: the XRP Ledger account has not yet been activated.</p><footer data-i18n="donateFooter">No payment processor or intermediary is used. Never send recovery phrases or private keys.</footer>
+</main><script src="js/donate.js"></script></body></html>

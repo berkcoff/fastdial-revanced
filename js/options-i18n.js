@@ -19,3 +19,5 @@ OPTIONS_I18N.en.titleFieldColor='Title field background';OPTIONS_I18N.ru.titleFi
 OPTIONS_I18N.en.titleTextAlign='Title alignment';OPTIONS_I18N.ru.titleTextAlign='\u0412\u044b\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u043d\u0438\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f';
 OPTIONS_I18N.en.alignLeft='Left';OPTIONS_I18N.ru.alignLeft='\u0421\u043b\u0435\u0432\u0430';OPTIONS_I18N.en.alignCenter='Center';OPTIONS_I18N.ru.alignCenter='\u041f\u043e \u0446\u0435\u043d\u0442\u0440\u0443';OPTIONS_I18N.en.alignRight='Right';OPTIONS_I18N.ru.alignRight='\u0421\u043f\u0440\u0430\u0432\u0430';
 OPTIONS_I18N.en.localBackgroundSaved='Local background saved.';OPTIONS_I18N.ru.localBackgroundSaved='\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0444\u043e\u043d \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.';
+OPTIONS_I18N.en.backToFastDial='Back to FastDial';
+OPTIONS_I18N.ru.backToFastDial=String.fromCharCode(1053,1072,32,1075,1083,1072,1074,1085,1091,1102,32,1089,1090,1088,1072,1085,1080,1094,1091,32,70,97,115,116,68,105,97,108);

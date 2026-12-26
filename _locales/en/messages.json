@@ -61,5 +61,98 @@
   },
   "newFolder": {
     "message": "New folder"
+  },
+  "donatePageTitle": {
+    "message": "FastDial Revanced - Donations"
+  },
+  "donateBack": {
+    "message": "Back to FastDial"
+  },
+  "donateEyebrow": {
+    "message": "SUPPORT THE PROJECT"
+  },
+  "donateTitle": {
+    "message": "Support FastDial Revanced"
+  },
+  "donateIntro": {
+    "message": "Donations go directly to my Trust Wallet. Choose an asset below."
+  },
+  "donateDetails": {
+    "message": "Donation details"
+  },
+  "donateAssetLabel": {
+    "message": "Cryptocurrency"
+  },
+  "donateNetworkLabel": {
+    "message": "Network"
+  },
+  "donateSendOn": {
+    "message": "SEND ONLY ON THIS NETWORK"
+  },
+  "donateQrAlt": {
+    "message": "Donation QR code"
+  },
+  "donateAddressLabel": {
+    "message": "Wallet address"
+  },
+  "donateCopy": {
+    "message": "Copy address"
+  },
+  "donateCopied": {
+    "message": "Address copied"
+  },
+  "donateCopyFailed": {
+    "message": "Could not copy automatically. Select and copy the address."
+  },
+  "donateWarning": {
+    "message": "Important: check the selected cryptocurrency and network in your wallet before sending. Transfers on the wrong network may be lost."
+  },
+  "donateXrpNote": {
+    "message": "XRP donations are temporarily unavailable: the XRP Ledger account has not yet been activated."
+  },
+  "donateXrpOption": {
+    "message": "XRP unavailable (account not activated)"
+  },
+  "donateFooter": {
+    "message": "No payment processor or intermediary is used. Never send recovery phrases or private keys."
+  },
+  "donateNetworkEthereumErc20": {
+    "message": "Ethereum · ERC-20"
+  },
+  "donateNetworkTronTrc20": {
+    "message": "Tron · TRC-20"
+  },
+  "donateNetworkBscBep20": {
+    "message": "BNB Smart Chain · BEP-20"
+  },
+  "donateNetworkSolanaSpl": {
+    "message": "Solana · SPL"
+  },
+  "donateNetworkPolygon": {
+    "message": "Polygon PoS"
+  },
+  "donateNetworkTon": {
+    "message": "TON"
+  },
+  "donateNetworkBitcoin": {
+    "message": "Bitcoin"
+  },
+  "donateNetworkEthereum": {
+    "message": "Ethereum"
+  },
+  "donateNetworkTron": {
+    "message": "Tron"
+  },
+  "donateNetworkLitecoin": {
+    "message": "Litecoin"
+  },
+  "donateNetworkDogecoin": {
+    "message": "Dogecoin"
+  },
+  "donateNetworkSolana": {
+    "message": "Solana"
+  },
+  "donateNetworkBsc": {
+    "message": "BNB Smart Chain"
   }
 }
