@@ -34,11 +34,10 @@ class FastDialNewTab {
     console.log('FastDial Revanced New Tab initializing...');
     
     // РџРѕР»СѓС‡Р°РµРј РєРѕСЂРЅРµРІСѓСЋ РїР°РїРєСѓ РµСЃР»Рё РЅРµ СѓРєР°Р·Р°РЅР°
-    if (!this.currentFolderId) {
-      const response = await this.sendMessageWithRetry({ action: 'getRootFolderId' });
-      if (response && response.success) {
-        this.currentFolderId = response.rootFolderId;
-      }
+    const rootResponse = await this.sendMessageWithRetry({ action: 'getRootFolderId' });
+    if (rootResponse && rootResponse.success) {
+      this.rootFolderId = String(rootResponse.rootFolderId || '');
+      if (!this.currentFolderId) this.currentFolderId = this.rootFolderId;
     }
     
     // Р—Р°РіСЂСѓР¶Р°РµРј Р·Р°РєР»Р°РґРєРё
@@ -383,27 +382,32 @@ class FastDialNewTab {
   }
 
   async goBack() {
-    // РСЃРїРѕР»СЊР·СѓРµРј URL-РЅР°РІРёРіР°С†РёСЋ РєР°Рє РІ РѕСЂРёРіРёРЅР°Р»Рµ
     const urlParams = new URLSearchParams(window.location.search);
     const currentId = urlParams.get('id');
-    
-    if (currentId) {
-      // РџРѕР»СѓС‡Р°РµРј СЂРѕРґРёС‚РµР»СЊСЃРєСѓСЋ РїР°РїРєСѓ
-      const response = await this.sendMessageWithRetry({ 
+    const rootId = String(this.rootFolderId || '');
+
+    // Stop at the FastDial root instead of traversing Chrome bookmark ancestors.
+    if (!currentId || !rootId || currentId === rootId) {
+      window.location.replace('newtab.html');
+      return;
+    }
+
+    try {
+      const response = await this.sendMessageWithRetry({
         action: 'getParentFolder',
-        folderId: currentId 
+        folderId: currentId
       });
-      
-      if (response && response.success && response.parentId) {
-        // РџРµСЂРµС…РѕРґРёРј Рє СЂРѕРґРёС‚РµР»СЊСЃРєРѕР№ РїР°РїРєРµ
-        window.location.href = `newtab.html?id=${response.parentId}`;
-      } else {
-        // РџРµСЂРµС…РѕРґРёРј Рє РєРѕСЂРЅРµРІРѕР№ РїР°РїРєРµ
-        window.location.href = 'newtab.html';
+      if (!response || !response.success || !response.parentId || String(response.parentId) === rootId) {
+        window.location.replace('newtab.html');
+        return;
       }
+      window.location.replace(`newtab.html?id=${encodeURIComponent(response.parentId)}`);
+    } catch (error) {
+      console.error('Failed to navigate to parent FastDial folder:', error);
+      window.location.replace('newtab.html');
     }
   }
-  
+
   /**
    * РџРѕР»СѓС‡Р°РµС‚ URL РёРєРѕРЅРєРё СЃР°Р№С‚Р° СЃ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµРј Chrome Favicon API (РµСЃР»Рё РґРѕСЃС‚СѓРїРµРЅ)
    * РёР»Рё Google Favicon API РєР°Рє fallback

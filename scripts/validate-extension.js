@@ -129,6 +129,16 @@ if (!backgroundSource.includes('if (!temporary && ready.url !== target.href)')) 
   fail('Temporary screenshot tabs must allow legitimate HTTP redirects while preserving the original bookmark cache key.');
 }
 
+const goBackStart = newtabSource.indexOf('async goBack() {');
+const goBackEnd = newtabSource.indexOf('  /**', goBackStart);
+const goBackMethod = newtabSource.slice(goBackStart, goBackEnd);
+if (!newtabSource.includes("action: 'getRootFolderId'") || !newtabSource.includes('this.rootFolderId = String(rootResponse.rootFolderId')) {
+  fail('New-tab pages must load the FastDial root folder ID even when opened with a folder query parameter.');
+}
+if (goBackStart < 0 || !goBackMethod.includes('String(response.parentId) === rootId') ||
+    !goBackMethod.includes("window.location.replace('newtab.html')")) {
+  fail('Folder back navigation must stop at the FastDial root and return directly to the main page.');
+}
 const deleteBookmarkStart = newtabSource.indexOf('async deleteBookmark(');
 const deleteBookmarkEnd = newtabSource.indexOf('showBookmarkModal(', deleteBookmarkStart);
 const deleteBookmarkMethod = newtabSource.slice(deleteBookmarkStart, deleteBookmarkEnd);
