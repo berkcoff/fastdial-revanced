@@ -1,40 +1,108 @@
 'use strict';
-const FD_I18N={
-en:{settings:'Settings',add:'Add',edit:'Edit',del:'Delete',refresh:'Refresh Screenshot',refreshAll:'Create screenshots for all bookmarks',permissionDenied:'Access to websites was not granted. Bulk screenshots were cancelled.',options:'Options',title:'Title',type:'Type',bookmark:'Bookmark',folder:'Folder',url:'URL',cancel:'Cancel',save:'Save',search:'Search or enter URL...',welcome:'Welcome to FastDial Revanced!',fdIntroText2:'Bookmarks are stored in the FastDial Revanced folder. You can add them manually or import your most-visited sites. Chrome will ask permission before reading that list.',create:'Import most-visited sites',deleteConfirm:'Delete this bookmark?',fillTitle:'Please fill in the title',fillUrl:'Please fill in the URL',saveError:'Could not save bookmark',deleteError:'Could not delete bookmark',screenshotDisclosure:'Screenshots are captured locally and stored in local extension storage.'},
-ru:{settings:'\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438',add:'\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c',edit:'\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c',del:'\u0423\u0434\u0430\u043b\u0438\u0442\u044c',refresh:'\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442',refreshAll:'\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u0434\u043b\u044f \u0432\u0441\u0435\u0445 \u0437\u0430\u043a\u043b\u0430\u0434\u043e\u043a',options:'\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438',title:'\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435',type:'\u0422\u0438\u043f',bookmark:'\u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0430',folder:'\u041f\u0430\u043f\u043a\u0430',url:'\u0410\u0434\u0440\u0435\u0441',cancel:'\u041e\u0442\u043c\u0435\u043d\u0430',save:'\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c',search:'\u041f\u043e\u0438\u0441\u043a \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441...',welcome:'\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c \u0432 FastDial Revanced!',create:'\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0438',deleteConfirm:'\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u044d\u0442\u0443 \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0443?',fillTitle:'\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435',fillUrl:'\u0423\u043a\u0430\u0436\u0438\u0442\u0435 URL',saveError:'\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c',deleteError:'\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c',screenshotDisclosure:'\u0421\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u0441\u043e\u0437\u0434\u0430\u044e\u0442\u0441\u044f \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e.'}
-};
+(function () {
+  const SUPPORTED_LOCALES = ['en', 'ru', 'es', 'pt_BR', 'de', 'fr', 'zh_CN'];
+  const catalogs = Object.create(null);
+  let activeLocale = 'en';
 
-FD_I18N.en.fdIntroHeader=FD_I18N.en.welcome; FD_I18N.ru.fdIntroHeader=FD_I18N.ru.welcome;
-FD_I18N.en.fdIntroText1='Manage bookmarks and open your favorite websites from your new tab.'; FD_I18N.ru.fdIntroText1='\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0430\u043c\u0438 \u0438 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0439\u0442\u0435 \u043b\u044e\u0431\u0438\u043c\u044b\u0435 \u0441\u0430\u0439\u0442\u044b.';
-FD_I18N.en.fdIntroText2='Bookmarks are stored in the FastDial Revanced folder. Add them manually or import your most-visited sites. Chrome asks permission before reading that list.'; FD_I18N.ru.fdIntroText2='\u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0438 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0432 \u043f\u0430\u043f\u043a\u0435 FastDial Revanced.';
+  function resolveLocale(value) {
+    const normalized = String(value || 'en').replace(/-/g, '_');
+    if (SUPPORTED_LOCALES.includes(normalized)) return normalized;
+    const base = normalized.split('_')[0].toLowerCase();
+    if (base === 'pt') return 'pt_BR';
+    if (base === 'zh') return 'zh_CN';
+    return ['en', 'ru', 'es', 'de', 'fr'].includes(base) ? base : 'en';
+  }
 
-FD_I18N.en.fdIntroHeader=FD_I18N.en.welcome; FD_I18N.ru.fdIntroHeader=FD_I18N.ru.welcome;
-FD_I18N.en.fdIntroText1='Manage bookmarks and open your favorite websites from your new tab.'; FD_I18N.ru.fdIntroText1='\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0430\u043c\u0438 \u0438 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0439\u0442\u0435 \u043b\u044e\u0431\u0438\u043c\u044b\u0435 \u0441\u0430\u0439\u0442\u044b.';
-FD_I18N.en.fdIntroText2='Bookmarks are stored in the FastDial Revanced folder. Add them manually or import your most-visited sites. Chrome asks permission before reading that list.'; FD_I18N.ru.fdIntroText2='\u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0438 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0432 \u043f\u0430\u043f\u043a\u0435 FastDial Revanced.';
-FD_I18N.en.folderHome='Home'; FD_I18N.ru.folderHome=String.fromCharCode(1043,1083,1072,1074,1085,1072,1103);
-FD_I18N.en.folderLocation='Current folder'; FD_I18N.ru.folderLocation=String.fromCharCode(1058,1077,1082,1091,1097,1072,1103,32,1087,1072,1087,1082,1072);
-FD_I18N.en.modalAdd=FD_I18N.en.add; FD_I18N.ru.modalAdd=FD_I18N.ru.add; FD_I18N.en.modalEdit=FD_I18N.en.edit; FD_I18N.ru.modalEdit=FD_I18N.ru.edit;
-FD_I18N.en.refreshFolder='Refresh all screenshots in this folder'; FD_I18N.ru.refreshFolder='Обновить все скриншоты в этой папке';
-FD_I18N.en.refreshGuide='Open the page and use the browser context menu to create a screenshot.'; FD_I18N.ru.refreshGuide='\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443 \u0438 \u0432 \u043c\u0435\u043d\u044e \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430 \u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u0430.';
-FD_I18N.en.createError='Failed to create default bookmarks'; FD_I18N.ru.createError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0438'; FD_I18N.en.creating='Creating...'; FD_I18N.ru.creating='\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435...';
+  async function loadLocale(value) {
+    const locale = resolveLocale(value);
+    if (!catalogs[locale]) {
+      const url = chrome.runtime.getURL('_locales/' + locale + '/messages.json');
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Unable to load locale ' + locale + ': ' + response.status);
+      const raw = await response.json();
+      const messages = Object.create(null);
+      for (const [key, item] of Object.entries(raw)) {
+        messages[key] = typeof item === 'string' ? item : item.message;
+      }
+      catalogs[locale] = messages;
+    }
+    activeLocale = locale;
+    document.documentElement.lang = locale.replace('_', '-');
+    return locale;
+  }
 
-FD_I18N.en.openError='Failed to open page'; FD_I18N.ru.openError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443';
-FD_I18N.en.refreshError='Failed to refresh screenshot'; FD_I18N.ru.refreshError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442';
+  function getMessage(key, locale) {
+    const selected = resolveLocale(locale || activeLocale);
+    const value = catalogs[selected] && catalogs[selected][key];
+    if (value) return value;
+    const fallback = catalogs.en && catalogs.en[key];
+    if (fallback) return fallback;
+    try {
+      return chrome.i18n.getMessage(key) || key;
+    } catch (_) {
+      return key;
+    }
+  }
 
-FD_I18N.en.popupSubtitle='Visual bookmarks';FD_I18N.ru.popupSubtitle='\u0412\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0438';FD_I18N.en.quickSettings='Quick settings';FD_I18N.ru.quickSettings='\u0411\u044b\u0441\u0442\u0440\u044b\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438';FD_I18N.en.columns='Columns';FD_I18N.ru.columns='\u0421\u0442\u043e\u043b\u0431\u0446\u044b';FD_I18N.en.pageWidth='Page width (%)';FD_I18N.ru.pageWidth='\u0428\u0438\u0440\u0438\u043d\u0430 (%)';FD_I18N.en.showAppsBar='Show apps bar';FD_I18N.ru.showAppsBar='\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043f\u0430\u043d\u0435\u043b\u044c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439';FD_I18N.en.openNewTab='Open links in new tab';FD_I18N.ru.openNewTab='\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0438 \u0432 \u043d\u043e\u0432\u043e\u0439 \u0432\u043a\u043b\u0430\u0434\u043a\u0435';FD_I18N.en.popupPrivacy='Screenshots are captured locally and stored in Chrome extension storage.';FD_I18N.ru.popupPrivacy='\u0421\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u0441\u043e\u0437\u0434\u0430\u044e\u0442\u0441\u044f \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e \u0438 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0432 Chrome.';FD_I18N.en.openNewTabButton='Open new tab';FD_I18N.ru.openNewTabButton='\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043d\u043e\u0432\u0443\u044e \u0432\u043a\u043b\u0430\u0434\u043a\u0443';FD_I18N.en.refreshAll='Refresh all screenshots';FD_I18N.ru.refreshAll='\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0432\u0441\u0435 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b';
+  function applyTranslations(root, prefix) {
+    const base = root || document;
+    const scope = prefix || '';
+    base.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = scope + element.dataset.i18n;
+      const value = getMessage(key);
+      if (value && value !== key) element.textContent = value;
+    });
+    base.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+      element.placeholder = getMessage(scope + element.dataset.i18nPlaceholder);
+    });
+    base.querySelectorAll('[data-i18n-title]').forEach(element => {
+      element.title = getMessage(scope + element.dataset.i18nTitle);
+    });
+    base.querySelectorAll('[data-i18n-attr]').forEach(element => {
+      element.dataset.i18nAttr.split(';').forEach(pair => {
+        const parts = pair.split(':');
+        if (parts.length === 2 && parts[0] && parts[1]) {
+          element.setAttribute(parts[0], getMessage(scope + parts[1]));
+        }
+      });
+    });
+  }
 
-FD_I18N.en.saved='Settings saved';FD_I18N.ru.saved='\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b';FD_I18N.en.saveError='Could not save settings';FD_I18N.ru.saveError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c';FD_I18N.en.refreshing='Refreshing screenshots...';FD_I18N.ru.refreshing='\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u043e\u0432...';FD_I18N.en.refreshDone='All screenshots refreshed';FD_I18N.ru.refreshDone='\u0421\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u044b';FD_I18N.en.noBookmarks='No bookmarks to refresh';FD_I18N.ru.noBookmarks='\u041d\u0435\u0442 \u0437\u0430\u043a\u043b\u0430\u0434\u043e\u043a \u0434\u043b\u044f \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f';FD_I18N.en.refreshProgress='Screenshots created';FD_I18N.ru.refreshProgress='\u0421\u043e\u0437\u0434\u0430\u043d\u043e \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u043e\u0432';FD_I18N.en.refreshError='Could not refresh screenshots';FD_I18N.ru.refreshError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b';
+  function createDictionary(prefix, locale) {
+    return new Proxy({}, {
+      get(_target, key) {
+        if (typeof key !== 'string' || key === 'then') return undefined;
+        return getMessage(prefix + key, locale);
+      }
+    });
+  }
 
-FD_I18N.en.moveToFolderSuccess='Bookmark moved into folder';FD_I18N.ru.moveToFolderSuccess='\u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0430 \u043f\u0435\u0440\u0435\u043c\u0435\u0449\u0435\u043d\u0430 \u0432 \u043f\u0430\u043f\u043a\u0443';
-FD_I18N.en.moveError='Could not move bookmark';FD_I18N.ru.moveError='\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u0435\u0440\u0435\u043c\u0435\u0441\u0442\u0438\u0442\u044c \u0437\u0430\u043a\u043b\u0430\u0434\u043a\u0443';
-FD_I18N.en.reorderSuccess='Bookmark order updated';FD_I18N.ru.reorderSuccess='\u041f\u043e\u0440\u044f\u0434\u043e\u043a \u0437\u0430\u043a\u043b\u0430\u0434\u043e\u043a \u0438\u0437\u043c\u0435\u043d\u0451\u043d';
-
-FD_I18N.ru.create = '\u0418\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0447\u0430\u0441\u0442\u043e \u043f\u043e\u0441\u0435\u0449\u0430\u0435\u043c\u044b\u0435 \u0441\u0430\u0439\u0442\u044b';
-FD_I18N.ru.fdIntroText2 = '\u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0438 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0432 \u043f\u0430\u043f\u043a\u0435 FastDial Revanced. \u0414\u043e\u0431\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0438\u0445 \u0432\u0440\u0443\u0447\u043d\u0443\u044e \u0438\u043b\u0438 \u0438\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 \u0447\u0430\u0441\u0442\u043e \u043f\u043e\u0441\u0435\u0449\u0430\u0435\u043c\u044b\u0435 \u0441\u0430\u0439\u0442\u044b. Chrome \u0437\u0430\u043f\u0440\u043e\u0441\u0438\u0442 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043f\u0435\u0440\u0435\u0434 \u0447\u0442\u0435\u043d\u0438\u0435\u043c \u044d\u0442\u043e\u0433\u043e \u0441\u043f\u0438\u0441\u043a\u0430';
-
-FD_I18N.ru.permissionDenied = '\\u0414\\u043e\\u0441\\u0442\\u0443\\u043f \\u043a \\u0447\\u0430\\u0441\\u0442\\u043e \\u043f\\u043e\\u0441\\u0435\\u0449\\u0430\\u0435\\u043c\\u044b\\u043c \\u0441\\u0430\\u0439\\u0442\\u0430\\u043c \\u043d\\u0435 \\u043f\\u0440\\u0435\\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043b\\u0435\\u043d. \\u0417\\u0430\\u043a\\u043b\\u0430\\u0434\\u043a\\u0438 \\u043d\\u0435 \\u0438\\u043c\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u044b';
-
-FD_I18N.en.bulkScreenshotAccessHint = 'Bulk screenshots may request access to all websites. Chrome requires this permission to capture temporary tabs; it is requested only when you start this action.';
-FD_I18N.ru.bulkScreenshotAccessHint = '\u0414\u043b\u044f \u043c\u0430\u0441\u0441\u043e\u0432\u043e\u0433\u043e \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u043e\u0432 Chrome \u043c\u043e\u0436\u0435\u0442 \u0437\u0430\u043f\u0440\u043e\u0441\u0438\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f \u043a\u043e \u0432\u0441\u0435\u043c HTTP-\u0438 HTTPS-\u0441\u0430\u0439\u0442\u0430\u043c. \u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e \u0432\u0430\u0448\u0435\u043c\u0443 \u0437\u0430\u043f\u0440\u043e\u0441\u0443 \u043d\u0430 \u043c\u0430\u0441\u0441\u043e\u0432\u044b\u0439 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442';
-
-FD_I18N.en.failed='failed'; FD_I18N.ru.failed='ошибок';
+  window.FastDialI18n = {
+    supportedLocales: SUPPORTED_LOCALES.slice(),
+    resolve: resolveLocale,
+    load: loadLocale,
+    get: getMessage,
+    apply: applyTranslations,
+    get locale() { return activeLocale; }
+  };
+  window.resolveFastDialLocale = resolveLocale;
+  window.resolveOptionsLanguage = resolveLocale;
+  window.FD_I18N = new Proxy({}, {
+    get(_target, locale) {
+      return typeof locale === 'string' ? createDictionary('fd_', locale) : undefined;
+    }
+  });
+  window.OPTIONS_I18N = new Proxy({}, {
+    get(_target, locale) {
+      return typeof locale === 'string' ? createDictionary('opt_', locale) : undefined;
+    }
+  });
+  window.optionsLang = () => activeLocale;
+  window.t = key => getMessage('opt_' + key);
+  window.applyOptionsLanguage = async locale => {
+    const selected = await loadLocale(locale);
+    applyTranslations(document, 'opt_');
+    document.title = getMessage('opt_settingsTitle');
+    return selected;
+  };
+})();

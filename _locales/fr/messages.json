@@ -1,0 +1,602 @@
+{
+    "appName":  {
+                    "message":  "FastDial Revanced"
+                },
+    "appDesc":  {
+                    "message":  "Tableau de favoris visuels personnalisable pour Chrome"
+                },
+    "popupHeaderTitle":  {
+                             "message":  "Paramètres rapides"
+                         },
+    "optNumColumnsTitle":  {
+                               "message":  "Nombre de colonnes"
+                           },
+    "optMaxPageWidthTitle":  {
+                                 "message":  "Largeur de page"
+                             },
+    "optThumbnailIndentTitle":  {
+                                    "message":  "Espacement des tuiles"
+                                },
+    "optShowAppsBarTitle":  {
+                                "message":  "Afficher la barre des applications"
+                            },
+    "optHideAppsBarScrollTitle":  {
+                                      "message":  "Masquer la barre au défilement"
+                                  },
+    "optShowBackLinkTitle":  {
+                                 "message":  "Afficher le lien retour"
+                             },
+    "optShowPlusButtonTitle":  {
+                                   "message":  "Afficher le bouton Ajouter"
+                               },
+    "optRefreshFolderScreenshotTitle":  {
+                                            "message":  "Actualiser la capture du dossier"
+                                        },
+    "optOpenLinksInNewTabTitle":  {
+                                      "message":  "Ouvrir les liens dans un nouvel onglet"
+                                  },
+    "saveTitle":  {
+                      "message":  "Enregistrer dans FastDial Revanced"
+                  },
+    "cancelTitle":  {
+                        "message":  "Annuler"
+                    },
+    "fdIntroHeader":  {
+                          "message":  "Bienvenue dans FastDial Revanced !"
+                      },
+    "fdIntroText1":  {
+                         "message":  "Gérez vos favoris et ouvrez vos sites préférés depuis le nouvel onglet."
+                     },
+    "fdIntroText2":  {
+                         "message":  "Les favoris sont stockés dans le dossier FastDial Revanced. Ajoutez-les manuellement ou importez vos sites les plus visités. Chrome demandera l’autorisation avant de lire la liste."
+                     },
+    "captureScreenshotTitle":  {
+                                   "message":  "Créer une capture de cette page"
+                               },
+    "openSettingsTitle":  {
+                              "message":  "Ouvrir les paramètres de FastDial Revanced"
+                          },
+    "untitled":  {
+                     "message":  "Sans titre"
+                 },
+    "newFolder":  {
+                      "message":  "Nouveau dossier"
+                  },
+    "donatePageTitle":  {
+                            "message":  "FastDial Revanced – Dons"
+                        },
+    "donateBack":  {
+                       "message":  "Retour à FastDial"
+                   },
+    "donateEyebrow":  {
+                          "message":  "SOUTENIR LE PROJET"
+                      },
+    "donateTitle":  {
+                        "message":  "Soutenir FastDial Revanced"
+                    },
+    "donateIntro":  {
+                        "message":  "Les dons sont envoyés directement vers mon Trust Wallet. Choisissez un actif."
+                    },
+    "donateDetails":  {
+                          "message":  "Détails du don"
+                      },
+    "donateAssetLabel":  {
+                             "message":  "Cryptomonnaie"
+                         },
+    "donateNetworkLabel":  {
+                               "message":  "Réseau"
+                           },
+    "donateSendOn":  {
+                         "message":  "ENVOYER UNIQUEMENT SUR CE RÉSEAU"
+                     },
+    "donateQrAlt":  {
+                        "message":  "Code QR de don"
+                    },
+    "donateAddressLabel":  {
+                               "message":  "Adresse du portefeuille"
+                           },
+    "donateCopy":  {
+                       "message":  "Copier l’adresse"
+                   },
+    "donateCopied":  {
+                         "message":  "Adresse copiée"
+                     },
+    "donateCopyFailed":  {
+                             "message":  "Copie automatique impossible. Sélectionnez et copiez l’adresse."
+                         },
+    "donateWarning":  {
+                          "message":  "Important : vérifiez la cryptomonnaie et le réseau sélectionnés avant l’envoi. Un transfert sur le mauvais réseau peut être perdu."
+                      },
+    "donateXrpNote":  {
+                          "message":  "Les dons en XRP sont temporairement indisponibles : le compte XRP Ledger n’a pas encore été activé."
+                      },
+    "donateXrpOption":  {
+                            "message":  "XRP indisponible (compte non activé)"
+                        },
+    "donateFooter":  {
+                         "message":  "Aucun prestataire de paiement ni intermédiaire n’est utilisé. N’envoyez jamais de phrase de récupération ni de clé privée."
+                     },
+    "donateNetworkEthereumErc20":  {
+                                       "message":  "Ethereum · ERC-20"
+                                   },
+    "donateNetworkTronTrc20":  {
+                                   "message":  "Tron · TRC-20"
+                               },
+    "donateNetworkBscBep20":  {
+                                  "message":  "BNB Smart Chain · BEP-20"
+                              },
+    "donateNetworkSolanaSpl":  {
+                                   "message":  "Solana · SPL"
+                               },
+    "donateNetworkPolygon":  {
+                                 "message":  "Polygon PoS"
+                             },
+    "donateNetworkTon":  {
+                             "message":  "TON"
+                         },
+    "donateNetworkBitcoin":  {
+                                 "message":  "Bitcoin"
+                             },
+    "donateNetworkEthereum":  {
+                                  "message":  "Ethereum"
+                              },
+    "donateNetworkTron":  {
+                              "message":  "Tron"
+                          },
+    "donateNetworkLitecoin":  {
+                                  "message":  "Litecoin"
+                              },
+    "donateNetworkDogecoin":  {
+                                  "message":  "Dogecoin"
+                              },
+    "donateNetworkSolana":  {
+                                "message":  "Solana"
+                            },
+    "donateNetworkBsc":  {
+                             "message":  "BNB Smart Chain"
+                         },
+    "commandScreenshotCurrent":  {
+                                     "message":  "Actualiser la capture"
+                                 },
+    "commandScreenshotAll":  {
+                                 "message":  "Actualiser toutes les captures"
+                             },
+    "fd_settings":  {
+                        "message":  "Paramètres"
+                    },
+    "fd_add":  {
+                   "message":  "Ajouter"
+               },
+    "fd_edit":  {
+                    "message":  "Modifier"
+                },
+    "fd_del":  {
+                   "message":  "Supprimer"
+               },
+    "fd_refresh":  {
+                       "message":  "Actualiser la capture"
+                   },
+    "fd_refreshAll":  {
+                          "message":  "Actualiser toutes les captures"
+                      },
+    "fd_permissionDenied":  {
+                                "message":  "L’accès aux sites n’a pas été accordé. La capture groupée a été annulée."
+                            },
+    "fd_options":  {
+                       "message":  "Options"
+                   },
+    "fd_title":  {
+                     "message":  "Titre"
+                 },
+    "fd_type":  {
+                    "message":  "Type"
+                },
+    "fd_bookmark":  {
+                        "message":  "Favori"
+                    },
+    "fd_folder":  {
+                      "message":  "Dossier"
+                  },
+    "fd_url":  {
+                   "message":  "URL"
+               },
+    "fd_cancel":  {
+                      "message":  "Annuler"
+                  },
+    "fd_save":  {
+                    "message":  "Enregistrer"
+                },
+    "fd_search":  {
+                      "message":  "Rechercher ou saisir une URL…"
+                  },
+    "fd_welcome":  {
+                       "message":  "Bienvenue dans FastDial Revanced !"
+                   },
+    "fd_fdIntroText2":  {
+                            "message":  "Les favoris sont stockés dans le dossier FastDial Revanced. Ajoutez-les manuellement ou importez vos sites les plus visités. Chrome demandera l’autorisation de lire cette liste."
+                        },
+    "fd_create":  {
+                      "message":  "Importer les sites les plus visités"
+                  },
+    "fd_deleteConfirm":  {
+                             "message":  "Supprimer ce favori ?"
+                         },
+    "fd_fillTitle":  {
+                         "message":  "Veuillez saisir le titre"
+                     },
+    "fd_fillUrl":  {
+                       "message":  "Veuillez saisir l’URL"
+                   },
+    "fd_saveError":  {
+                         "message":  "Impossible d’enregistrer les paramètres"
+                     },
+    "fd_deleteError":  {
+                           "message":  "Impossible de supprimer le favori"
+                       },
+    "fd_screenshotDisclosure":  {
+                                    "message":  "Les captures sont effectuées localement et stockées dans le stockage local de l’extension."
+                                },
+    "fd_fdIntroHeader":  {
+                             "message":  "Bienvenue dans FastDial Revanced !"
+                         },
+    "fd_fdIntroText1":  {
+                            "message":  "Gérez vos favoris et ouvrez vos sites préférés depuis le nouvel onglet."
+                        },
+    "fd_folderHome":  {
+                          "message":  "Accueil"
+                      },
+    "fd_folderLocation":  {
+                              "message":  "Dossier actuel"
+                          },
+    "fd_modalAdd":  {
+                        "message":  "Ajouter"
+                    },
+    "fd_modalEdit":  {
+                         "message":  "Modifier"
+                     },
+    "fd_refreshFolder":  {
+                             "message":  "Actualiser les captures du dossier"
+                         },
+    "fd_refreshGuide":  {
+                            "message":  "Ouvrez la page et utilisez le menu contextuel du navigateur pour créer une capture."
+                        },
+    "fd_createError":  {
+                           "message":  "Impossible de créer les favoris par défaut"
+                       },
+    "fd_creating":  {
+                        "message":  "Création…"
+                    },
+    "fd_openError":  {
+                         "message":  "Impossible d’ouvrir la page"
+                     },
+    "fd_refreshError":  {
+                            "message":  "Impossible d’actualiser les captures"
+                        },
+    "fd_popupSubtitle":  {
+                             "message":  "Favoris visuels"
+                         },
+    "fd_quickSettings":  {
+                             "message":  "Paramètres rapides"
+                         },
+    "fd_columns":  {
+                       "message":  "Colonnes"
+                   },
+    "fd_pageWidth":  {
+                         "message":  "Largeur de page (%)"
+                     },
+    "fd_showAppsBar":  {
+                           "message":  "Afficher la barre des applications"
+                       },
+    "fd_openNewTab":  {
+                          "message":  "Ouvrir les liens dans un nouvel onglet"
+                      },
+    "fd_popupPrivacy":  {
+                            "message":  "Les captures sont effectuées localement et stockées dans le stockage de l’extension Chrome."
+                        },
+    "fd_openNewTabButton":  {
+                                "message":  "Ouvrir un nouvel onglet"
+                            },
+    "fd_saved":  {
+                     "message":  "Paramètres enregistrés"
+                 },
+    "fd_refreshing":  {
+                          "message":  "Actualisation des captures…"
+                      },
+    "fd_refreshDone":  {
+                           "message":  "Toutes les captures ont été actualisées"
+                       },
+    "fd_noBookmarks":  {
+                           "message":  "Aucun favori à actualiser"
+                       },
+    "fd_refreshProgress":  {
+                               "message":  "Captures créées"
+                           },
+    "fd_moveToFolderSuccess":  {
+                                   "message":  "Favori déplacé dans le dossier"
+                               },
+    "fd_moveError":  {
+                         "message":  "Impossible de déplacer le favori"
+                     },
+    "fd_reorderSuccess":  {
+                              "message":  "Ordre des favoris mis à jour"
+                          },
+    "fd_bulkScreenshotAccessHint":  {
+                                        "message":  "La capture groupée peut demander l’accès à tous les sites. Chrome exige cette autorisation pour capturer des onglets temporaires ; elle n’est demandée qu’au lancement de cette action."
+                                    },
+    "fd_failed":  {
+                      "message":  "échecs"
+                  },
+    "fd_bookmarkTitlePlaceholder":  {
+                                        "message":  "Saisissez le titre du favori"
+                                    },
+    "fd_donateLinkLabel":  {
+                               "message":  "Soutenir FastDial Revanced"
+                           },
+    "fd_appName":  {
+                       "message":  "FastDial Revanced"
+                   },
+    "opt_settingsTitle":  {
+                              "message":  "FastDial Revanced – Paramètres"
+                          },
+    "opt_language":  {
+                         "message":  "Langue de l’interface"
+                     },
+    "opt_columns":  {
+                        "message":  "Nombre de colonnes"
+                    },
+    "opt_pageWidth":  {
+                          "message":  "Largeur de page (%)"
+                      },
+    "opt_tileWidth":  {
+                          "message":  "Largeur de tuile (px)"
+                      },
+    "opt_showAppsBar":  {
+                            "message":  "Afficher la barre des applications"
+                        },
+    "opt_openNewTab":  {
+                           "message":  "Ouvrir les liens dans un nouvel onglet"
+                       },
+    "opt_thumbnailMode":  {
+                              "message":  "Mode des miniatures"
+                          },
+    "opt_modeAuto":  {
+                         "message":  "Automatique"
+                     },
+    "opt_modeScreenshot":  {
+                               "message":  "Capture d’écran"
+                           },
+    "opt_modePreview":  {
+                            "message":  "Aperçu (Open Graph)"
+                        },
+    "opt_previewAccessHint":  {
+                                  "message":  "Lors de l’enregistrement du mode Aperçu, FastDial demandera l’accès aux sites favoris pour lire les métadonnées des images."
+                              },
+    "opt_previewAccessDenied":  {
+                                    "message":  "L’accès aux sites n’a pas été accordé ; le mode Aperçu n’a pas été activé."
+                                },
+    "opt_modeLogo":  {
+                         "message":  "Logo"
+                     },
+    "opt_modeFavicon":  {
+                            "message":  "Ic├┤ne du site (favicon)"
+                        },
+    "opt_modeInitials":  {
+                             "message":  "Initiales"
+                         },
+    "opt_thumbnailSize":  {
+                              "message":  "Taille de miniature (px)"
+                          },
+    "opt_save":  {
+                     "message":  "Enregistrer"
+                 },
+    "opt_reset":  {
+                      "message":  "Réinitialiser"
+                  },
+    "opt_openNewTabButton":  {
+                                 "message":  "Ouvrir un nouvel onglet"
+                             },
+    "opt_appearance":  {
+                           "message":  "Apparence"
+                       },
+    "opt_backgroundMode":  {
+                               "message":  "Arrière-plan de la page"
+                           },
+    "opt_backgroundDefault":  {
+                                  "message":  "Par défaut"
+                              },
+    "opt_backgroundSolid":  {
+                                "message":  "Couleur unie"
+                            },
+    "opt_backgroundGradient":  {
+                                   "message":  "Dégradé"
+                               },
+    "opt_backgroundImage":  {
+                                "message":  "URL de l’image"
+                            },
+    "opt_backgroundColor":  {
+                                "message":  "Couleur d’arrière-plan"
+                            },
+    "opt_gradientColor":  {
+                              "message":  "Deuxième couleur du dégradé"
+                          },
+    "opt_backgroundImageUrl":  {
+                                   "message":  "URL HTTPS de l’image d’arrière-plan"
+                               },
+    "opt_folderTypography":  {
+                                 "message":  "Typographie des titres des tuiles et dossiers"
+                             },
+    "opt_fontFamily":  {
+                           "message":  "Famille de polices"
+                       },
+    "opt_fontSize":  {
+                         "message":  "Taille de police"
+                     },
+    "opt_fontWeight":  {
+                           "message":  "Graisse"
+                       },
+    "opt_regular":  {
+                        "message":  "Standard"
+                    },
+    "opt_medium":  {
+                       "message":  "Moyen"
+                   },
+    "opt_semibold":  {
+                         "message":  "Semi-gras"
+                     },
+    "opt_bold":  {
+                     "message":  "Gras"
+                 },
+    "opt_extrabold":  {
+                          "message":  "Extra-gras"
+                      },
+    "opt_fontColor":  {
+                          "message":  "Couleur du texte"
+                      },
+    "opt_italic":  {
+                       "message":  "Italique"
+                   },
+    "opt_appearanceHint":  {
+                               "message":  "Enregistrez les modifications d’apparence avec le bouton Enregistrer."
+                           },
+    "opt_backupRestore":  {
+                              "message":  "Sauvegarde et restauration"
+                          },
+    "opt_backupDescription":  {
+                                  "message":  "Exportez tous les paramètres FastDial, favoris, dossiers, captures des tuiles et image d’arrière-plan locale dans une sauvegarde JSON complète."
+                              },
+    "opt_export":  {
+                       "message":  "Exporter les paramètres et les tuiles"
+                   },
+    "opt_import":  {
+                       "message":  "Importer depuis JSON"
+                   },
+    "opt_importHint":  {
+                           "message":  "La restauration remplace tout le contenu du dossier FastDial et toutes les données locales de l’extension. Une sauvegarde de sécurité est d’abord téléchargée. Chrome gère séparément les autorisations des sites."
+                       },
+    "opt_privacy":  {
+                        "message":  "Politique de confidentialité"
+                    },
+    "opt_saveSuccess":  {
+                            "message":  "Paramètres enregistrés."
+                        },
+    "opt_saveError":  {
+                          "message":  "Impossible d’enregistrer les paramètres."
+                      },
+    "opt_resetConfirm":  {
+                             "message":  "Réinitialiser les paramètres par défaut ?"
+                         },
+    "opt_resetSuccess":  {
+                             "message":  "Paramètres réinitialisés."
+                         },
+    "opt_rootMissing":  {
+                            "message":  "Le dossier FastDial Revanced est introuvable. Ouvrez un nouvel onglet puis réessayez."
+                        },
+    "opt_folderReadError":  {
+                                "message":  "Impossible de lire le dossier de favoris."
+                            },
+    "opt_exportReady":  {
+                            "message":  "Export prêt (tuiles, captures)"
+                        },
+    "opt_exportError":  {
+                            "message":  "Échec de l’exportation"
+                        },
+    "opt_invalidBackup":  {
+                              "message":  "Fichier de sauvegarde non pris en charge ou invalide."
+                          },
+    "opt_invalidSettings":  {
+                                "message":  "La section des paramètres de la sauvegarde est invalide."
+                            },
+    "opt_invalidTiles":  {
+                             "message":  "La section des tuiles/dossiers de la sauvegarde est invalide."
+                         },
+    "opt_invalidScreenshots":  {
+                                   "message":  "La section des captures de la sauvegarde est invalide."
+                               },
+    "opt_backupIntegrityError":  {
+                                     "message":  "La somme de contrôle de la sauvegarde est absente ou incorrecte. Le fichier est peut-être endommagé."
+                                 },
+    "opt_importConfirm":  {
+                              "message":  "Restaurer cette sauvegarde complète ? Toutes les tuiles et tous les dossiers de FastDial ainsi que les données locales de l’extension seront remplacés. Les favoris hors du dossier FastDial ne seront pas modifiés. Une sauvegarde de sécurité sera d’abord téléchargée."
+                          },
+    "opt_importComplete":  {
+                               "message":  "Restauration terminée (tuiles, dossiers, paramètres, captures)"
+                           },
+    "opt_importRolledBack":  {
+                                 "message":  "Échec de la restauration. L’état précédent de FastDial a été restauré :"
+                             },
+    "opt_importRollbackFailed":  {
+                                     "message":  "La restauration et le retour arrière automatique ont échoué. Conservez la sauvegarde téléchargée et restaurez-la manuellement :"
+                                 },
+    "opt_importError":  {
+                            "message":  "Échec de la restauration"
+                        },
+    "opt_generalSettings":  {
+                                "message":  "Paramètres généraux"
+                            },
+    "opt_pageBackground":  {
+                               "message":  "Arrière-plan de la page"
+                           },
+    "opt_tileTitleField":  {
+                               "message":  "Champ du titre de la tuile"
+                           },
+    "opt_backgroundLocalImage":  {
+                                     "message":  "Image locale"
+                                 },
+    "opt_backgroundLocalFile":  {
+                                    "message":  "Choisir une image locale"
+                                },
+    "opt_backgroundLocalHint":  {
+                                    "message":  "L’image locale est stockée dans le stockage de l’extension Chrome."
+                                },
+    "opt_titleFieldHeight":  {
+                                 "message":  "Hauteur du champ de titre (px)"
+                             },
+    "opt_titleFieldColor":  {
+                                "message":  "Arrière-plan du champ de titre"
+                            },
+    "opt_titleTextAlign":  {
+                               "message":  "Alignement du titre"
+                           },
+    "opt_alignLeft":  {
+                          "message":  "Gauche"
+                      },
+    "opt_alignCenter":  {
+                            "message":  "Centre"
+                        },
+    "opt_alignRight":  {
+                           "message":  "Droite"
+                       },
+    "opt_localBackgroundSaved":  {
+                                     "message":  "Arrière-plan local enregistré."
+                                 },
+    "opt_backToFastDial":  {
+                               "message":  "Retour à FastDial"
+                           },
+    "opt_settingsSubtitle":  {
+                                 "message":  "Personnalisez votre page d’accueil et gérez vos données."
+                             },
+    "opt_generalSettingsDescription":  {
+                                           "message":  "Contrôlez la disposition et le comportement de votre page FastDial."
+                                       },
+    "opt_showAppsBarHint":  {
+                                "message":  "Afficher la barre de raccourcis sur la page d’accueil."
+                            },
+    "opt_openNewTabHint":  {
+                               "message":  "Gardez votre page FastDial ouverte lorsque vous ouvrez une tuile."
+                           },
+    "opt_appearanceDescription":  {
+                                      "message":  "Choisissez un arrière-plan et personnalisez l’apparence des titres des tuiles et des dossiers."
+                                  },
+    "opt_backgroundDescription":  {
+                                      "message":  "Définissez une couleur unie, un dégradé ou votre propre image."
+                                  },
+    "opt_typographyDescription":  {
+                                      "message":  "Réglez la police utilisée pour les noms des tuiles et des dossiers."
+                                  },
+    "opt_titleFieldDescription":  {
+                                      "message":  "Personnalisez l’arrière-plan et l’alignement des légendes des tuiles."
+                                  },
+    "opt_boldText":  {
+                         "message":  "Gras"
+                     }
+}

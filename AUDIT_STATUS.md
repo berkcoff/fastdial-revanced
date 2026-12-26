@@ -85,3 +85,26 @@ The live HTTPS URL was checked for HTTP 200 and for the Limited Use statement, u
 - Release ZIP: dist/fastdial-revanced-1.0.10-cws.zip (46 entries; ZIP integrity verified).
 - ZIP SHA-256: ea8cdd64671654345c59665d1ebce1e3dd4adb07fc28a1ae5de27558d8ef4fd8.
 - Chrome Web Store submission remains separate; no submission or approval is implied by this GitHub release.
+
+
+## Localization audit (working tree; not yet released)
+
+- Added interface locale support for `es`, `pt_BR`, `de`, `fr`, and `zh_CN`; preserved and repaired the Russian Chrome message catalog.
+- New Tab, popup, Settings, donation page, New Tab context menu labels, manifest command descriptions, and Chrome-native locale messages use the supported locale dictionaries.
+- First launch follows `chrome.i18n.getUILanguage()` when supported; unsupported languages/regions fall back to English. A saved user language takes precedence.
+- Validation: `npm test` PASS; `npm run package` PASS; locale dictionaries/catalog parity, locale resolver, JavaScript syntax, and 51-entry ZIP integrity PASS.
+- The local `privacy.html` remains English. Live visual checks in the existing debug Chrome profile are still pending; no additional Chrome windows were opened.
+
+
+## Unified localization implementation (working tree; not released)
+
+- Replaced the independent FD_I18N, OPTIONS_I18N, and donation message loaders with one js/i18n.js runtime API.
+- _locales/*/messages.json is the sole source for UI labels, descriptions, placeholders, tooltips, notifications, dialogs, donation copy, and Chrome-native strings.
+- New Tab, popup, Settings, and donation page load the selected locale through the shared loader; stored language takes precedence over Chrome UI language. Unsupported languages fall back to English.
+- Repaired CP866/UTF-8 mojibake in the locale catalogs for Spanish, Brazilian Portuguese, German, French, Simplified Chinese, and Russian. Verified no replacement characters or leftover box-drawing mojibake in the catalogs.
+- Removed obsolete js/options-i18n.js and js/donate.js; added validator checks for shared localization and all data-i18n keys.
+- privacy.html intentionally remains English, per request.
+- Runtime simulation: all seven catalogs load, locale normalization works, the options title changes with locale, and unsupported it-IT/
+l-NL fall back to English.
+-
+pm test: PASS. Packaging and live Chrome visual verification are pending.

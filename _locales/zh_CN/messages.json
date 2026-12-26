@@ -1,0 +1,602 @@
+{
+    "appName":  {
+                    "message":  "FastDial Revanced"
+                },
+    "appDesc":  {
+                    "message":  "可自定义的 Chrome 可视化书签面板"
+                },
+    "popupHeaderTitle":  {
+                             "message":  "快速设置"
+                         },
+    "optNumColumnsTitle":  {
+                               "message":  "列数"
+                           },
+    "optMaxPageWidthTitle":  {
+                                 "message":  "页面宽度"
+                             },
+    "optThumbnailIndentTitle":  {
+                                    "message":  "磁贴间距"
+                                },
+    "optShowAppsBarTitle":  {
+                                "message":  "显示应用栏"
+                            },
+    "optHideAppsBarScrollTitle":  {
+                                      "message":  "滚动时隐藏应用栏"
+                                  },
+    "optShowBackLinkTitle":  {
+                                 "message":  "显示返回链接"
+                             },
+    "optShowPlusButtonTitle":  {
+                                   "message":  "显示添加按钮"
+                               },
+    "optRefreshFolderScreenshotTitle":  {
+                                            "message":  "刷新文件夹截图"
+                                        },
+    "optOpenLinksInNewTabTitle":  {
+                                      "message":  "在新标签页中打开链接"
+                                  },
+    "saveTitle":  {
+                      "message":  "保存到 FastDial Revanced"
+                  },
+    "cancelTitle":  {
+                        "message":  "取消"
+                    },
+    "fdIntroHeader":  {
+                          "message":  "欢迎使用 FastDial Revanced！"
+                      },
+    "fdIntroText1":  {
+                         "message":  "在新标签页中管理书签并打开常用网站。"
+                     },
+    "fdIntroText2":  {
+                         "message":  "书签保存在 FastDial Revanced 文件夹中。可手动添加，也可导入常访问的网站。Chrome 会在读取列表前请求权限。"
+                     },
+    "captureScreenshotTitle":  {
+                                   "message":  "截取此页面"
+                               },
+    "openSettingsTitle":  {
+                              "message":  "打开 FastDial Revanced 设置"
+                          },
+    "untitled":  {
+                     "message":  "未命名"
+                 },
+    "newFolder":  {
+                      "message":  "新建文件夹"
+                  },
+    "donatePageTitle":  {
+                            "message":  "FastDial Revanced - 捐赠"
+                        },
+    "donateBack":  {
+                       "message":  "返回 FastDial"
+                   },
+    "donateEyebrow":  {
+                          "message":  "支持此项目"
+                      },
+    "donateTitle":  {
+                        "message":  "支持 FastDial Revanced"
+                    },
+    "donateIntro":  {
+                        "message":  "捐款将直接发送到我的 Trust Wallet。请在下方选择资产。"
+                    },
+    "donateDetails":  {
+                          "message":  "捐赠详情"
+                      },
+    "donateAssetLabel":  {
+                             "message":  "加密货币"
+                         },
+    "donateNetworkLabel":  {
+                               "message":  "网络"
+                           },
+    "donateSendOn":  {
+                         "message":  "仅通过此网络发送"
+                     },
+    "donateQrAlt":  {
+                        "message":  "捐赠二维码"
+                    },
+    "donateAddressLabel":  {
+                               "message":  "钱包地址"
+                           },
+    "donateCopy":  {
+                       "message":  "复制地址"
+                   },
+    "donateCopied":  {
+                         "message":  "地址已复制"
+                     },
+    "donateCopyFailed":  {
+                             "message":  "无法自动复制。请选中并复制地址。"
+                         },
+    "donateWarning":  {
+                          "message":  "重要：发送前请检查钱包中选择的加密货币和网络。通过错误网络转账可能导致资产丢失。"
+                      },
+    "donateXrpNote":  {
+                          "message":  "XRP 捐赠暂不可用：XRP Ledger 账户尚未激活。"
+                      },
+    "donateXrpOption":  {
+                            "message":  "XRP 不可用（账户未激活）"
+                        },
+    "donateFooter":  {
+                         "message":  "不使用支付处理商或中介。切勿发送助记词或私钥。"
+                     },
+    "donateNetworkEthereumErc20":  {
+                                       "message":  "Ethereum · ERC-20"
+                                   },
+    "donateNetworkTronTrc20":  {
+                                   "message":  "Tron · TRC-20"
+                               },
+    "donateNetworkBscBep20":  {
+                                  "message":  "BNB Smart Chain · BEP-20"
+                              },
+    "donateNetworkSolanaSpl":  {
+                                   "message":  "Solana · SPL"
+                               },
+    "donateNetworkPolygon":  {
+                                 "message":  "Polygon PoS"
+                             },
+    "donateNetworkTon":  {
+                             "message":  "TON"
+                         },
+    "donateNetworkBitcoin":  {
+                                 "message":  "Bitcoin"
+                             },
+    "donateNetworkEthereum":  {
+                                  "message":  "Ethereum"
+                              },
+    "donateNetworkTron":  {
+                              "message":  "Tron"
+                          },
+    "donateNetworkLitecoin":  {
+                                  "message":  "Litecoin"
+                              },
+    "donateNetworkDogecoin":  {
+                                  "message":  "Dogecoin"
+                              },
+    "donateNetworkSolana":  {
+                                "message":  "Solana"
+                            },
+    "donateNetworkBsc":  {
+                             "message":  "BNB Smart Chain"
+                         },
+    "commandScreenshotCurrent":  {
+                                     "message":  "刷新截图"
+                                 },
+    "commandScreenshotAll":  {
+                                 "message":  "刷新所有截图"
+                             },
+    "fd_settings":  {
+                        "message":  "设置"
+                    },
+    "fd_add":  {
+                   "message":  "添加"
+               },
+    "fd_edit":  {
+                    "message":  "编辑"
+                },
+    "fd_del":  {
+                   "message":  "删除"
+               },
+    "fd_refresh":  {
+                       "message":  "刷新截图"
+                   },
+    "fd_refreshAll":  {
+                          "message":  "刷新所有截图"
+                      },
+    "fd_permissionDenied":  {
+                                "message":  "未授予网站访问权限。批量截图已取消。"
+                            },
+    "fd_options":  {
+                       "message":  "选项"
+                   },
+    "fd_title":  {
+                     "message":  "标题"
+                 },
+    "fd_type":  {
+                    "message":  "类型"
+                },
+    "fd_bookmark":  {
+                        "message":  "书签"
+                    },
+    "fd_folder":  {
+                      "message":  "文件夹"
+                  },
+    "fd_url":  {
+                   "message":  "网址"
+               },
+    "fd_cancel":  {
+                      "message":  "取消"
+                  },
+    "fd_save":  {
+                    "message":  "保存"
+                },
+    "fd_search":  {
+                      "message":  "搜索或输入网址…"
+                  },
+    "fd_welcome":  {
+                       "message":  "欢迎使用 FastDial Revanced！"
+                   },
+    "fd_fdIntroText2":  {
+                            "message":  "书签保存在 FastDial Revanced 文件夹中。可手动添加，也可导入常访问的网站。Chrome 会在读取列表前请求权限。"
+                        },
+    "fd_create":  {
+                      "message":  "导入常访问的网站"
+                  },
+    "fd_deleteConfirm":  {
+                             "message":  "删除此书签？"
+                         },
+    "fd_fillTitle":  {
+                         "message":  "请填写标题"
+                     },
+    "fd_fillUrl":  {
+                       "message":  "请填写网址"
+                   },
+    "fd_saveError":  {
+                         "message":  "无法保存设置"
+                     },
+    "fd_deleteError":  {
+                           "message":  "无法删除书签"
+                       },
+    "fd_screenshotDisclosure":  {
+                                    "message":  "截图在本地生成并存储在扩展程序的本地存储中。"
+                                },
+    "fd_fdIntroHeader":  {
+                             "message":  "欢迎使用 FastDial Revanced！"
+                         },
+    "fd_fdIntroText1":  {
+                            "message":  "在新标签页中管理书签并打开常用网站。"
+                        },
+    "fd_folderHome":  {
+                          "message":  "主页"
+                      },
+    "fd_folderLocation":  {
+                              "message":  "当前文件夹"
+                          },
+    "fd_modalAdd":  {
+                        "message":  "添加"
+                    },
+    "fd_modalEdit":  {
+                         "message":  "编辑"
+                     },
+    "fd_refreshFolder":  {
+                             "message":  "刷新文件夹截图"
+                         },
+    "fd_refreshGuide":  {
+                            "message":  "打开网页，然后使用浏览器右键菜单创建截图。"
+                        },
+    "fd_createError":  {
+                           "message":  "无法创建默认书签"
+                       },
+    "fd_creating":  {
+                        "message":  "正在创建…"
+                    },
+    "fd_openError":  {
+                         "message":  "无法打开页面"
+                     },
+    "fd_refreshError":  {
+                            "message":  "无法刷新截图"
+                        },
+    "fd_popupSubtitle":  {
+                             "message":  "可视化书签"
+                         },
+    "fd_quickSettings":  {
+                             "message":  "快速设置"
+                         },
+    "fd_columns":  {
+                       "message":  "列"
+                   },
+    "fd_pageWidth":  {
+                         "message":  "页面宽度 (%)"
+                     },
+    "fd_showAppsBar":  {
+                           "message":  "显示应用栏"
+                       },
+    "fd_openNewTab":  {
+                          "message":  "在新标签页中打开链接"
+                      },
+    "fd_popupPrivacy":  {
+                            "message":  "截图在本地生成并存储在 Chrome 扩展程序存储中。"
+                        },
+    "fd_openNewTabButton":  {
+                                "message":  "打开新标签页"
+                            },
+    "fd_saved":  {
+                     "message":  "设置已保存"
+                 },
+    "fd_refreshing":  {
+                          "message":  "正在刷新截图…"
+                      },
+    "fd_refreshDone":  {
+                           "message":  "所有截图均已刷新"
+                       },
+    "fd_noBookmarks":  {
+                           "message":  "没有可刷新的书签"
+                       },
+    "fd_refreshProgress":  {
+                               "message":  "已创建截图"
+                           },
+    "fd_moveToFolderSuccess":  {
+                                   "message":  "书签已移至文件夹"
+                               },
+    "fd_moveError":  {
+                         "message":  "无法移动书签"
+                     },
+    "fd_reorderSuccess":  {
+                              "message":  "书签顺序已更新"
+                          },
+    "fd_bulkScreenshotAccessHint":  {
+                                        "message":  "批量截图可能需要访问所有网站。Chrome 需要此权限来截取临时标签页；仅在启动此操作时才会请求权限。"
+                                    },
+    "fd_failed":  {
+                      "message":  "失败"
+                  },
+    "fd_bookmarkTitlePlaceholder":  {
+                                        "message":  "输入书签标题"
+                                    },
+    "fd_donateLinkLabel":  {
+                               "message":  "支持 FastDial Revanced"
+                           },
+    "fd_appName":  {
+                       "message":  "FastDial Revanced"
+                   },
+    "opt_settingsTitle":  {
+                              "message":  "FastDial Revanced - 设置"
+                          },
+    "opt_language":  {
+                         "message":  "界面语言"
+                     },
+    "opt_columns":  {
+                        "message":  "列数"
+                    },
+    "opt_pageWidth":  {
+                          "message":  "页面宽度 (%)"
+                      },
+    "opt_tileWidth":  {
+                          "message":  "磁贴宽度 (px)"
+                      },
+    "opt_showAppsBar":  {
+                            "message":  "显示应用栏"
+                        },
+    "opt_openNewTab":  {
+                           "message":  "在新标签页中打开链接"
+                       },
+    "opt_thumbnailMode":  {
+                              "message":  "缩略图模式"
+                          },
+    "opt_modeAuto":  {
+                         "message":  "自动"
+                     },
+    "opt_modeScreenshot":  {
+                               "message":  "截图"
+                           },
+    "opt_modePreview":  {
+                            "message":  "预览 (Open Graph)"
+                        },
+    "opt_previewAccessHint":  {
+                                  "message":  "保存预览模式时，FastDial 会请求访问已保存的书签网站，以读取预览图片元数据。"
+                              },
+    "opt_previewAccessDenied":  {
+                                    "message":  "未授予网站访问权限；预览模式未启用。"
+                                },
+    "opt_modeLogo":  {
+                         "message":  "徽标"
+                     },
+    "opt_modeFavicon":  {
+                            "message":  "网站图标"
+                        },
+    "opt_modeInitials":  {
+                             "message":  "首字母"
+                         },
+    "opt_thumbnailSize":  {
+                              "message":  "缩略图尺寸 (px)"
+                          },
+    "opt_save":  {
+                     "message":  "保存"
+                 },
+    "opt_reset":  {
+                      "message":  "重置"
+                  },
+    "opt_openNewTabButton":  {
+                                 "message":  "打开新标签页"
+                             },
+    "opt_appearance":  {
+                           "message":  "外观"
+                       },
+    "opt_backgroundMode":  {
+                               "message":  "页面背景"
+                           },
+    "opt_backgroundDefault":  {
+                                  "message":  "默认"
+                              },
+    "opt_backgroundSolid":  {
+                                "message":  "纯色"
+                            },
+    "opt_backgroundGradient":  {
+                                   "message":  "渐变"
+                               },
+    "opt_backgroundImage":  {
+                                "message":  "图片网址"
+                            },
+    "opt_backgroundColor":  {
+                                "message":  "背景颜色"
+                            },
+    "opt_gradientColor":  {
+                              "message":  "第二渐变颜色"
+                          },
+    "opt_backgroundImageUrl":  {
+                                   "message":  "背景图片 HTTPS 网址"
+                               },
+    "opt_folderTypography":  {
+                                 "message":  "磁贴和文件夹标题字体"
+                             },
+    "opt_fontFamily":  {
+                           "message":  "字体系列"
+                       },
+    "opt_fontSize":  {
+                         "message":  "字体大小"
+                     },
+    "opt_fontWeight":  {
+                           "message":  "字重"
+                       },
+    "opt_regular":  {
+                        "message":  "常规"
+                    },
+    "opt_medium":  {
+                       "message":  "中等"
+                   },
+    "opt_semibold":  {
+                         "message":  "半粗体"
+                     },
+    "opt_bold":  {
+                     "message":  "粗体"
+                 },
+    "opt_extrabold":  {
+                          "message":  "特粗体"
+                      },
+    "opt_fontColor":  {
+                          "message":  "文字颜色"
+                      },
+    "opt_italic":  {
+                       "message":  "斜体"
+                   },
+    "opt_appearanceHint":  {
+                               "message":  "使用“保存”按钮保存外观更改。"
+                           },
+    "opt_backupRestore":  {
+                              "message":  "备份与恢复"
+                          },
+    "opt_backupDescription":  {
+                                  "message":  "将所有 FastDial 设置、书签、文件夹、磁贴截图和本地背景图片导出为完整的 JSON 快照。"
+                              },
+    "opt_export":  {
+                       "message":  "导出设置和磁贴"
+                   },
+    "opt_import":  {
+                       "message":  "从 JSON 导入"
+                   },
+    "opt_importHint":  {
+                           "message":  "恢复操作会替换 FastDial 文件夹中的全部内容以及扩展程序的所有本地数据。系统会先下载安全备份。Chrome 网站权限由浏览器单独管理。"
+                       },
+    "opt_privacy":  {
+                        "message":  "隐私政策"
+                    },
+    "opt_saveSuccess":  {
+                            "message":  "设置已保存。"
+                        },
+    "opt_saveError":  {
+                          "message":  "无法保存设置。"
+                      },
+    "opt_resetConfirm":  {
+                             "message":  "将设置重置为默认值？"
+                         },
+    "opt_resetSuccess":  {
+                             "message":  "设置已重置。"
+                         },
+    "opt_rootMissing":  {
+                            "message":  "未找到 FastDial Revanced 文件夹。请先打开一次新标签页，然后重试。"
+                        },
+    "opt_folderReadError":  {
+                                "message":  "无法读取书签文件夹。"
+                            },
+    "opt_exportReady":  {
+                            "message":  "导出已就绪（磁贴、截图）"
+                        },
+    "opt_exportError":  {
+                            "message":  "导出失败"
+                        },
+    "opt_invalidBackup":  {
+                              "message":  "备份文件不受支持或无效。"
+                          },
+    "opt_invalidSettings":  {
+                                "message":  "备份中的设置部分无效。"
+                            },
+    "opt_invalidTiles":  {
+                             "message":  "备份中的磁贴/文件夹部分无效。"
+                         },
+    "opt_invalidScreenshots":  {
+                                   "message":  "备份中的截图部分无效。"
+                               },
+    "opt_backupIntegrityError":  {
+                                     "message":  "备份校验和缺失或不匹配。文件可能已损坏。"
+                                 },
+    "opt_importConfirm":  {
+                              "message":  "恢复此完整备份？FastDial 中现有的所有磁贴和文件夹以及扩展程序本地数据都将被替换。FastDial 文件夹以外的书签不会更改。系统会先下载安全备份。"
+                          },
+    "opt_importComplete":  {
+                               "message":  "恢复完成（磁贴、文件夹、设置、截图）"
+                           },
+    "opt_importRolledBack":  {
+                                 "message":  "恢复失败。已还原 FastDial 的先前状态："
+                             },
+    "opt_importRollbackFailed":  {
+                                     "message":  "恢复和自动回滚均失败。请保留已下载的安全备份并手动恢复："
+                                 },
+    "opt_importError":  {
+                            "message":  "恢复失败"
+                        },
+    "opt_generalSettings":  {
+                                "message":  "常规设置"
+                            },
+    "opt_pageBackground":  {
+                               "message":  "页面背景"
+                           },
+    "opt_tileTitleField":  {
+                               "message":  "磁贴标题栏"
+                           },
+    "opt_backgroundLocalImage":  {
+                                     "message":  "本地图片"
+                                 },
+    "opt_backgroundLocalFile":  {
+                                    "message":  "选择本地图片"
+                                },
+    "opt_backgroundLocalHint":  {
+                                    "message":  "本地图片存储在 Chrome 扩展程序存储中。"
+                                },
+    "opt_titleFieldHeight":  {
+                                 "message":  "标题栏高度 (px)"
+                             },
+    "opt_titleFieldColor":  {
+                                "message":  "标题栏背景"
+                            },
+    "opt_titleTextAlign":  {
+                               "message":  "标题对齐方式"
+                           },
+    "opt_alignLeft":  {
+                          "message":  "左"
+                      },
+    "opt_alignCenter":  {
+                            "message":  "居中"
+                        },
+    "opt_alignRight":  {
+                           "message":  "右"
+                       },
+    "opt_localBackgroundSaved":  {
+                                     "message":  "本地背景已保存。"
+                                 },
+    "opt_backToFastDial":  {
+                               "message":  "返回 FastDial"
+                           },
+    "opt_settingsSubtitle":  {
+                                 "message":  "个性化您的起始页并管理数据。"
+                             },
+    "opt_generalSettingsDescription":  {
+                                           "message":  "控制 FastDial 页面的布局和行为。"
+                                       },
+    "opt_showAppsBarHint":  {
+                                "message":  "在起始页显示快捷方式栏。"
+                            },
+    "opt_openNewTabHint":  {
+                               "message":  "打开磁贴链接时保持 FastDial 页面打开。"
+                           },
+    "opt_appearanceDescription":  {
+                                      "message":  "选择背景并调整磁贴和文件夹标题的外观。"
+                                  },
+    "opt_backgroundDescription":  {
+                                      "message":  "设置纯色、渐变或自定义图片。"
+                                  },
+    "opt_typographyDescription":  {
+                                      "message":  "调整磁贴和文件夹名称使用的字体。"
+                                  },
+    "opt_titleFieldDescription":  {
+                                      "message":  "自定义磁贴标题的背景和对齐方式。"
+                                  },
+    "opt_boldText":  {
+                         "message":  "粗体"
+                     }
+}

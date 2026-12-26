@@ -1,158 +1,602 @@
 {
-  "appName": {
-    "message": "FastDial Revanced"
-  },
-  "appDesc": {
-    "message": "Настраиваемая панель визуальных закладок для Chrome"
-  },
-  "popupHeaderTitle": {
-    "message": "Быстрые настройки"
-  },
-  "optNumColumnsTitle": {
-    "message": "Количество столбцов"
-  },
-  "optMaxPageWidthTitle": {
-    "message": "Ширина страницы"
-  },
-  "optThumbnailIndentTitle": {
-    "message": "Расстояние между плитками"
-  },
-  "optShowAppsBarTitle": {
-    "message": "Показывать панель приложений"
-  },
-  "optHideAppsBarScrollTitle": {
-    "message": "Скрывать панель приложений при прокрутке"
-  },
-  "optShowBackLinkTitle": {
-    "message": "Показывать ссылку «Назад»"
-  },
-  "optShowPlusButtonTitle": {
-    "message": "Показывать кнопку добавления"
-  },
-  "optRefreshFolderScreenshotTitle": {
-    "message": "Обновлять скриншот папки"
-  },
-  "optOpenLinksInNewTabTitle": {
-    "message": "Открывать ссылки в новой вкладке"
-  },
-  "saveTitle": {
-    "message": "Сохранить в FastDial Revanced"
-  },
-  "cancelTitle": {
-    "message": "Отмена"
-  },
-  "fdIntroHeader": {
-    "message": "Добро пожаловать в FastDial Revanced!"
-  },
-  "fdIntroText1": {
-    "message": "Управляйте закладками и открывайте любимые сайты с новой вкладки."
-  },
-  "fdIntroText2": {
-    "message": "Закладки хранятся в папке FastDial Revanced. Добавляйте их с помощью кнопки с плюсом."
-  },
-  "captureScreenshotTitle": {
-    "message": "Создать скриншот этой страницы"
-  },
-  "openSettingsTitle": {
-    "message": "Открыть настройки FastDial Revanced"
-  },
-  "untitled": {
-    "message": "Без названия"
-  },
-  "newFolder": {
-    "message": "Новая папка"
-  },
-  "donatePageTitle": {
-    "message": "FastDial Revanced — пожертвования"
-  },
-  "donateBack": {
-    "message": "Вернуться в FastDial"
-  },
-  "donateEyebrow": {
-    "message": "ПОДДЕРЖИТЕ ПРОЕКТ"
-  },
-  "donateTitle": {
-    "message": "Поддержать FastDial Revanced"
-  },
-  "donateIntro": {
-    "message": "Пожертвования поступают напрямую в мой Trust Wallet. Выберите криптовалюту ниже."
-  },
-  "donateDetails": {
-    "message": "Информация о пожертвовании"
-  },
-  "donateAssetLabel": {
-    "message": "Криптовалюта"
-  },
-  "donateNetworkLabel": {
-    "message": "Сеть"
-  },
-  "donateSendOn": {
-    "message": "ОТПРАВЛЯЙТЕ ТОЛЬКО В ЭТОЙ СЕТИ"
-  },
-  "donateQrAlt": {
-    "message": "QR-код для пожертвования"
-  },
-  "donateAddressLabel": {
-    "message": "Адрес кошелька"
-  },
-  "donateCopy": {
-    "message": "Скопировать адрес"
-  },
-  "donateCopied": {
-    "message": "Адрес скопирован"
-  },
-  "donateCopyFailed": {
-    "message": "Не удалось скопировать автоматически. Выделите и скопируйте адрес."
-  },
-  "donateWarning": {
-    "message": "Важно: перед отправкой проверьте выбранную криптовалюту и сеть в кошельке. Перевод через другую сеть может привести к потере средств."
-  },
-  "donateXrpNote": {
-    "message": "Пожертвования в XRP временно недоступны: аккаунт XRP Ledger ещё не активирован."
-  },
-  "donateXrpOption": {
-    "message": "XRP недоступен (аккаунт не активирован)"
-  },
-  "donateFooter": {
-    "message": "Платёжные системы и посредники не используются. Никогда не отправляйте seed-фразы или приватные ключи."
-  },
-  "donateNetworkEthereumErc20": {
-    "message": "Ethereum · ERC-20"
-  },
-  "donateNetworkTronTrc20": {
-    "message": "Tron · TRC-20"
-  },
-  "donateNetworkBscBep20": {
-    "message": "BNB Smart Chain · BEP-20"
-  },
-  "donateNetworkSolanaSpl": {
-    "message": "Solana · SPL"
-  },
-  "donateNetworkPolygon": {
-    "message": "Polygon PoS"
-  },
-  "donateNetworkTon": {
-    "message": "TON"
-  },
-  "donateNetworkBitcoin": {
-    "message": "Bitcoin"
-  },
-  "donateNetworkEthereum": {
-    "message": "Ethereum"
-  },
-  "donateNetworkTron": {
-    "message": "Tron"
-  },
-  "donateNetworkLitecoin": {
-    "message": "Litecoin"
-  },
-  "donateNetworkDogecoin": {
-    "message": "Dogecoin"
-  },
-  "donateNetworkSolana": {
-    "message": "Solana"
-  },
-  "donateNetworkBsc": {
-    "message": "BNB Smart Chain"
-  }
+    "appName":  {
+                    "message":  "FastDial Revanced"
+                },
+    "appDesc":  {
+                    "message":  "Настраиваемая панель визуальных закладок для Chrome"
+                },
+    "popupHeaderTitle":  {
+                             "message":  "Быстрые настройки"
+                         },
+    "optNumColumnsTitle":  {
+                               "message":  "Количество столбцов"
+                           },
+    "optMaxPageWidthTitle":  {
+                                 "message":  "Ширина страницы"
+                             },
+    "optThumbnailIndentTitle":  {
+                                    "message":  "Расстояние между плитками"
+                                },
+    "optShowAppsBarTitle":  {
+                                "message":  "Показывать панель приложений"
+                            },
+    "optHideAppsBarScrollTitle":  {
+                                      "message":  "Скрывать панель приложений при прокрутке"
+                                  },
+    "optShowBackLinkTitle":  {
+                                 "message":  "Показывать ссылку «Назад»"
+                             },
+    "optShowPlusButtonTitle":  {
+                                   "message":  "Показывать кнопку добавления"
+                               },
+    "optRefreshFolderScreenshotTitle":  {
+                                            "message":  "Обновлять скриншот папки"
+                                        },
+    "optOpenLinksInNewTabTitle":  {
+                                      "message":  "Открывать ссылки в новой вкладке"
+                                  },
+    "saveTitle":  {
+                      "message":  "Сохранить в FastDial Revanced"
+                  },
+    "cancelTitle":  {
+                        "message":  "Отмена"
+                    },
+    "fdIntroHeader":  {
+                          "message":  "Добро пожаловать в FastDial Revanced!"
+                      },
+    "fdIntroText1":  {
+                         "message":  "Управляйте закладками и открывайте любимые сайты с новой вкладки."
+                     },
+    "fdIntroText2":  {
+                         "message":  "Закладки хранятся в папке FastDial Revanced. Добавляйте их с помощью кнопки с плюсом."
+                     },
+    "captureScreenshotTitle":  {
+                                   "message":  "Создать скриншот этой страницы"
+                               },
+    "openSettingsTitle":  {
+                              "message":  "Открыть настройки FastDial Revanced"
+                          },
+    "untitled":  {
+                     "message":  "Без названия"
+                 },
+    "newFolder":  {
+                      "message":  "Новая папка"
+                  },
+    "donatePageTitle":  {
+                            "message":  "FastDial Revanced — пожертвования"
+                        },
+    "donateBack":  {
+                       "message":  "Вернуться в FastDial"
+                   },
+    "donateEyebrow":  {
+                          "message":  "ПОДДЕРЖИТЕ ПРОЕКТ"
+                      },
+    "donateTitle":  {
+                        "message":  "Поддержать FastDial Revanced"
+                    },
+    "donateIntro":  {
+                        "message":  "Пожертвования поступают напрямую в мой Trust Wallet. Выберите криптовалюту ниже."
+                    },
+    "donateDetails":  {
+                          "message":  "Информация о пожертвовании"
+                      },
+    "donateAssetLabel":  {
+                             "message":  "Криптовалюта"
+                         },
+    "donateNetworkLabel":  {
+                               "message":  "Сеть"
+                           },
+    "donateSendOn":  {
+                         "message":  "ОТПРАВЛЯЙТЕ ТОЛЬКО В ЭТОЙ СЕТИ"
+                     },
+    "donateQrAlt":  {
+                        "message":  "QR-код для пожертвования"
+                    },
+    "donateAddressLabel":  {
+                               "message":  "Адрес кошелька"
+                           },
+    "donateCopy":  {
+                       "message":  "Скопировать адрес"
+                   },
+    "donateCopied":  {
+                         "message":  "Адрес скопирован"
+                     },
+    "donateCopyFailed":  {
+                             "message":  "Не удалось скопировать автоматически. Выделите и скопируйте адрес."
+                         },
+    "donateWarning":  {
+                          "message":  "Важно: перед отправкой проверьте выбранную криптовалюту и сеть в кошельке. Перевод через другую сеть может привести к потере средств."
+                      },
+    "donateXrpNote":  {
+                          "message":  "Пожертвования в XRP временно недоступны: аккаунт XRP Ledger ещё не активирован."
+                      },
+    "donateXrpOption":  {
+                            "message":  "XRP недоступен (аккаунт не активирован)"
+                        },
+    "donateFooter":  {
+                         "message":  "Платёжные системы и посредники не используются. Никогда не отправляйте seed-фразы или приватные ключи."
+                     },
+    "donateNetworkEthereumErc20":  {
+                                       "message":  "Ethereum · ERC-20"
+                                   },
+    "donateNetworkTronTrc20":  {
+                                   "message":  "Tron · TRC-20"
+                               },
+    "donateNetworkBscBep20":  {
+                                  "message":  "BNB Smart Chain · BEP-20"
+                              },
+    "donateNetworkSolanaSpl":  {
+                                   "message":  "Solana · SPL"
+                               },
+    "donateNetworkPolygon":  {
+                                 "message":  "Polygon PoS"
+                             },
+    "donateNetworkTon":  {
+                             "message":  "TON"
+                         },
+    "donateNetworkBitcoin":  {
+                                 "message":  "Bitcoin"
+                             },
+    "donateNetworkEthereum":  {
+                                  "message":  "Ethereum"
+                              },
+    "donateNetworkTron":  {
+                              "message":  "Tron"
+                          },
+    "donateNetworkLitecoin":  {
+                                  "message":  "Litecoin"
+                              },
+    "donateNetworkDogecoin":  {
+                                  "message":  "Dogecoin"
+                              },
+    "donateNetworkSolana":  {
+                                "message":  "Solana"
+                            },
+    "donateNetworkBsc":  {
+                             "message":  "BNB Smart Chain"
+                         },
+    "fd_settings":  {
+                        "message":  "Настройки"
+                    },
+    "fd_add":  {
+                   "message":  "Добавить"
+               },
+    "fd_edit":  {
+                    "message":  "Изменить"
+                },
+    "fd_del":  {
+                   "message":  "Удалить"
+               },
+    "fd_refresh":  {
+                       "message":  "Обновить скриншот"
+                   },
+    "fd_refreshAll":  {
+                          "message":  "Обновить все скриншоты"
+                      },
+    "fd_options":  {
+                       "message":  "Настройки"
+                   },
+    "fd_title":  {
+                     "message":  "Название"
+                 },
+    "fd_type":  {
+                    "message":  "Тип"
+                },
+    "fd_bookmark":  {
+                        "message":  "Закладка"
+                    },
+    "fd_folder":  {
+                      "message":  "Папка"
+                  },
+    "fd_url":  {
+                   "message":  "Адрес"
+               },
+    "fd_cancel":  {
+                      "message":  "Отмена"
+                  },
+    "fd_save":  {
+                    "message":  "Сохранить"
+                },
+    "fd_search":  {
+                      "message":  "Поиск или адрес..."
+                  },
+    "fd_welcome":  {
+                       "message":  "Добро пожаловать в FastDial Revanced!"
+                   },
+    "fd_create":  {
+                      "message":  "Импортировать часто посещаемые сайты"
+                  },
+    "fd_deleteConfirm":  {
+                             "message":  "Удалить эту закладку?"
+                         },
+    "fd_fillTitle":  {
+                         "message":  "Укажите название"
+                     },
+    "fd_fillUrl":  {
+                       "message":  "Укажите URL"
+                   },
+    "fd_saveError":  {
+                         "message":  "Не удалось сохранить"
+                     },
+    "fd_deleteError":  {
+                           "message":  "Не удалось удалить"
+                       },
+    "fd_screenshotDisclosure":  {
+                                    "message":  "Скриншоты создаются локально."
+                                },
+    "fd_fdIntroHeader":  {
+                             "message":  "Добро пожаловать в FastDial Revanced!"
+                         },
+    "fd_fdIntroText1":  {
+                            "message":  "Управляйте закладками и открывайте любимые сайты."
+                        },
+    "fd_fdIntroText2":  {
+                            "message":  "Закладки хранятся в папке FastDial Revanced. Добавляйте их вручную или импортируйте часто посещаемые сайты. Chrome запросит разрешение перед чтением этого списка"
+                        },
+    "fd_folderHome":  {
+                          "message":  "Главная"
+                      },
+    "fd_folderLocation":  {
+                              "message":  "Текущая папка"
+                          },
+    "fd_modalAdd":  {
+                        "message":  "Добавить"
+                    },
+    "fd_modalEdit":  {
+                         "message":  "Изменить"
+                     },
+    "fd_refreshFolder":  {
+                             "message":  "Обновить скриншоты папки"
+                         },
+    "fd_refreshGuide":  {
+                            "message":  "Откройте страницу и в меню браузера выберите создание скриншота."
+                        },
+    "fd_createError":  {
+                           "message":  "Не удалось создать закладки"
+                       },
+    "fd_creating":  {
+                        "message":  "Создание..."
+                    },
+    "fd_openError":  {
+                         "message":  "Не удалось открыть страницу"
+                     },
+    "fd_refreshError":  {
+                            "message":  "Не удалось обновить скриншоты"
+                        },
+    "fd_popupSubtitle":  {
+                             "message":  "Визуальные закладки"
+                         },
+    "fd_quickSettings":  {
+                             "message":  "Быстрые настройки"
+                         },
+    "fd_columns":  {
+                       "message":  "Столбцы"
+                   },
+    "fd_pageWidth":  {
+                         "message":  "Ширина (%)"
+                     },
+    "fd_showAppsBar":  {
+                           "message":  "Показывать панель приложений"
+                       },
+    "fd_openNewTab":  {
+                          "message":  "Открывать ссылки в новой вкладке"
+                      },
+    "fd_popupPrivacy":  {
+                            "message":  "Скриншоты создаются локально и хранятся в Chrome."
+                        },
+    "fd_openNewTabButton":  {
+                                "message":  "Открыть новую вкладку"
+                            },
+    "fd_saved":  {
+                     "message":  "Настройки сохранены"
+                 },
+    "fd_refreshing":  {
+                          "message":  "Обновление скриншотов..."
+                      },
+    "fd_refreshDone":  {
+                           "message":  "Скриншоты обновлены"
+                       },
+    "fd_noBookmarks":  {
+                           "message":  "Нет закладок для обновления"
+                       },
+    "fd_refreshProgress":  {
+                               "message":  "Создано скриншотов"
+                           },
+    "fd_moveToFolderSuccess":  {
+                                   "message":  "Закладка перемещена в папку"
+                               },
+    "fd_moveError":  {
+                         "message":  "Не удалось переместить закладку"
+                     },
+    "fd_reorderSuccess":  {
+                              "message":  "Порядок закладок изменён"
+                          },
+    "fd_permissionDenied":  {
+                                "message":  "Доступ к часто посещаемым сайтам не предоставлен. Импорт закладок отменён."
+                            },
+    "fd_bulkScreenshotAccessHint":  {
+                                        "message":  "Для массового создания скриншотов Chrome может запросить доступ ко всем HTTP-и HTTPS-сайтам. Разрешение используется только по вашему запросу на массовый скриншот"
+                                    },
+    "fd_failed":  {
+                      "message":  "ошибок"
+                  },
+    "fd_bookmarkTitlePlaceholder":  {
+                                        "message":  "Введите название закладки"
+                                    },
+    "fd_donateLinkLabel":  {
+                               "message":  "Поддержать FastDial Revanced"
+                           },
+    "fd_appName":  {
+                       "message":  "FastDial Revanced"
+                   },
+    "opt_settingsTitle":  {
+                              "message":  "FastDial Revanced - Настройки"
+                          },
+    "opt_language":  {
+                         "message":  "Язык интерфейса"
+                     },
+    "opt_columns":  {
+                        "message":  "Количество столбцов"
+                    },
+    "opt_pageWidth":  {
+                          "message":  "Ширина страницы (%)"
+                      },
+    "opt_tileWidth":  {
+                          "message":  "Ширина плитки (px)"
+                      },
+    "opt_showAppsBar":  {
+                            "message":  "Показывать панель приложений"
+                        },
+    "opt_openNewTab":  {
+                           "message":  "Открывать ссылки в новой вкладке"
+                       },
+    "opt_thumbnailMode":  {
+                              "message":  "Режим миниатюр"
+                          },
+    "opt_modeAuto":  {
+                         "message":  "Автоматически"
+                     },
+    "opt_modeScreenshot":  {
+                               "message":  "Скриншот"
+                           },
+    "opt_modePreview":  {
+                            "message":  "Превью (Open Graph)"
+                        },
+    "opt_modeLogo":  {
+                         "message":  "Логотип"
+                     },
+    "opt_modeFavicon":  {
+                            "message":  "Фавиконка"
+                        },
+    "opt_modeInitials":  {
+                             "message":  "Первые буквы"
+                         },
+    "opt_thumbnailSize":  {
+                              "message":  "Размер миниатюры (px)"
+                          },
+    "opt_save":  {
+                     "message":  "Сохранить"
+                 },
+    "opt_reset":  {
+                      "message":  "Сбросить"
+                  },
+    "opt_openNewTabButton":  {
+                                 "message":  "Открыть новую вкладку"
+                             },
+    "opt_appearance":  {
+                           "message":  "Внешний вид"
+                       },
+    "opt_backgroundMode":  {
+                               "message":  "Фон страницы"
+                           },
+    "opt_backgroundDefault":  {
+                                  "message":  "По умолчанию"
+                              },
+    "opt_backgroundSolid":  {
+                                "message":  "Однотонный цвет"
+                            },
+    "opt_backgroundGradient":  {
+                                   "message":  "Градиент"
+                               },
+    "opt_backgroundImage":  {
+                                "message":  "Изображение URL"
+                            },
+    "opt_backgroundColor":  {
+                                "message":  "Цвет фона"
+                            },
+    "opt_gradientColor":  {
+                              "message":  "Второй цвет градиента"
+                          },
+    "opt_backgroundImageUrl":  {
+                                   "message":  "HTTPS-ссылка на фон"
+                               },
+    "opt_folderTypography":  {
+                                 "message":  "Шрифт названий плиток и папок"
+                             },
+    "opt_fontFamily":  {
+                           "message":  "Семейство шрифтов"
+                       },
+    "opt_fontSize":  {
+                         "message":  "Размер шрифта"
+                     },
+    "opt_fontWeight":  {
+                           "message":  "Начертание"
+                       },
+    "opt_regular":  {
+                        "message":  "Обычный"
+                    },
+    "opt_medium":  {
+                       "message":  "Средний"
+                   },
+    "opt_semibold":  {
+                         "message":  "Полужирный"
+                     },
+    "opt_bold":  {
+                     "message":  "Жирный"
+                 },
+    "opt_extrabold":  {
+                          "message":  "Очень жирный"
+                      },
+    "opt_fontColor":  {
+                          "message":  "Цвет текста"
+                      },
+    "opt_italic":  {
+                       "message":  "Курсив"
+                   },
+    "opt_appearanceHint":  {
+                               "message":  "Изменения внешнего вида сохраняются кнопкой «Сохранить»."
+                           },
+    "opt_backupRestore":  {
+                              "message":  "Резервная копия и восстановление"
+                          },
+    "opt_backupDescription":  {
+                                  "message":  "Полный снимок FastDial: все настройки, закладки, папки, скриншоты плиток и локальный фон."
+                              },
+    "opt_export":  {
+                       "message":  "Экспорт настроек и плиток"
+                   },
+    "opt_import":  {
+                       "message":  "Импорт JSON"
+                   },
+    "opt_importHint":  {
+                           "message":  "Восстановление заменяет содержимое папки FastDial и все локальные данные расширения. Перед этим скачивается страховочная копия. Разрешения сайтов Chrome управляются отдельно."
+                       },
+    "opt_privacy":  {
+                        "message":  "Политика конфиденциальности"
+                    },
+    "opt_saveSuccess":  {
+                            "message":  "Настройки сохранены."
+                        },
+    "opt_saveError":  {
+                          "message":  "Не удалось сохранить."
+                      },
+    "opt_resetConfirm":  {
+                             "message":  "Сбросить настройки?"
+                         },
+    "opt_resetSuccess":  {
+                             "message":  "Настройки сброшены."
+                         },
+    "opt_rootMissing":  {
+                            "message":  "Папка FastDial Revanced не найдена."
+                        },
+    "opt_folderReadError":  {
+                                "message":  "Не удалось прочитать папку."
+                            },
+    "opt_exportReady":  {
+                            "message":  "Экспорт готов"
+                        },
+    "opt_exportError":  {
+                            "message":  "Ошибка экспорта"
+                        },
+    "opt_invalidBackup":  {
+                              "message":  "Файл копии неверен или не поддерживается."
+                          },
+    "opt_invalidSettings":  {
+                                "message":  "Некорректный блок настроек."
+                            },
+    "opt_invalidTiles":  {
+                             "message":  "Некорректный блок плиток."
+                         },
+    "opt_invalidScreenshots":  {
+                                   "message":  "Некорректный блок скриншотов."
+                               },
+    "opt_importConfirm":  {
+                              "message":  "Восстановить полную копию? Все текущие плитки, папки внутри FastDial и локальные данные расширения будут заменены. Закладки вне папки FastDial не изменятся. Перед восстановлением будет скачана страховочная копия."
+                          },
+    "opt_importComplete":  {
+                               "message":  "Восстановление завершено (плитки, папки, настройки, скриншоты)"
+                           },
+    "opt_importRolledBack":  {
+                                 "message":  "Восстановление не удалось. Прежнее состояние FastDial восстановлено:"
+                             },
+    "opt_importRollbackFailed":  {
+                                     "message":  "Не удалось выполнить восстановление и автоматический откат. Сохраните страховочную копию и восстановите её вручную:"
+                                 },
+    "opt_importError":  {
+                            "message":  "Ошибка восстановления"
+                        },
+    "opt_generalSettings":  {
+                                "message":  "Общие настройки"
+                            },
+    "opt_pageBackground":  {
+                               "message":  "Фон страницы"
+                           },
+    "opt_tileTitleField":  {
+                               "message":  "Поле названия плитки"
+                           },
+    "opt_backgroundLocalImage":  {
+                                     "message":  "Локальное изображение"
+                                 },
+    "opt_backgroundLocalFile":  {
+                                    "message":  "Выбрать локальное изображение"
+                                },
+    "opt_backgroundLocalHint":  {
+                                    "message":  "Локальное изображение хранится в Chrome."
+                                },
+    "opt_titleFieldHeight":  {
+                                 "message":  "Высота поля названия (px)"
+                             },
+    "opt_titleFieldColor":  {
+                                "message":  "Цвет фона поля названия"
+                            },
+    "opt_titleTextAlign":  {
+                               "message":  "Выравнивание названия"
+                           },
+    "opt_alignLeft":  {
+                          "message":  "Слева"
+                      },
+    "opt_alignCenter":  {
+                            "message":  "По центру"
+                        },
+    "opt_alignRight":  {
+                           "message":  "Справа"
+                       },
+    "opt_localBackgroundSaved":  {
+                                     "message":  "Локальный фон сохранён."
+                                 },
+    "opt_backToFastDial":  {
+                               "message":  "На главную страницу FastDial"
+                           },
+    "opt_settingsSubtitle":  {
+                                 "message":  "Настройте главную страницу и управляйте данными FastDial."
+                             },
+    "opt_generalSettingsDescription":  {
+                                           "message":  "Настройте расположение плиток и поведение главной страницы."
+                                       },
+    "opt_showAppsBarHint":  {
+                                "message":  "Показывать панель быстрых ссылок на главной странице."
+                            },
+    "opt_openNewTabHint":  {
+                               "message":  "Оставлять страницу FastDial открытой при переходе по плитке."
+                           },
+    "opt_appearanceDescription":  {
+                                      "message":  "Выберите фон и настройте оформление названий плиток и папок."
+                                  },
+    "opt_backgroundDescription":  {
+                                      "message":  "Используйте сплошной цвет, градиент или собственное изображение."
+                                  },
+    "opt_typographyDescription":  {
+                                      "message":  "Настройте шрифт названий плиток и папок."
+                                  },
+    "opt_titleFieldDescription":  {
+                                      "message":  "Измените фон и выравнивание подписей плиток."
+                                  },
+    "opt_boldText":  {
+                         "message":  "Жирный шрифт"
+                     },
+    "opt_previewAccessHint":  {
+                                  "message":  "При сохранении режима превью FastDial запросит доступ к сайтам закладок для чтения метаданных изображений"
+                              },
+    "opt_previewAccessDenied":  {
+                                    "message":  "Доступ к сайтам не предоставлен; режим превью не включён"
+                                },
+    "opt_backupIntegrityError":  {
+                                     "message":  "╨Ъ╨╛╨╜╤В╤А╨╛╨╗╤М╨╜╨░╤П ╤Б╤Г╨╝╨╝╨░ ╤А╨╡╨╖╨╡╤А╨▓╨╜╨╛╨╣ ╨║╨╛╨┐╨╕╨╕ ╨╛╤В╤Б╤Г╤В╤Б╤В╨▓╤Г╨╡╤В ╨╕╨╗╨╕ ╨╜╨╡ ╤Б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В. ╨д╨░╨╣╨╗ ╨╝╨╛╨╢╨╡╤В ╨▒╤Л╤В╤М ╨┐╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜."
+                                 },
+    "commandScreenshotCurrent":  {
+                                     "message":  "Обновить скриншот"
+                                 },
+    "commandScreenshotAll":  {
+                                 "message":  "Обновить все скриншоты"
+                             }
 }

@@ -13,17 +13,15 @@ DOGE:{label:'Dogecoin (DOGE)',network:'Dogecoin',address:'DJWfLTJ2SpTDFdEajX1m4K
 POL:{label:'Polygon (POL)',network:'Polygon PoS',address:'0x849196dAD45384a9980dCdFd3b9FD140E3340B6f',qr:'evm.png'}
 };
 const $=id=>document.getElementById(id);
-let messages={};
-const msg=key=>messages[key]?.message||(typeof chrome!=='undefined'&&chrome.i18n?chrome.i18n.getMessage(key):'')||key;
+
+const msg=key=>FastDialI18n.get(key);
 async function loadLanguage(){
  const extensionApi=typeof chrome!=='undefined'&&!!chrome.storage?.local;
  let preferred;
- if(extensionApi){const stored=await chrome.storage.local.get('uiLanguage');preferred=stored.uiLanguage||'en';}else preferred=navigator.language||'en';
- const lang=String(preferred).toLowerCase().startsWith('ru')?'ru':'en';
- const response=await fetch(extensionApi?chrome.runtime.getURL('_locales/'+lang+'/messages.json'):'_locales/'+lang+'/messages.json');
- if(!response.ok)throw new Error('Unable to load locale: '+lang);
- messages=await response.json();
- document.documentElement.lang=lang;
+ if(extensionApi){const stored=await chrome.storage.local.get('uiLanguage');preferred=stored.uiLanguage||chrome.i18n.getUILanguage()||'en';}else preferred=navigator.language||'en';
+ const lang=await FastDialI18n.load(preferred);
+ FastDialI18n.apply(document);
+
  document.title=msg('donatePageTitle');
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=msg(el.dataset.i18n);});
  document.querySelectorAll('[data-i18n-attr]').forEach(el=>el.dataset.i18nAttr.split(';').forEach(pair=>{const [attr,key]=pair.split(':');if(attr&&key)el.setAttribute(attr,msg(key));}));

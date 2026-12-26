@@ -1058,14 +1058,14 @@ class FastDialNewTab {
     chrome.runtime.onMessage.addListener((message) => {
       if (message && message.action === 'reloadFastDialData') this.loadBookmarks();
     });
+    chrome.storage.onChanged.addListener((changes, areaName) => { if (areaName === 'local' && changes.uiLanguage) this.loadI18n(); });
   }
 
   async loadI18n() {
     const stored = await chrome.storage.local.get('uiLanguage');
-    const lang = stored.uiLanguage || 'en';
-    this.i18n = FD_I18N[lang] || FD_I18N.en;
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(el => { const key=el.dataset.i18n; if(this.i18n[key]) el.textContent=this.i18n[key]; });
+    const lang = await FastDialI18n.load(stored.uiLanguage || chrome.i18n.getUILanguage());
+    this.i18n = FD_I18N[lang];
+    FastDialI18n.apply(document, 'fd_');
     const search=document.getElementById('searchBox'); if(search) search.placeholder=this.i18n.search || 'Search or enter URL...';
     const settings=document.getElementById('settingsBtn'); if(settings) settings.title=this.i18n.settings;
     const add=document.getElementById('addBookmarkBtn'); if(add) add.title=this.i18n.add;
@@ -1075,9 +1075,11 @@ class FastDialNewTab {
     else if(ap.backgroundMode==='image'){try{const u=new URL(ap.backgroundImageUrl||'');if(u.protocol==='https:'){document.body.style.backgroundImage='url('+u.href+')';document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';}}catch(_){}}
     else if(ap.backgroundMode==='localImage'&&typeof ap.backgroundImageDataUrl==='string'&&ap.backgroundImageDataUrl.startsWith('data:image/')){document.body.style.backgroundImage='url('+ap.backgroundImageDataUrl+')';document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed';}
     const rs=document.documentElement.style;rs.setProperty('--fd-folder-font',ap.folderFontFamily||'Segoe UI');rs.setProperty('--fd-folder-size',(Number(ap.folderFontSize)||15)+'px');rs.setProperty('--fd-folder-weight',ap.folderFontBold?'700':(ap.folderFontWeight||'500'));rs.setProperty('--fd-folder-color',ap.folderFontColor||'#333333');rs.setProperty('--fd-folder-style',ap.folderFontItalic?'italic':'normal');rs.setProperty('--fd-title-height',(Math.min(120,Math.max(24,Number(ap.titleFieldHeight)||48)))+'px');rs.setProperty('--fd-title-bg',ap.titleFieldColor||'#ffffff');rs.setProperty('--fd-title-align',['left','center','right'].includes(ap.titleTextAlign)?ap.titleTextAlign:'left');
-    const menu=document.getElementById('contextMenu'); if(menu){const labels={refresh:this.i18n.refresh,edit:this.i18n.edit,delete:this.i18n.del};menu.querySelectorAll('.context-menu-item').forEach(el=>{const key=el.dataset.action;if(labels[key])el.lastChild.textContent=' '+labels[key];});}
+    const menu=document.getElementById('contextMenu'); if(menu){const labels={refresh:this.i18n.refresh,'refresh-folder':this.i18n.refreshFolder,edit:this.i18n.edit,delete:this.i18n.del};menu.querySelectorAll('.context-menu-item').forEach(el=>{const key=el.dataset.action;if(labels[key])el.lastChild.textContent=' '+labels[key];});}
     const disclosure=document.querySelector('.screenshot-disclosure'); if(disclosure) disclosure.textContent=this.i18n.screenshotDisclosure || '';
     const create=document.getElementById('createDefaultBookmarksBtn'); if(create) create.lastChild.textContent=' '+(this.i18n.create || 'Create Default Bookmarks');
+    const titleInput=document.getElementById('bookmarkTitle'); if(titleInput)titleInput.placeholder=this.i18n.bookmarkTitlePlaceholder||'Enter bookmark title';
+    const donationLink=document.querySelector('.donation-link'); if(donationLink){donationLink.title=this.i18n.donateLinkLabel||'Support FastDial Revanced';donationLink.setAttribute('aria-label',donationLink.title);}
     const modal=document.getElementById('bookmarkModal'); if(modal){modal.querySelector('label[for=bookmarkTitle]').textContent=this.i18n.title+':';modal.querySelector('label[for=bookmarkType]').textContent=this.i18n.type+':';modal.querySelector('label[for=bookmarkUrl]').textContent=this.i18n.url+':';const type=document.getElementById('bookmarkType');type.options[0].text=this.i18n.bookmark;type.options[1].text=this.i18n.folder;document.getElementById('cancelBtn').textContent=this.i18n.cancel;document.getElementById('saveBookmarkBtn').textContent=this.i18n.save;}
   }
   t(key) { return (this.i18n && this.i18n[key]) || key; }

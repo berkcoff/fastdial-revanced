@@ -15,14 +15,9 @@ class FastDialPopup {
   async init() {
     try {
       const data = await chrome.storage.local.get(['uiLanguage']);
-      const language = data.uiLanguage ||
-        'en';
-      this.i18n = FD_I18N[language] || FD_I18N.en;
-      document.documentElement.lang = language;
-      document.querySelectorAll('[data-i18n]').forEach((element) => {
-        const key = element.dataset.i18n;
-        if (this.i18n[key]) element.textContent = this.i18n[key];
-      });
+      const language = await FastDialI18n.load(data.uiLanguage || chrome.i18n.getUILanguage());
+      this.i18n = FD_I18N[language];
+      FastDialI18n.apply(document, 'fd_');
       await this.loadSettings();
       this.bind();
     } catch (error) {

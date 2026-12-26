@@ -1,158 +1,602 @@
 {
-  "appName": {
-    "message": "FastDial Revanced"
-  },
-  "appDesc": {
-    "message": "Customizable visual bookmarks dashboard for Chrome"
-  },
-  "popupHeaderTitle": {
-    "message": "Quick settings"
-  },
-  "optNumColumnsTitle": {
-    "message": "Number of columns"
-  },
-  "optMaxPageWidthTitle": {
-    "message": "Page width"
-  },
-  "optThumbnailIndentTitle": {
-    "message": "Tile spacing"
-  },
-  "optShowAppsBarTitle": {
-    "message": "Show applications bar"
-  },
-  "optHideAppsBarScrollTitle": {
-    "message": "Hide applications bar when scrolling"
-  },
-  "optShowBackLinkTitle": {
-    "message": "Show back link"
-  },
-  "optShowPlusButtonTitle": {
-    "message": "Show add button"
-  },
-  "optRefreshFolderScreenshotTitle": {
-    "message": "Refresh folder screenshot"
-  },
-  "optOpenLinksInNewTabTitle": {
-    "message": "Open links in a new tab"
-  },
-  "saveTitle": {
-    "message": "Save to FastDial Revanced"
-  },
-  "cancelTitle": {
-    "message": "Cancel"
-  },
-  "fdIntroHeader": {
-    "message": "Welcome to FastDial Revanced!"
-  },
-  "fdIntroText1": {
-    "message": "Manage bookmarks and open your favorite websites from your new tab."
-  },
-  "fdIntroText2": {
-    "message": "Bookmarks are stored in the FastDial Revanced folder. Add them with the plus button."
-  },
-  "captureScreenshotTitle": {
-    "message": "Create screenshot of this page"
-  },
-  "openSettingsTitle": {
-    "message": "Open FastDial Revanced settings"
-  },
-  "untitled": {
-    "message": "Untitled"
-  },
-  "newFolder": {
-    "message": "New folder"
-  },
-  "donatePageTitle": {
-    "message": "FastDial Revanced - Donations"
-  },
-  "donateBack": {
-    "message": "Back to FastDial"
-  },
-  "donateEyebrow": {
-    "message": "SUPPORT THE PROJECT"
-  },
-  "donateTitle": {
-    "message": "Support FastDial Revanced"
-  },
-  "donateIntro": {
-    "message": "Donations go directly to my Trust Wallet. Choose an asset below."
-  },
-  "donateDetails": {
-    "message": "Donation details"
-  },
-  "donateAssetLabel": {
-    "message": "Cryptocurrency"
-  },
-  "donateNetworkLabel": {
-    "message": "Network"
-  },
-  "donateSendOn": {
-    "message": "SEND ONLY ON THIS NETWORK"
-  },
-  "donateQrAlt": {
-    "message": "Donation QR code"
-  },
-  "donateAddressLabel": {
-    "message": "Wallet address"
-  },
-  "donateCopy": {
-    "message": "Copy address"
-  },
-  "donateCopied": {
-    "message": "Address copied"
-  },
-  "donateCopyFailed": {
-    "message": "Could not copy automatically. Select and copy the address."
-  },
-  "donateWarning": {
-    "message": "Important: check the selected cryptocurrency and network in your wallet before sending. Transfers on the wrong network may be lost."
-  },
-  "donateXrpNote": {
-    "message": "XRP donations are temporarily unavailable: the XRP Ledger account has not yet been activated."
-  },
-  "donateXrpOption": {
-    "message": "XRP unavailable (account not activated)"
-  },
-  "donateFooter": {
-    "message": "No payment processor or intermediary is used. Never send recovery phrases or private keys."
-  },
-  "donateNetworkEthereumErc20": {
-    "message": "Ethereum · ERC-20"
-  },
-  "donateNetworkTronTrc20": {
-    "message": "Tron · TRC-20"
-  },
-  "donateNetworkBscBep20": {
-    "message": "BNB Smart Chain · BEP-20"
-  },
-  "donateNetworkSolanaSpl": {
-    "message": "Solana · SPL"
-  },
-  "donateNetworkPolygon": {
-    "message": "Polygon PoS"
-  },
-  "donateNetworkTon": {
-    "message": "TON"
-  },
-  "donateNetworkBitcoin": {
-    "message": "Bitcoin"
-  },
-  "donateNetworkEthereum": {
-    "message": "Ethereum"
-  },
-  "donateNetworkTron": {
-    "message": "Tron"
-  },
-  "donateNetworkLitecoin": {
-    "message": "Litecoin"
-  },
-  "donateNetworkDogecoin": {
-    "message": "Dogecoin"
-  },
-  "donateNetworkSolana": {
-    "message": "Solana"
-  },
-  "donateNetworkBsc": {
-    "message": "BNB Smart Chain"
-  }
+    "appName":  {
+                    "message":  "FastDial Revanced"
+                },
+    "appDesc":  {
+                    "message":  "Customizable visual bookmarks dashboard for Chrome"
+                },
+    "popupHeaderTitle":  {
+                             "message":  "Quick settings"
+                         },
+    "optNumColumnsTitle":  {
+                               "message":  "Number of columns"
+                           },
+    "optMaxPageWidthTitle":  {
+                                 "message":  "Page width"
+                             },
+    "optThumbnailIndentTitle":  {
+                                    "message":  "Tile spacing"
+                                },
+    "optShowAppsBarTitle":  {
+                                "message":  "Show applications bar"
+                            },
+    "optHideAppsBarScrollTitle":  {
+                                      "message":  "Hide applications bar when scrolling"
+                                  },
+    "optShowBackLinkTitle":  {
+                                 "message":  "Show back link"
+                             },
+    "optShowPlusButtonTitle":  {
+                                   "message":  "Show add button"
+                               },
+    "optRefreshFolderScreenshotTitle":  {
+                                            "message":  "Refresh folder screenshot"
+                                        },
+    "optOpenLinksInNewTabTitle":  {
+                                      "message":  "Open links in a new tab"
+                                  },
+    "saveTitle":  {
+                      "message":  "Save to FastDial Revanced"
+                  },
+    "cancelTitle":  {
+                        "message":  "Cancel"
+                    },
+    "fdIntroHeader":  {
+                          "message":  "Welcome to FastDial Revanced!"
+                      },
+    "fdIntroText1":  {
+                         "message":  "Manage bookmarks and open your favorite websites from your new tab."
+                     },
+    "fdIntroText2":  {
+                         "message":  "Bookmarks are stored in the FastDial Revanced folder. Add them with the plus button."
+                     },
+    "captureScreenshotTitle":  {
+                                   "message":  "Create screenshot of this page"
+                               },
+    "openSettingsTitle":  {
+                              "message":  "Open FastDial Revanced settings"
+                          },
+    "untitled":  {
+                     "message":  "Untitled"
+                 },
+    "newFolder":  {
+                      "message":  "New folder"
+                  },
+    "donatePageTitle":  {
+                            "message":  "FastDial Revanced - Donations"
+                        },
+    "donateBack":  {
+                       "message":  "Back to FastDial"
+                   },
+    "donateEyebrow":  {
+                          "message":  "SUPPORT THE PROJECT"
+                      },
+    "donateTitle":  {
+                        "message":  "Support FastDial Revanced"
+                    },
+    "donateIntro":  {
+                        "message":  "Donations go directly to my Trust Wallet. Choose an asset below."
+                    },
+    "donateDetails":  {
+                          "message":  "Donation details"
+                      },
+    "donateAssetLabel":  {
+                             "message":  "Cryptocurrency"
+                         },
+    "donateNetworkLabel":  {
+                               "message":  "Network"
+                           },
+    "donateSendOn":  {
+                         "message":  "SEND ONLY ON THIS NETWORK"
+                     },
+    "donateQrAlt":  {
+                        "message":  "Donation QR code"
+                    },
+    "donateAddressLabel":  {
+                               "message":  "Wallet address"
+                           },
+    "donateCopy":  {
+                       "message":  "Copy address"
+                   },
+    "donateCopied":  {
+                         "message":  "Address copied"
+                     },
+    "donateCopyFailed":  {
+                             "message":  "Could not copy automatically. Select and copy the address."
+                         },
+    "donateWarning":  {
+                          "message":  "Important: check the selected cryptocurrency and network in your wallet before sending. Transfers on the wrong network may be lost."
+                      },
+    "donateXrpNote":  {
+                          "message":  "XRP donations are temporarily unavailable: the XRP Ledger account has not yet been activated."
+                      },
+    "donateXrpOption":  {
+                            "message":  "XRP unavailable (account not activated)"
+                        },
+    "donateFooter":  {
+                         "message":  "No payment processor or intermediary is used. Never send recovery phrases or private keys."
+                     },
+    "donateNetworkEthereumErc20":  {
+                                       "message":  "Ethereum · ERC-20"
+                                   },
+    "donateNetworkTronTrc20":  {
+                                   "message":  "Tron · TRC-20"
+                               },
+    "donateNetworkBscBep20":  {
+                                  "message":  "BNB Smart Chain · BEP-20"
+                              },
+    "donateNetworkSolanaSpl":  {
+                                   "message":  "Solana · SPL"
+                               },
+    "donateNetworkPolygon":  {
+                                 "message":  "Polygon PoS"
+                             },
+    "donateNetworkTon":  {
+                             "message":  "TON"
+                         },
+    "donateNetworkBitcoin":  {
+                                 "message":  "Bitcoin"
+                             },
+    "donateNetworkEthereum":  {
+                                  "message":  "Ethereum"
+                              },
+    "donateNetworkTron":  {
+                              "message":  "Tron"
+                          },
+    "donateNetworkLitecoin":  {
+                                  "message":  "Litecoin"
+                              },
+    "donateNetworkDogecoin":  {
+                                  "message":  "Dogecoin"
+                              },
+    "donateNetworkSolana":  {
+                                "message":  "Solana"
+                            },
+    "donateNetworkBsc":  {
+                             "message":  "BNB Smart Chain"
+                         },
+    "commandScreenshotCurrent":  {
+                                     "message":  "Refresh Screenshot"
+                                 },
+    "commandScreenshotAll":  {
+                                 "message":  "Refresh all screenshots"
+                             },
+    "fd_settings":  {
+                        "message":  "Settings"
+                    },
+    "fd_add":  {
+                   "message":  "Add"
+               },
+    "fd_edit":  {
+                    "message":  "Edit"
+                },
+    "fd_del":  {
+                   "message":  "Delete"
+               },
+    "fd_refresh":  {
+                       "message":  "Refresh Screenshot"
+                   },
+    "fd_refreshAll":  {
+                          "message":  "Refresh all screenshots"
+                      },
+    "fd_permissionDenied":  {
+                                "message":  "Access to websites was not granted. Bulk screenshots were cancelled."
+                            },
+    "fd_options":  {
+                       "message":  "Options"
+                   },
+    "fd_title":  {
+                     "message":  "Title"
+                 },
+    "fd_type":  {
+                    "message":  "Type"
+                },
+    "fd_bookmark":  {
+                        "message":  "Bookmark"
+                    },
+    "fd_folder":  {
+                      "message":  "Folder"
+                  },
+    "fd_url":  {
+                   "message":  "URL"
+               },
+    "fd_cancel":  {
+                      "message":  "Cancel"
+                  },
+    "fd_save":  {
+                    "message":  "Save"
+                },
+    "fd_search":  {
+                      "message":  "Search or enter URL..."
+                  },
+    "fd_welcome":  {
+                       "message":  "Welcome to FastDial Revanced!"
+                   },
+    "fd_fdIntroText2":  {
+                            "message":  "Bookmarks are stored in the FastDial Revanced folder. Add them manually or import your most-visited sites. Chrome asks permission before reading that list."
+                        },
+    "fd_create":  {
+                      "message":  "Import most-visited sites"
+                  },
+    "fd_deleteConfirm":  {
+                             "message":  "Delete this bookmark?"
+                         },
+    "fd_fillTitle":  {
+                         "message":  "Please fill in the title"
+                     },
+    "fd_fillUrl":  {
+                       "message":  "Please fill in the URL"
+                   },
+    "fd_saveError":  {
+                         "message":  "Could not save settings"
+                     },
+    "fd_deleteError":  {
+                           "message":  "Could not delete bookmark"
+                       },
+    "fd_screenshotDisclosure":  {
+                                    "message":  "Screenshots are captured locally and stored in local extension storage."
+                                },
+    "fd_fdIntroHeader":  {
+                             "message":  "Welcome to FastDial Revanced!"
+                         },
+    "fd_fdIntroText1":  {
+                            "message":  "Manage bookmarks and open your favorite websites from your new tab."
+                        },
+    "fd_folderHome":  {
+                          "message":  "Home"
+                      },
+    "fd_folderLocation":  {
+                              "message":  "Current folder"
+                          },
+    "fd_modalAdd":  {
+                        "message":  "Add"
+                    },
+    "fd_modalEdit":  {
+                         "message":  "Edit"
+                     },
+    "fd_refreshFolder":  {
+                             "message":  "Refresh Folder Screenshots"
+                         },
+    "fd_refreshGuide":  {
+                            "message":  "Open the page and use the browser context menu to create a screenshot."
+                        },
+    "fd_createError":  {
+                           "message":  "Failed to create default bookmarks"
+                       },
+    "fd_creating":  {
+                        "message":  "Creating..."
+                    },
+    "fd_openError":  {
+                         "message":  "Failed to open page"
+                     },
+    "fd_refreshError":  {
+                            "message":  "Could not refresh screenshots"
+                        },
+    "fd_popupSubtitle":  {
+                             "message":  "Visual bookmarks"
+                         },
+    "fd_quickSettings":  {
+                             "message":  "Quick settings"
+                         },
+    "fd_columns":  {
+                       "message":  "Columns"
+                   },
+    "fd_pageWidth":  {
+                         "message":  "Page width (%)"
+                     },
+    "fd_showAppsBar":  {
+                           "message":  "Show apps bar"
+                       },
+    "fd_openNewTab":  {
+                          "message":  "Open links in new tab"
+                      },
+    "fd_popupPrivacy":  {
+                            "message":  "Screenshots are captured locally and stored in Chrome extension storage."
+                        },
+    "fd_openNewTabButton":  {
+                                "message":  "Open new tab"
+                            },
+    "fd_saved":  {
+                     "message":  "Settings saved"
+                 },
+    "fd_refreshing":  {
+                          "message":  "Refreshing screenshots..."
+                      },
+    "fd_refreshDone":  {
+                           "message":  "All screenshots refreshed"
+                       },
+    "fd_noBookmarks":  {
+                           "message":  "No bookmarks to refresh"
+                       },
+    "fd_refreshProgress":  {
+                               "message":  "Screenshots created"
+                           },
+    "fd_moveToFolderSuccess":  {
+                                   "message":  "Bookmark moved into folder"
+                               },
+    "fd_moveError":  {
+                         "message":  "Could not move bookmark"
+                     },
+    "fd_reorderSuccess":  {
+                              "message":  "Bookmark order updated"
+                          },
+    "fd_bulkScreenshotAccessHint":  {
+                                        "message":  "Bulk screenshots may request access to all websites. Chrome requires this permission to capture temporary tabs; it is requested only when you start this action."
+                                    },
+    "fd_failed":  {
+                      "message":  "failed"
+                  },
+    "fd_bookmarkTitlePlaceholder":  {
+                                        "message":  "Enter bookmark title"
+                                    },
+    "fd_donateLinkLabel":  {
+                               "message":  "Support FastDial Revanced"
+                           },
+    "fd_appName":  {
+                       "message":  "FastDial Revanced"
+                   },
+    "opt_settingsTitle":  {
+                              "message":  "FastDial Revanced - Settings"
+                          },
+    "opt_language":  {
+                         "message":  "Interface language"
+                     },
+    "opt_columns":  {
+                        "message":  "Number of columns"
+                    },
+    "opt_pageWidth":  {
+                          "message":  "Page width (%)"
+                      },
+    "opt_tileWidth":  {
+                          "message":  "Tile width (px)"
+                      },
+    "opt_showAppsBar":  {
+                            "message":  "Show applications bar"
+                        },
+    "opt_openNewTab":  {
+                           "message":  "Open links in a new tab"
+                       },
+    "opt_thumbnailMode":  {
+                              "message":  "Thumbnail mode"
+                          },
+    "opt_modeAuto":  {
+                         "message":  "Automatic"
+                     },
+    "opt_modeScreenshot":  {
+                               "message":  "Screenshot"
+                           },
+    "opt_modePreview":  {
+                            "message":  "Preview (Open Graph)"
+                        },
+    "opt_previewAccessHint":  {
+                                  "message":  "Saving Preview mode asks for access to saved bookmark sites so FastDial can read their preview-image metadata."
+                              },
+    "opt_previewAccessDenied":  {
+                                    "message":  "Site access was not granted; Preview mode was not enabled."
+                                },
+    "opt_modeLogo":  {
+                         "message":  "Logo"
+                     },
+    "opt_modeFavicon":  {
+                            "message":  "Favicon"
+                        },
+    "opt_modeInitials":  {
+                             "message":  "Initials"
+                         },
+    "opt_thumbnailSize":  {
+                              "message":  "Thumbnail size (px)"
+                          },
+    "opt_save":  {
+                     "message":  "Save"
+                 },
+    "opt_reset":  {
+                      "message":  "Reset"
+                  },
+    "opt_openNewTabButton":  {
+                                 "message":  "Open new tab"
+                             },
+    "opt_appearance":  {
+                           "message":  "Appearance"
+                       },
+    "opt_backgroundMode":  {
+                               "message":  "Page background"
+                           },
+    "opt_backgroundDefault":  {
+                                  "message":  "Default"
+                              },
+    "opt_backgroundSolid":  {
+                                "message":  "Solid color"
+                            },
+    "opt_backgroundGradient":  {
+                                   "message":  "Gradient"
+                               },
+    "opt_backgroundImage":  {
+                                "message":  "Image URL"
+                            },
+    "opt_backgroundColor":  {
+                                "message":  "Background color"
+                            },
+    "opt_gradientColor":  {
+                              "message":  "Second gradient color"
+                          },
+    "opt_backgroundImageUrl":  {
+                                   "message":  "Background image HTTPS URL"
+                               },
+    "opt_folderTypography":  {
+                                 "message":  "Tile and folder title typography"
+                             },
+    "opt_fontFamily":  {
+                           "message":  "Font family"
+                       },
+    "opt_fontSize":  {
+                         "message":  "Font size"
+                     },
+    "opt_fontWeight":  {
+                           "message":  "Font weight"
+                       },
+    "opt_regular":  {
+                        "message":  "Regular"
+                    },
+    "opt_medium":  {
+                       "message":  "Medium"
+                   },
+    "opt_semibold":  {
+                         "message":  "Semi-bold"
+                     },
+    "opt_bold":  {
+                     "message":  "Bold"
+                 },
+    "opt_extrabold":  {
+                          "message":  "Extra bold"
+                      },
+    "opt_fontColor":  {
+                          "message":  "Text color"
+                      },
+    "opt_italic":  {
+                       "message":  "Italic"
+                   },
+    "opt_appearanceHint":  {
+                               "message":  "Save appearance changes with the Save button."
+                           },
+    "opt_backupRestore":  {
+                              "message":  "Backup and restore"
+                          },
+    "opt_backupDescription":  {
+                                  "message":  "Export all FastDial settings, bookmarks, folders, tile screenshots and local background image to a complete JSON snapshot."
+                              },
+    "opt_export":  {
+                       "message":  "Export settings and tiles"
+                   },
+    "opt_import":  {
+                       "message":  "Import from JSON"
+                   },
+    "opt_importHint":  {
+                           "message":  "Restore replaces all contents of the FastDial folder and all extension-local data. A safety backup is downloaded first. Chrome site permissions are managed separately by the browser."
+                       },
+    "opt_privacy":  {
+                        "message":  "Privacy policy"
+                    },
+    "opt_saveSuccess":  {
+                            "message":  "Settings saved."
+                        },
+    "opt_saveError":  {
+                          "message":  "Could not save settings."
+                      },
+    "opt_resetConfirm":  {
+                             "message":  "Reset settings to defaults?"
+                         },
+    "opt_resetSuccess":  {
+                             "message":  "Settings reset."
+                         },
+    "opt_rootMissing":  {
+                            "message":  "FastDial Revanced folder was not found. Open the new tab once and try again."
+                        },
+    "opt_folderReadError":  {
+                                "message":  "Could not read the bookmarks folder."
+                            },
+    "opt_exportReady":  {
+                            "message":  "Export ready (tiles, screenshots)"
+                        },
+    "opt_exportError":  {
+                            "message":  "Export failed"
+                        },
+    "opt_invalidBackup":  {
+                              "message":  "Unsupported or invalid backup file."
+                          },
+    "opt_invalidSettings":  {
+                                "message":  "Backup settings section is invalid."
+                            },
+    "opt_invalidTiles":  {
+                             "message":  "Backup tiles/folders section is invalid."
+                         },
+    "opt_invalidScreenshots":  {
+                                   "message":  "Backup screenshots section is invalid."
+                               },
+    "opt_backupIntegrityError":  {
+                                     "message":  "Backup checksum is missing or does not match. The file may be damaged."
+                                 },
+    "opt_importConfirm":  {
+                              "message":  "Restore this complete backup? All existing tiles and folders inside FastDial and all extension-local data will be replaced. Bookmarks outside the FastDial folder will not be changed. A safety backup will be downloaded first."
+                          },
+    "opt_importComplete":  {
+                               "message":  "Restore complete (tiles, folders, settings, screenshots)"
+                           },
+    "opt_importRolledBack":  {
+                                 "message":  "Restore failed. The previous FastDial state was restored:"
+                             },
+    "opt_importRollbackFailed":  {
+                                     "message":  "Restore and automatic rollback both failed. Keep the downloaded safety backup and restore it manually:"
+                                 },
+    "opt_importError":  {
+                            "message":  "Restore failed"
+                        },
+    "opt_generalSettings":  {
+                                "message":  "General settings"
+                            },
+    "opt_pageBackground":  {
+                               "message":  "Page background"
+                           },
+    "opt_tileTitleField":  {
+                               "message":  "Tile title field"
+                           },
+    "opt_backgroundLocalImage":  {
+                                     "message":  "Local image"
+                                 },
+    "opt_backgroundLocalFile":  {
+                                    "message":  "Choose local image"
+                                },
+    "opt_backgroundLocalHint":  {
+                                    "message":  "Local image is stored in Chrome extension storage."
+                                },
+    "opt_titleFieldHeight":  {
+                                 "message":  "Title field height (px)"
+                             },
+    "opt_titleFieldColor":  {
+                                "message":  "Title field background"
+                            },
+    "opt_titleTextAlign":  {
+                               "message":  "Title alignment"
+                           },
+    "opt_alignLeft":  {
+                          "message":  "Left"
+                      },
+    "opt_alignCenter":  {
+                            "message":  "Center"
+                        },
+    "opt_alignRight":  {
+                           "message":  "Right"
+                       },
+    "opt_localBackgroundSaved":  {
+                                     "message":  "Local background saved."
+                                 },
+    "opt_backToFastDial":  {
+                               "message":  "Back to FastDial"
+                           },
+    "opt_settingsSubtitle":  {
+                                 "message":  "Personalize your start page and manage your data."
+                             },
+    "opt_generalSettingsDescription":  {
+                                           "message":  "Control the layout and behavior of your FastDial page."
+                                       },
+    "opt_showAppsBarHint":  {
+                                "message":  "Display the shortcuts bar on the start page."
+                            },
+    "opt_openNewTabHint":  {
+                               "message":  "Keep your FastDial page open when following a tile."
+                           },
+    "opt_appearanceDescription":  {
+                                      "message":  "Choose a background and tune the look of tile and folder titles."
+                                  },
+    "opt_backgroundDescription":  {
+                                      "message":  "Set a solid color, gradient, or your own image."
+                                  },
+    "opt_typographyDescription":  {
+                                      "message":  "Adjust the font used for tile and folder names."
+                                  },
+    "opt_titleFieldDescription":  {
+                                      "message":  "Customize the background and alignment of tile captions."
+                                  },
+    "opt_boldText":  {
+                         "message":  "Bold"
+                     }
 }

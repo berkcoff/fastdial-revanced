@@ -101,3 +101,16 @@ Run npm test and npm run package. The package builder validates the manifest ver
 - Keep release packaging cross-platform: ZIP creation now uses Node.js and does not depend on PowerShell, including on GitHub Actions runners.
 - Include the v1.0.9 fixes for opening bookmark links in a new tab and localized nested-folder navigation.
 - GitHub Actions validation and packaging passed on the release source commit.
+
+
+## Interface localization
+The extension UI currently includes English, Russian, Spanish, Brazilian Portuguese, German, French, and Simplified Chinese. Chrome locale folders use `en`, `ru`, `es`, `pt_BR`, `de`, `fr`, and `zh_CN`. On first launch the UI follows the Chrome language when supported; unsupported regional variants fall back to English. Users can also select the interface language in Settings.
+`privacy.html` intentionally remains in English. All other extension interface surfaces use the shared locale catalogs.
+
+
+### Localization architecture
+- _locales/<locale>/messages.json is the only translation source for all seven supported languages.
+- js/i18n.js loads the selected catalog and provides one API to New Tab, Settings, popup, and donations.
+- Chrome-native context-menu, command, and manifest strings use the same catalogs through chrome.i18n.
+- The previous independent Settings and donation translation scripts have been removed.
+- privacy.html is intentionally English-only.

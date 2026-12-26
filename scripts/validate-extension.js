@@ -54,12 +54,13 @@ const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
 const newtabCss = fs.readFileSync(path.join(root, 'css/newtab.css'), 'utf8');
 if (!newtabCss.includes('.modal-footer > .primary-btn,') || !newtabCss.includes('.modal-footer > .secondary-btn {') || !newtabCss.includes('width: 112px;') || !newtabCss.includes('height: 42px;') || !newtabCss.includes('margin: 0;')) fail('Add/Edit modal Save and Cancel buttons must have matching dimensions and no inherited top margin.');
 const donationSource = fs.readFileSync(path.join(root, 'js/donate-web.js'), 'utf8');
-if (!donationSource.includes('chrome.storage.local.get') || !donationSource.includes('chrome.runtime.getURL')) fail('Extension donation page must load the selected UI language from local storage and packaged locale files.');
+const i18nSource = fs.readFileSync(path.join(root, 'js/i18n.js'), 'utf8');
+if (!donationSource.includes('chrome.storage.local.get') || !donationSource.includes('FastDialI18n.load') || !i18nSource.includes('chrome.runtime.getURL')) fail('Extension pages must use the shared locale loader and packaged locale files.');
 if (!donationSource.includes('chrome.storage.onChanged') || !donationSource.includes('changes.uiLanguage')) fail('Donation page must update immediately when the interface language changes.');
 if (!donationSource.includes('navigator.language')) fail('Standalone donation page must retain its browser-language fallback.');
 
-if (!donationSource.includes("stored.uiLanguage||'en'")) fail('Extension donation page must default to English when no language preference is saved.');
-for (const [file, source] of [['New Tab', newtabSource], ['Popup', fs.readFileSync(path.join(root, 'js/popup.js'), 'utf8')], ['Donate', fs.readFileSync(path.join(root, 'js/donate.js'), 'utf8')], ['Options', fs.readFileSync(path.join(root, 'js/options-simple.js'), 'utf8')]]) {
+if (!donationSource.includes("stored.uiLanguage||chrome.i18n.getUILanguage()||'en'") || !donationSource.includes('FastDialI18n.load(preferred)')) fail('Donation page must honor the saved locale through the shared loader.');
+for (const [file, source] of [['New Tab', newtabSource], ['Popup', fs.readFileSync(path.join(root, 'js/popup.js'), 'utf8')], ['Donate', donationSource], ['Options', fs.readFileSync(path.join(root, 'js/options-simple.js'), 'utf8')]]) {
   if (source.includes("getUILanguage().toLowerCase().startsWith('ru')")) fail(file + ' must not use the browser locale as the first-install language.');
 }
 const donationHtml = fs.readFileSync(path.join(root, 'donate.html'), 'utf8');
@@ -235,7 +236,16 @@ for (const relative of runtimeJs) {
   }
 }
 
-for (const locale of ['_locales/en/messages.json', '_locales/ru/messages.json']) readJson(locale);
+const supportedLocales=["en","ru","es","pt_BR","de","fr","zh_CN"]; const englishMessages=readJson("_locales/en/messages.json"); const expectedMessageKeys=Object.keys(englishMessages).sort().join("|"); for(const locale of supportedLocales){const messages=readJson("_locales/"+locale+"/messages.json");if(Object.keys(messages).sort().join("|")!==expectedMessageKeys)fail("Locale "+locale+" message keys differ from English.");for(const [key,value] of Object.entries(messages)){if(typeof value.message!=="string"||!value.message.trim())fail("Empty locale message: "+locale+"/"+key);if(value.message.includes(String.fromCharCode(65533)))fail("Corrupt Unicode locale message: "+locale+"/"+key);}}
+if (exists('js/options-i18n.js') || exists('js/donate.js')) fail('Obsolete independent localization scripts must not be packaged.');
+for (const [html, prefix] of [['newtab.html', 'fd_'], ['popup.html', 'fd_'], ['options.html', 'opt_'], ['donate.html', '']]) {
+  const source = fs.readFileSync(path.join(root, html), 'utf8');
+  if (!source.includes('js/i18n.js')) fail(html + ' must load the shared localization module.');
+  for (const match of source.matchAll(/data-i18n(?:-[a-z]+)?="([^"]+)"/g)) {
+    const key = prefix + match[1].split(':').pop();
+    if (!englishMessages[key] && !englishMessages[match[1]]) fail('Missing localized message ' + key + ' in ' + html + '.');
+  }
+}
 
 for (const html of ['newtab.html', 'popup.html', 'options.html', 'options-simple.html']) {
   if (!exists(html)) continue;

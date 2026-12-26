@@ -1,0 +1,602 @@
+{
+    "appName":  {
+                    "message":  "FastDial Revanced"
+                },
+    "appDesc":  {
+                    "message":  "Anpassbares visuelles Lesezeichen-Dashboard für Chrome"
+                },
+    "popupHeaderTitle":  {
+                             "message":  "Schnelleinstellungen"
+                         },
+    "optNumColumnsTitle":  {
+                               "message":  "Anzahl der Spalten"
+                           },
+    "optMaxPageWidthTitle":  {
+                                 "message":  "Seitenbreite"
+                             },
+    "optThumbnailIndentTitle":  {
+                                    "message":  "Kachel-Abstand"
+                                },
+    "optShowAppsBarTitle":  {
+                                "message":  "App-Leiste anzeigen"
+                            },
+    "optHideAppsBarScrollTitle":  {
+                                      "message":  "App-Leiste beim Scrollen ausblenden"
+                                  },
+    "optShowBackLinkTitle":  {
+                                 "message":  "Zurück-Link anzeigen"
+                             },
+    "optShowPlusButtonTitle":  {
+                                   "message":  "Hinzufügen-Schaltfläche anzeigen"
+                               },
+    "optRefreshFolderScreenshotTitle":  {
+                                            "message":  "Ordner-Screenshot aktualisieren"
+                                        },
+    "optOpenLinksInNewTabTitle":  {
+                                      "message":  "Links in neuem Tab öffnen"
+                                  },
+    "saveTitle":  {
+                      "message":  "In FastDial Revanced speichern"
+                  },
+    "cancelTitle":  {
+                        "message":  "Abbrechen"
+                    },
+    "fdIntroHeader":  {
+                          "message":  "Willkommen bei FastDial Revanced!"
+                      },
+    "fdIntroText1":  {
+                         "message":  "Verwalte Lesezeichen und öffne deine Lieblingsseiten über den neuen Tab."
+                     },
+    "fdIntroText2":  {
+                         "message":  "Lesezeichen werden im Ordner FastDial Revanced gespeichert. Füge sie manuell hinzu oder importiere deine meistbesuchten Websites. Chrome fragt vor dem Lesen der Liste nach einer Berechtigung."
+                     },
+    "captureScreenshotTitle":  {
+                                   "message":  "Screenshot dieser Seite erstellen"
+                               },
+    "openSettingsTitle":  {
+                              "message":  "FastDial-Revanced-Einstellungen öffnen"
+                          },
+    "untitled":  {
+                     "message":  "Unbenannt"
+                 },
+    "newFolder":  {
+                      "message":  "Neuer Ordner"
+                  },
+    "donatePageTitle":  {
+                            "message":  "FastDial Revanced – Spenden"
+                        },
+    "donateBack":  {
+                       "message":  "Zurück zu FastDial"
+                   },
+    "donateEyebrow":  {
+                          "message":  "PROJEKT UNTERSTÜTZEN"
+                      },
+    "donateTitle":  {
+                        "message":  "FastDial Revanced unterstützen"
+                    },
+    "donateIntro":  {
+                        "message":  "Spenden gehen direkt an meine Trust Wallet. Wähle unten einen Vermögenswert."
+                    },
+    "donateDetails":  {
+                          "message":  "Spendedetails"
+                      },
+    "donateAssetLabel":  {
+                             "message":  "Kryptowährung"
+                         },
+    "donateNetworkLabel":  {
+                               "message":  "Netzwerk"
+                           },
+    "donateSendOn":  {
+                         "message":  "NUR ÜBER DIESES NETZWERK SENDEN"
+                     },
+    "donateQrAlt":  {
+                        "message":  "Spenden-QR-Code"
+                    },
+    "donateAddressLabel":  {
+                               "message":  "Wallet-Adresse"
+                           },
+    "donateCopy":  {
+                       "message":  "Adresse kopieren"
+                   },
+    "donateCopied":  {
+                         "message":  "Adresse kopiert"
+                     },
+    "donateCopyFailed":  {
+                             "message":  "Automatisches Kopieren fehlgeschlagen. Markiere und kopiere die Adresse."
+                         },
+    "donateWarning":  {
+                          "message":  "Wichtig: Prüfe vor dem Senden Kryptowährung und Netzwerk in deiner Wallet. Überweisungen über das falsche Netzwerk können verloren gehen."
+                      },
+    "donateXrpNote":  {
+                          "message":  "XRP-Spenden sind vorübergehend nicht verfügbar: Das XRP-Ledger-Konto wurde noch nicht aktiviert."
+                      },
+    "donateXrpOption":  {
+                            "message":  "XRP nicht verfügbar (Konto nicht aktiviert)"
+                        },
+    "donateFooter":  {
+                         "message":  "Es wird kein Zahlungsdienstleister oder Vermittler verwendet. Sende niemals Wiederherstellungsphrasen oder private Schlüssel."
+                     },
+    "donateNetworkEthereumErc20":  {
+                                       "message":  "Ethereum · ERC-20"
+                                   },
+    "donateNetworkTronTrc20":  {
+                                   "message":  "Tron · TRC-20"
+                               },
+    "donateNetworkBscBep20":  {
+                                  "message":  "BNB Smart Chain · BEP-20"
+                              },
+    "donateNetworkSolanaSpl":  {
+                                   "message":  "Solana · SPL"
+                               },
+    "donateNetworkPolygon":  {
+                                 "message":  "Polygon PoS"
+                             },
+    "donateNetworkTon":  {
+                             "message":  "TON"
+                         },
+    "donateNetworkBitcoin":  {
+                                 "message":  "Bitcoin"
+                             },
+    "donateNetworkEthereum":  {
+                                  "message":  "Ethereum"
+                              },
+    "donateNetworkTron":  {
+                              "message":  "Tron"
+                          },
+    "donateNetworkLitecoin":  {
+                                  "message":  "Litecoin"
+                              },
+    "donateNetworkDogecoin":  {
+                                  "message":  "Dogecoin"
+                              },
+    "donateNetworkSolana":  {
+                                "message":  "Solana"
+                            },
+    "donateNetworkBsc":  {
+                             "message":  "BNB Smart Chain"
+                         },
+    "commandScreenshotCurrent":  {
+                                     "message":  "Screenshot aktualisieren"
+                                 },
+    "commandScreenshotAll":  {
+                                 "message":  "Alle Screenshots aktualisieren"
+                             },
+    "fd_settings":  {
+                        "message":  "Einstellungen"
+                    },
+    "fd_add":  {
+                   "message":  "Hinzufügen"
+               },
+    "fd_edit":  {
+                    "message":  "Bearbeiten"
+                },
+    "fd_del":  {
+                   "message":  "Löschen"
+               },
+    "fd_refresh":  {
+                       "message":  "Screenshot aktualisieren"
+                   },
+    "fd_refreshAll":  {
+                          "message":  "Alle Screenshots aktualisieren"
+                      },
+    "fd_permissionDenied":  {
+                                "message":  "Der Websitezugriff wurde nicht gewährt. Die Screenshot-Massenerstellung wurde abgebrochen."
+                            },
+    "fd_options":  {
+                       "message":  "Optionen"
+                   },
+    "fd_title":  {
+                     "message":  "Titel"
+                 },
+    "fd_type":  {
+                    "message":  "Typ"
+                },
+    "fd_bookmark":  {
+                        "message":  "Lesezeichen"
+                    },
+    "fd_folder":  {
+                      "message":  "Ordner"
+                  },
+    "fd_url":  {
+                   "message":  "URL"
+               },
+    "fd_cancel":  {
+                      "message":  "Abbrechen"
+                  },
+    "fd_save":  {
+                    "message":  "Speichern"
+                },
+    "fd_search":  {
+                      "message":  "Suchen oder URL eingeben ..."
+                  },
+    "fd_welcome":  {
+                       "message":  "Willkommen bei FastDial Revanced!"
+                   },
+    "fd_fdIntroText2":  {
+                            "message":  "Lesezeichen werden im Ordner FastDial Revanced gespeichert. Füge sie manuell hinzu oder importiere deine meistbesuchten Websites. Chrome fragt vor dem Lesen dieser Liste nach einer Berechtigung."
+                        },
+    "fd_create":  {
+                      "message":  "Meistbesuchte Websites importieren"
+                  },
+    "fd_deleteConfirm":  {
+                             "message":  "Dieses Lesezeichen löschen?"
+                         },
+    "fd_fillTitle":  {
+                         "message":  "Bitte einen Titel eingeben"
+                     },
+    "fd_fillUrl":  {
+                       "message":  "Bitte eine URL eingeben"
+                   },
+    "fd_saveError":  {
+                         "message":  "Einstellungen konnten nicht gespeichert werden"
+                     },
+    "fd_deleteError":  {
+                           "message":  "Lesezeichen konnte nicht gelöscht werden"
+                       },
+    "fd_screenshotDisclosure":  {
+                                    "message":  "Screenshots werden lokal erstellt und im lokalen Erweiterungsspeicher gespeichert."
+                                },
+    "fd_fdIntroHeader":  {
+                             "message":  "Willkommen bei FastDial Revanced!"
+                         },
+    "fd_fdIntroText1":  {
+                            "message":  "Verwalte Lesezeichen und öffne deine Lieblingsseiten über den neuen Tab."
+                        },
+    "fd_folderHome":  {
+                          "message":  "Startseite"
+                      },
+    "fd_folderLocation":  {
+                              "message":  "Aktueller Ordner"
+                          },
+    "fd_modalAdd":  {
+                        "message":  "Hinzufügen"
+                    },
+    "fd_modalEdit":  {
+                         "message":  "Bearbeiten"
+                     },
+    "fd_refreshFolder":  {
+                             "message":  "Screenshots des Ordners aktualisieren"
+                         },
+    "fd_refreshGuide":  {
+                            "message":  "Öffne die Seite und erstelle über das Browser-Kontextmenü einen Screenshot."
+                        },
+    "fd_createError":  {
+                           "message":  "Standard-Lesezeichen konnten nicht erstellt werden"
+                       },
+    "fd_creating":  {
+                        "message":  "Wird erstellt ..."
+                    },
+    "fd_openError":  {
+                         "message":  "Seite konnte nicht geöffnet werden"
+                     },
+    "fd_refreshError":  {
+                            "message":  "Screenshots konnten nicht aktualisiert werden"
+                        },
+    "fd_popupSubtitle":  {
+                             "message":  "Visuelle Lesezeichen"
+                         },
+    "fd_quickSettings":  {
+                             "message":  "Schnelleinstellungen"
+                         },
+    "fd_columns":  {
+                       "message":  "Spalten"
+                   },
+    "fd_pageWidth":  {
+                         "message":  "Seitenbreite (%)"
+                     },
+    "fd_showAppsBar":  {
+                           "message":  "App-Leiste anzeigen"
+                       },
+    "fd_openNewTab":  {
+                          "message":  "Links in neuem Tab öffnen"
+                      },
+    "fd_popupPrivacy":  {
+                            "message":  "Screenshots werden lokal erstellt und im Chrome-Erweiterungsspeicher gespeichert."
+                        },
+    "fd_openNewTabButton":  {
+                                "message":  "Neuen Tab öffnen"
+                            },
+    "fd_saved":  {
+                     "message":  "Einstellungen gespeichert"
+                 },
+    "fd_refreshing":  {
+                          "message":  "Screenshots werden aktualisiert ..."
+                      },
+    "fd_refreshDone":  {
+                           "message":  "Alle Screenshots wurden aktualisiert"
+                       },
+    "fd_noBookmarks":  {
+                           "message":  "Keine Lesezeichen zum Aktualisieren"
+                       },
+    "fd_refreshProgress":  {
+                               "message":  "Screenshots erstellt"
+                           },
+    "fd_moveToFolderSuccess":  {
+                                   "message":  "Lesezeichen in Ordner verschoben"
+                               },
+    "fd_moveError":  {
+                         "message":  "Lesezeichen konnte nicht verschoben werden"
+                     },
+    "fd_reorderSuccess":  {
+                              "message":  "Lesezeichenreihenfolge aktualisiert"
+                          },
+    "fd_bulkScreenshotAccessHint":  {
+                                        "message":  "Für die Screenshot-Massenerstellung kann Zugriff auf alle Websites erforderlich sein. Chrome benötigt diese Berechtigung für temporäre Tabs; sie wird erst beim Start dieser Aktion angefragt."
+                                    },
+    "fd_failed":  {
+                      "message":  "fehlgeschlagen"
+                  },
+    "fd_bookmarkTitlePlaceholder":  {
+                                        "message":  "Lesezeichentitel eingeben"
+                                    },
+    "fd_donateLinkLabel":  {
+                               "message":  "FastDial Revanced unterstützen"
+                           },
+    "fd_appName":  {
+                       "message":  "FastDial Revanced"
+                   },
+    "opt_settingsTitle":  {
+                              "message":  "FastDial Revanced – Einstellungen"
+                          },
+    "opt_language":  {
+                         "message":  "Oberflächensprache"
+                     },
+    "opt_columns":  {
+                        "message":  "Anzahl der Spalten"
+                    },
+    "opt_pageWidth":  {
+                          "message":  "Seitenbreite (%)"
+                      },
+    "opt_tileWidth":  {
+                          "message":  "Kachelbreite (px)"
+                      },
+    "opt_showAppsBar":  {
+                            "message":  "App-Leiste anzeigen"
+                        },
+    "opt_openNewTab":  {
+                           "message":  "Links in neuem Tab öffnen"
+                       },
+    "opt_thumbnailMode":  {
+                              "message":  "Miniaturmodus"
+                          },
+    "opt_modeAuto":  {
+                         "message":  "Automatisch"
+                     },
+    "opt_modeScreenshot":  {
+                               "message":  "Screenshot"
+                           },
+    "opt_modePreview":  {
+                            "message":  "Vorschau (Open Graph)"
+                        },
+    "opt_previewAccessHint":  {
+                                  "message":  "Beim Speichern des Vorschaumodus fragt FastDial nach Zugriff auf gespeicherte Websites, um Bild-Metadaten zu lesen."
+                              },
+    "opt_previewAccessDenied":  {
+                                    "message":  "Der Websitezugriff wurde nicht gewährt; der Vorschaumodus wurde nicht aktiviert."
+                                },
+    "opt_modeLogo":  {
+                         "message":  "Logo"
+                     },
+    "opt_modeFavicon":  {
+                            "message":  "Website-Symbol (Favicon)"
+                        },
+    "opt_modeInitials":  {
+                             "message":  "Initialen"
+                         },
+    "opt_thumbnailSize":  {
+                              "message":  "Miniaturgröße (px)"
+                          },
+    "opt_save":  {
+                     "message":  "Speichern"
+                 },
+    "opt_reset":  {
+                      "message":  "Zurücksetzen"
+                  },
+    "opt_openNewTabButton":  {
+                                 "message":  "Neuen Tab öffnen"
+                             },
+    "opt_appearance":  {
+                           "message":  "Darstellung"
+                       },
+    "opt_backgroundMode":  {
+                               "message":  "Seitenhintergrund"
+                           },
+    "opt_backgroundDefault":  {
+                                  "message":  "Standard"
+                              },
+    "opt_backgroundSolid":  {
+                                "message":  "Einfarbige Fläche"
+                            },
+    "opt_backgroundGradient":  {
+                                   "message":  "Verlauf"
+                               },
+    "opt_backgroundImage":  {
+                                "message":  "Bild-URL"
+                            },
+    "opt_backgroundColor":  {
+                                "message":  "Hintergrundfarbe"
+                            },
+    "opt_gradientColor":  {
+                              "message":  "Zweite Verlaufsfarbe"
+                          },
+    "opt_backgroundImageUrl":  {
+                                   "message":  "HTTPS-URL des Hintergrundbilds"
+                               },
+    "opt_folderTypography":  {
+                                 "message":  "Schriftgestaltung für Kachel- und Ordnertitel"
+                             },
+    "opt_fontFamily":  {
+                           "message":  "Schriftfamilie"
+                       },
+    "opt_fontSize":  {
+                         "message":  "Schriftgröße"
+                     },
+    "opt_fontWeight":  {
+                           "message":  "Schriftschnitt"
+                       },
+    "opt_regular":  {
+                        "message":  "Standard"
+                    },
+    "opt_medium":  {
+                       "message":  "Mittel"
+                   },
+    "opt_semibold":  {
+                         "message":  "Halbfett"
+                     },
+    "opt_bold":  {
+                     "message":  "Fett"
+                 },
+    "opt_extrabold":  {
+                          "message":  "Extrafett"
+                      },
+    "opt_fontColor":  {
+                          "message":  "Textfarbe"
+                      },
+    "opt_italic":  {
+                       "message":  "Kursiv"
+                   },
+    "opt_appearanceHint":  {
+                               "message":  "Speichere Darstellungsänderungen über die Schaltfläche Speichern."
+                           },
+    "opt_backupRestore":  {
+                              "message":  "Sichern und Wiederherstellen"
+                          },
+    "opt_backupDescription":  {
+                                  "message":  "Exportiere alle FastDial-Einstellungen, Lesezeichen, Ordner, Kachel-Screenshots und das lokale Hintergrundbild in eine vollständige JSON-Sicherung."
+                              },
+    "opt_export":  {
+                       "message":  "Einstellungen und Kacheln exportieren"
+                   },
+    "opt_import":  {
+                       "message":  "Aus JSON importieren"
+                   },
+    "opt_importHint":  {
+                           "message":  "Beim Wiederherstellen werden der gesamte Inhalt des FastDial-Ordners und alle lokalen Erweiterungsdaten ersetzt. Zuerst wird eine Sicherheitskopie heruntergeladen. Websiteberechtigungen verwaltet Chrome separat."
+                       },
+    "opt_privacy":  {
+                        "message":  "Datenschutzerklärung"
+                    },
+    "opt_saveSuccess":  {
+                            "message":  "Einstellungen gespeichert."
+                        },
+    "opt_saveError":  {
+                          "message":  "Einstellungen konnten nicht gespeichert werden."
+                      },
+    "opt_resetConfirm":  {
+                             "message":  "Einstellungen auf Standardwerte zurücksetzen?"
+                         },
+    "opt_resetSuccess":  {
+                             "message":  "Einstellungen zurückgesetzt."
+                         },
+    "opt_rootMissing":  {
+                            "message":  "Der FastDial-Revanced-Ordner wurde nicht gefunden. Öffne einmal einen neuen Tab und versuche es erneut."
+                        },
+    "opt_folderReadError":  {
+                                "message":  "Der Lesezeichenordner konnte nicht gelesen werden."
+                            },
+    "opt_exportReady":  {
+                            "message":  "Export bereit (Kacheln, Screenshots)"
+                        },
+    "opt_exportError":  {
+                            "message":  "Export fehlgeschlagen"
+                        },
+    "opt_invalidBackup":  {
+                              "message":  "Nicht unterstützte oder ungültige Sicherungsdatei."
+                          },
+    "opt_invalidSettings":  {
+                                "message":  "Der Einstellungsbereich der Sicherung ist ungültig."
+                            },
+    "opt_invalidTiles":  {
+                             "message":  "Der Kachel-/Ordnerbereich der Sicherung ist ungültig."
+                         },
+    "opt_invalidScreenshots":  {
+                                   "message":  "Der Screenshot-Bereich der Sicherung ist ungültig."
+                               },
+    "opt_backupIntegrityError":  {
+                                     "message":  "Die Prüfsumme der Sicherung fehlt oder stimmt nicht überein. Die Datei ist möglicherweise beschädigt."
+                                 },
+    "opt_importConfirm":  {
+                              "message":  "Diese vollständige Sicherung wiederherstellen? Alle Kacheln und Ordner in FastDial sowie alle lokalen Erweiterungsdaten werden ersetzt. Lesezeichen außerhalb des FastDial-Ordners bleiben unverändert. Zuerst wird eine Sicherheitskopie heruntergeladen."
+                          },
+    "opt_importComplete":  {
+                               "message":  "Wiederherstellung abgeschlossen (Kacheln, Ordner, Einstellungen, Screenshots)"
+                           },
+    "opt_importRolledBack":  {
+                                 "message":  "Wiederherstellung fehlgeschlagen. Der vorherige FastDial-Zustand wurde wiederhergestellt:"
+                             },
+    "opt_importRollbackFailed":  {
+                                     "message":  "Wiederherstellung und automatischer Rollback sind fehlgeschlagen. Bewahre die heruntergeladene Sicherung auf und stelle sie manuell wieder her:"
+                                 },
+    "opt_importError":  {
+                            "message":  "Wiederherstellung fehlgeschlagen"
+                        },
+    "opt_generalSettings":  {
+                                "message":  "Allgemeine Einstellungen"
+                            },
+    "opt_pageBackground":  {
+                               "message":  "Seitenhintergrund"
+                           },
+    "opt_tileTitleField":  {
+                               "message":  "Kacheltitelfeld"
+                           },
+    "opt_backgroundLocalImage":  {
+                                     "message":  "Lokales Bild"
+                                 },
+    "opt_backgroundLocalFile":  {
+                                    "message":  "Lokales Bild auswählen"
+                                },
+    "opt_backgroundLocalHint":  {
+                                    "message":  "Das lokale Bild wird im Chrome-Erweiterungsspeicher gespeichert."
+                                },
+    "opt_titleFieldHeight":  {
+                                 "message":  "Höhe des Titelfelds (px)"
+                             },
+    "opt_titleFieldColor":  {
+                                "message":  "Hintergrund des Titelfelds"
+                            },
+    "opt_titleTextAlign":  {
+                               "message":  "Titelausrichtung"
+                           },
+    "opt_alignLeft":  {
+                          "message":  "Links"
+                      },
+    "opt_alignCenter":  {
+                            "message":  "Zentriert"
+                        },
+    "opt_alignRight":  {
+                           "message":  "Rechts"
+                       },
+    "opt_localBackgroundSaved":  {
+                                     "message":  "Lokaler Hintergrund gespeichert."
+                                 },
+    "opt_backToFastDial":  {
+                               "message":  "Zurück zu FastDial"
+                           },
+    "opt_settingsSubtitle":  {
+                                 "message":  "Gestalte deine Startseite und verwalte deine Daten."
+                             },
+    "opt_generalSettingsDescription":  {
+                                           "message":  "Steuere Layout und Verhalten deiner FastDial-Seite."
+                                       },
+    "opt_showAppsBarHint":  {
+                                "message":  "Die Verknüpfungsleiste auf der Startseite anzeigen."
+                            },
+    "opt_openNewTabHint":  {
+                               "message":  "Lass deine FastDial-Seite geöffnet, wenn du eine Kachel öffnest."
+                           },
+    "opt_appearanceDescription":  {
+                                      "message":  "Wähle einen Hintergrund und passe das Erscheinungsbild von Kachel- und Ordnertiteln an."
+                                  },
+    "opt_backgroundDescription":  {
+                                      "message":  "Lege eine Volltonfarbe, einen Farbverlauf oder ein eigenes Bild fest."
+                                  },
+    "opt_typographyDescription":  {
+                                      "message":  "Passe die Schrift für Kachel- und Ordnernamen an."
+                                  },
+    "opt_titleFieldDescription":  {
+                                      "message":  "Passe Hintergrund und Ausrichtung der Kachelbeschriftungen an."
+                                  },
+    "opt_boldText":  {
+                         "message":  "Fett"
+                     }
+}

@@ -46,13 +46,13 @@
       "suggested_key": {
         "default": "Alt+Shift+S"
       },
-      "description": "Create screenshot for current tab"
+      "description": "__MSG_commandScreenshotCurrent__"
     },
     "fastdial-create-all-screenshots": {
       "suggested_key": {
         "default": "Alt+Shift+A"
       },
-      "description": "Create screenshots for all FastDial Revanced bookmarks"
+      "description": "__MSG_commandScreenshotAll__"
     }
   },
   "optional_permissions": [
