@@ -21,3 +21,24 @@ OPTIONS_I18N.en.alignLeft='Left';OPTIONS_I18N.ru.alignLeft='\u0421\u043b\u0435\u
 OPTIONS_I18N.en.localBackgroundSaved='Local background saved.';OPTIONS_I18N.ru.localBackgroundSaved='\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0444\u043e\u043d \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.';
 OPTIONS_I18N.en.backToFastDial='Back to FastDial';
 OPTIONS_I18N.ru.backToFastDial=String.fromCharCode(1053,1072,32,1075,1083,1072,1074,1085,1091,1102,32,1089,1090,1088,1072,1085,1080,1094,1091,32,70,97,115,116,68,105,97,108);
+
+// Additional copy for the redesigned settings interface.
+OPTIONS_I18N.en.settingsSubtitle="Personalize your start page and manage your data.";
+OPTIONS_I18N.en.generalSettingsDescription="Control the layout and behavior of your FastDial page.";
+OPTIONS_I18N.en.showAppsBarHint="Display the shortcuts bar on the start page.";
+OPTIONS_I18N.en.openNewTabHint="Keep your FastDial page open when following a tile.";
+OPTIONS_I18N.en.appearanceDescription="Choose a background and tune the look of tile and folder titles.";
+OPTIONS_I18N.en.backgroundDescription="Set a solid color, gradient, or your own image.";
+OPTIONS_I18N.en.typographyDescription="Adjust the font used for tile and folder names.";
+OPTIONS_I18N.en.titleFieldDescription="Customize the background and alignment of tile captions.";
+OPTIONS_I18N.ru.settingsSubtitle="Настройте главную страницу и управляйте данными FastDial.";
+OPTIONS_I18N.ru.generalSettingsDescription="Настройте расположение плиток и поведение главной страницы.";
+OPTIONS_I18N.ru.showAppsBarHint="Показывать панель быстрых ссылок на главной странице.";
+OPTIONS_I18N.ru.openNewTabHint="Оставлять страницу FastDial открытой при переходе по плитке.";
+OPTIONS_I18N.ru.appearanceDescription="Выберите фон и настройте оформление названий плиток и папок.";
+OPTIONS_I18N.ru.backgroundDescription="Используйте сплошной цвет, градиент или собственное изображение.";
+OPTIONS_I18N.ru.typographyDescription="Настройте шрифт названий плиток и папок.";
+OPTIONS_I18N.ru.titleFieldDescription="Измените фон и выравнивание подписей плиток.";
+
+OPTIONS_I18N.en.boldText='Bold';
+OPTIONS_I18N.ru.boldText='\u0416\u0438\u0440\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442';
