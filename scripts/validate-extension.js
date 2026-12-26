@@ -100,6 +100,35 @@ if (singleMessageIndex < 0 || singlePermissionIndex < singleMessageIndex || sing
   fail('Individual background screenshot requests must verify optional origin access.');
 }
 
+const requiredScreenshotMethods = [
+  'async createScreenshotForUrl(',
+  'async handleExtensionClick(',
+  'async waitForTabComplete(',
+  'performCapture(',
+  'async saveScreenshot('
+];
+for (const declaration of requiredScreenshotMethods) {
+  if (!backgroundSource.includes(declaration)) fail('Background screenshot flow is missing method declaration: ' + declaration);
+}
+if (!backgroundSource.includes('this.waitForTabComplete(') ||
+    !backgroundSource.includes('this.performCapture(') ||
+    !backgroundSource.includes('chrome.storage.local.get(')) {
+  fail('createScreenshotForUrl must wait for rendering, capture through the shared helper and verify the stored JPEG.');
+}
+if (!backgroundSource.includes('async handleExtensionClick()') ||
+    !backgroundSource.includes('chrome.bookmarks.getSubTree(') ||
+    !backgroundSource.includes('this.createScreenshotForUrl(')) {
+  fail('Bulk screenshot refresh must process FastDial bookmarks through createScreenshotForUrl().');
+}
+
+if (!backgroundSource.includes('const captureDelay = Math.max(delay, 600);') ||
+    !backgroundSource.includes('setTimeout(applyCapture, captureDelay);')) {
+  fail('captureVisibleTab calls must respect Chrome capture throttling limits.');
+}
+if (!backgroundSource.includes('if (!temporary && ready.url !== target.href)')) {
+  fail('Temporary screenshot tabs must allow legitimate HTTP redirects while preserving the original bookmark cache key.');
+}
+
 const deleteBookmarkStart = newtabSource.indexOf('async deleteBookmark(');
 const deleteBookmarkEnd = newtabSource.indexOf('showBookmarkModal(', deleteBookmarkStart);
 const deleteBookmarkMethod = newtabSource.slice(deleteBookmarkStart, deleteBookmarkEnd);

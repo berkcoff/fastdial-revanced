@@ -455,6 +455,95 @@ class FastDialService {
     });
   }
 
+  async createScreenshotForUrl(url, retryCount = 0, userInitiated = false, previousTabId = null, windowId = null, tabId = null) {
+    const target = new URL(url);
+    if (!['http:', 'https:'].includes(target.protocol)) throw new Error('Unsupported screenshot URL scheme.');
+
+    let targetTabId = tabId;
+    let targetWindowId = windowId;
+    let temporary = false;
+    let originalTabId = previousTabId;
+
+    if (!targetTabId) {
+      const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!originalTabId && active) originalTabId = active.id;
+      if (!targetWindowId) targetWindowId = active ? active.windowId : chrome.windows.WINDOW_ID_CURRENT;
+      const created = await chrome.tabs.create({ url: target.href, active: true, windowId: targetWindowId });
+      targetTabId = created.id;
+      temporary = true;
+    } else {
+      const current = await chrome.tabs.get(targetTabId);
+      targetWindowId = current.windowId;
+      if (current.url !== target.href) throw new Error('Target tab URL changed before capture.');
+    }
+
+    try {
+      const ready = await this.waitForTabComplete(targetTabId, 60000);
+      if (!temporary && ready.url !== target.href) throw new Error('Target tab navigated before capture.');
+      const dataUrl = await new Promise((resolve, reject) => {
+        this.performCapture(targetWindowId, targetTabId, target.href, resolve, reject);
+      });
+      const key = screenshotStorageKey(target.href);
+      const normalizedKey = screenshotStorageKey(normalizeScreenshotUrl(target.href));
+      const saved = await chrome.storage.local.get(key === normalizedKey ? [key] : [key, normalizedKey]);
+      if (![key, normalizedKey].some(item => typeof saved[item] === 'string' && saved[item].startsWith('data:image/jpeg;base64,'))) {
+        throw new Error('JPEG screenshot was not verified in local storage.');
+      }
+      return dataUrl;
+    } finally {
+      if (temporary) {
+        if (originalTabId) {
+          try { await chrome.tabs.update(originalTabId, { active: true }); }
+          catch (error) { console.warn('Could not restore active tab:', error.message); }
+        }
+        try { await chrome.tabs.remove(targetTabId); }
+        catch (error) { console.warn('Could not close temporary screenshot tab:', error.message); }
+      }
+    }
+  }
+
+  async handleExtensionClick() {
+    if (!this.rootFolderId) await this.initRootFolder();
+    if (!this.rootFolderId) throw new Error('FastDial bookmark folder is not available.');
+
+    const tree = await chrome.bookmarks.getSubTree(this.rootFolderId);
+    const bookmarks = [];
+    const collect = (nodes) => {
+      for (const node of nodes || []) {
+        if (node.url && this.isValidUrl(node.url)) bookmarks.push({ url: node.url, title: node.title || node.url });
+        if (node.children) collect(node.children);
+      }
+    };
+    collect(tree && tree[0] ? tree[0].children : []);
+
+    if (!bookmarks.length) {
+      console.log('No bookmarks found to create screenshots.');
+      return { count: 0, total: 0, failed: 0 };
+    }
+
+    const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const originalTabId = activeTab ? activeTab.id : null;
+    const windowId = activeTab ? activeTab.windowId : chrome.windows.WINDOW_ID_CURRENT;
+    let count = 0;
+    const errors = [];
+
+    console.log('Starting sequential screenshot refresh for', bookmarks.length, 'FastDial bookmarks.');
+    for (const bookmark of bookmarks) {
+      try {
+        await this.createScreenshotForUrl(bookmark.url, 0, true, originalTabId, windowId);
+        count++;
+        console.log('Screenshot saved:', bookmark.title);
+      } catch (error) {
+        errors.push({ url: bookmark.url, error: error.message });
+        console.error('Failed to create screenshot for', bookmark.title, error);
+      }
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+
+    this.reloadFastDialTabs();
+    return { count, total: bookmarks.length, failed: errors.length, errors };
+  }
+
   async waitForTabComplete(tabId, timeoutMs = 60000) {
     return new Promise((resolve, reject) => {
       let settled = false;
@@ -560,6 +649,7 @@ class FastDialService {
       chrome.tabs.update(tabId, { active: true }, () => {
         // Р В Р’В Р РЋРЎСџР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р Р‹Р В Р РЏР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В¶Р В Р’В Р РЋРІР‚СњР В Р Р‹Р РЋРІР‚Сљ Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚В Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р’В Р РЋР’В (Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚В Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°)
         const delay = this.settings.get('delayCreatingScreenshot') || 500;
+        const captureDelay = Math.max(delay, 600);
         const zoomFactor = this.settings.get('screenshotZoomFactor') || 1;
         
         const applyCapture = () => {
@@ -598,10 +688,10 @@ class FastDialService {
 
         if (zoomFactor && zoomFactor !== 1) {
           chrome.tabs.setZoom(tabId, zoomFactor, () => {
-            setTimeout(applyCapture, Math.max(delay, 150));
+            setTimeout(applyCapture, captureDelay);
           });
         } else {
-          setTimeout(applyCapture, delay);
+          setTimeout(applyCapture, captureDelay);
         }
       });
     });
