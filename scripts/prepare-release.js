@@ -71,7 +71,8 @@ if (!policy.includes('The use of information received from Google APIs will adhe
 }
 const htmlFiles = allFiles.filter(file => file.endsWith('.html'));
 const htmlText = htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
-if (/omnibox|donate\.html|donation-link/i.test(htmlText)) throw new Error('Omnibox or donation UI reference found in packaged HTML.');
+if (/omnibox/i.test(htmlText) || htmlText.includes("href=\"donate.html\"") || htmlText.includes("href='donate.html'")) throw new Error('Omnibox or local donation page reference found in packaged HTML.');
+if (!htmlText.includes('https://berkcoff.github.io/fastdial-revanced/donate.html')) throw new Error('External donation page link is missing from New Tab.');
 
 const ps = '$ErrorActionPreference = "Stop"; Compress-Archive -Path "' + path.join(out, '*') + '" -DestinationPath "' + archive + '" -Force';
 const zip = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { encoding: 'utf8' });

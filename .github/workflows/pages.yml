@@ -1,22 +1,25 @@
-name: Publish privacy policy
-
+name: Publish project pages
 on:
   push:
     branches: [main]
     paths:
       - privacy.html
+      - donate.html
+      - css/donate.css
+      - js/donate-web.js
+      - images/donations/**
+      - images/icon48.png
+      - _locales/en/messages.json
+      - _locales/ru/messages.json
       - .github/workflows/pages.yml
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: github-pages
   cancel-in-progress: true
-
 jobs:
   deploy:
     environment:
@@ -26,10 +29,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
-      - name: Prepare public policy page
+      - name: Prepare public project pages
         run: |
-          mkdir -p site
+          mkdir -p site/css site/js site/images/donations site/_locales/en site/_locales/ru
           cp privacy.html site/privacy.html
+          cp donate.html site/donate.html
+          cp css/donate.css site/css/donate.css
+          cp js/donate-web.js site/js/donate-web.js
+          cp images/icon48.png site/images/icon48.png
+          cp images/donations/*.png site/images/donations/
+          cp _locales/en/messages.json site/_locales/en/messages.json
+          cp _locales/ru/messages.json site/_locales/ru/messages.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

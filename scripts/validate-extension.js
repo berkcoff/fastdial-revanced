@@ -51,7 +51,8 @@ if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry poi
 
 const newtabSource = fs.readFileSync(path.join(root, 'js/newtab.js'), 'utf8');
 const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
-if (/donate\\.html|donation-link/i.test(newtabHtml)) fail('Donation UI must not be included in the Chrome Web Store build.');
+if (newtabHtml.includes("href=\"donate.html\"") || newtabHtml.includes("href='donate.html'")) fail('Local donation page must not be included in the Chrome Web Store build.');
+if (!newtabHtml.includes('https://berkcoff.github.io/fastdial-revanced/donate.html')) fail('External donation page link must remain available from New Tab.');
 if (!/chrome\.search\.query\s*\(/.test(newtabSource)) fail('New Tab search must call chrome.search.query().');
 if (/google\.com\/search\?q=/i.test(newtabSource)) fail('Do not hardcode a search provider in the New Tab page.');
 if (!/async refreshAllBookmarks\(\)[\s\S]*?chrome\.permissions\.request/.test(newtabSource)) {
