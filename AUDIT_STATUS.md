@@ -2,9 +2,9 @@
 
 Date: 2026-12-26
 Repository: C:\Users\evgeny\fastDial
-Reviewed version: 1.0.9
-GitHub release: v1.0.9
-Release source commit: 89f01d8ba2a21843687ece98b1a0e261808b6afb
+Reviewed version: 1.0.10
+GitHub release: v1.0.10
+Release base commit: d75eea4173e2207198a075b9ef02335e0f32d750
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
 ## Remediation and implementation review
@@ -75,3 +75,13 @@ The live HTTPS URL was checked for HTTP 200 and for the Limited Use statement, u
 - Includes localized nested-folder breadcrumbs and the corrected Back-to-main navigation.
 - Opens bookmark tiles in a new active tab through chrome.tabs.create() when the corresponding setting is enabled, avoiding popup blocking.
 - npm test: PASS; npm run package: PASS; ZIP manifest version 1.0.9 and 46 archive entries verified.
+
+
+## v1.0.10 release
+
+- Version synchronized in manifest.json, package.json, and package-lock.json.
+- Includes the v1.0.9 navigation fixes and the Node.js-only cross-platform ZIP builder.
+- GitHub Actions run for the packaging fix passed all validation and packaging steps.
+- Release ZIP: dist/fastdial-revanced-1.0.10-cws.zip (46 entries; ZIP integrity verified).
+- ZIP SHA-256: ea8cdd64671654345c59665d1ebce1e3dd4adb07fc28a1ae5de27558d8ef4fd8.
+- Chrome Web Store submission remains separate; no submission or approval is implied by this GitHub release.
