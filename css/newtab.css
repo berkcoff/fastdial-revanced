@@ -121,6 +121,23 @@ body {
     margin: 0 auto;
 }
 
+.folder-breadcrumb {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 8px 14px;
+    border: 1px solid rgba(139, 106, 200, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #514365;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 10px rgba(40, 25, 65, 0.05);
+}
+
 /* Welcome Message */
 .welcome-message {
     text-align: center;

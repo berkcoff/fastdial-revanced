@@ -52,6 +52,7 @@ class FastDialNewTab {
     
     // Р—Р°РіСЂСѓР¶Р°РµРј РїРµСЂРµРІРѕРґС‹
     await this.loadI18n();
+    await this.renderBookmarks();
     
     console.log('FastDial Revanced New Tab initialized');
   }
@@ -186,18 +187,21 @@ class FastDialNewTab {
     // Р”РѕР±Р°РІР»СЏРµРј РєРЅРѕРїРєСѓ "РќР°Р·Р°Рґ" РµСЃР»Рё РјС‹ РІ РїРѕРґРїР°РїРєРµ (РїСЂРѕРІРµСЂСЏРµРј URL РїР°СЂР°РјРµС‚СЂ)
     const urlParams = new URLSearchParams(window.location.search);
     const currentId = urlParams.get('id');
+    const folderBreadcrumb = await this.getFolderBreadcrumb(currentId);
     
+    // Keep the navigation control idempotent when bookmarks are re-rendered.
+    document.querySelectorAll('.back-button, .folder-breadcrumb').forEach(element => element.remove());
+    if (folderBreadcrumb && mainContent) {
+      const breadcrumb = document.createElement('div');
+      breadcrumb.className = 'folder-breadcrumb';
+      breadcrumb.setAttribute('aria-label', this.t('folderLocation'));
+      breadcrumb.textContent = folderBreadcrumb;
+      mainContent.insertBefore(breadcrumb, grid);
+    }
     if (currentId) {
       const backButton = this.createBackButton();
       mainContent.insertBefore(backButton, grid);
-    } else {
-      // РЈРґР°Р»СЏРµРј РєРЅРѕРїРєСѓ "РќР°Р·Р°Рґ" РµСЃР»Рё РѕРЅР° РµСЃС‚СЊ
-      const existingBackButton = document.querySelector('.back-button');
-      if (existingBackButton) {
-        existingBackButton.remove();
-      }
     }
-    
     // РЎРЅР°С‡Р°Р»Р° СЂРµРЅРґРµСЂРёРј РІСЃРµ Р·Р°РєР»Р°РґРєРё (СЃ РёРєРѕРЅРєР°РјРё, РµСЃР»Рё СЃРєСЂРёРЅС€РѕС‚РѕРІ РЅРµС‚)
     for (const bookmark of this.bookmarks) {
       const bookmarkElement = await this.createBookmarkElement(bookmark);
@@ -335,6 +339,28 @@ class FastDialNewTab {
   getBestLogoUrl() {
     // Third-party logo providers are disabled to avoid disclosing bookmark domains.
     return null;
+  }
+
+  async getFolderBreadcrumb(folderId) {
+    const rootId = String(this.rootFolderId || '');
+    if (!folderId || !rootId || String(folderId) === rootId) return '';
+    try {
+      const folderNames = [];
+      let currentId = String(folderId);
+      const visited = new Set();
+      while (currentId && currentId !== rootId && !visited.has(currentId) && folderNames.length < 32) {
+        visited.add(currentId);
+        const [folder] = await chrome.bookmarks.get(currentId);
+        if (!folder || folder.url) return '';
+        folderNames.push(folder.title || this.t('folder'));
+        currentId = String(folder.parentId || '');
+      }
+      if (currentId !== rootId || folderNames.length === 0) return '';
+      return [this.t('folderHome'), ...folderNames.reverse()].join(' ' + String.fromCharCode(8594) + ' ');
+    } catch (error) {
+      console.warn('Unable to build current folder breadcrumb:', error);
+      return '';
+    }
   }
 
   createBackButton() {
