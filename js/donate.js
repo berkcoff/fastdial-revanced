@@ -17,7 +17,7 @@ let localeMessages={};
 const msg=key=>localeMessages[key]?.message||chrome.i18n.getMessage(key)||key;
 async function loadLanguage(){
  const stored=await chrome.storage.local.get('uiLanguage');
- const preferred=stored.uiLanguage||(chrome.i18n.getUILanguage().toLowerCase().startsWith('ru')?'ru':'en');
+ const preferred=stored.uiLanguage||'en';
  const lang=preferred==='ru'?'ru':'en';
  const response=await fetch(chrome.runtime.getURL('_locales/'+lang+'/messages.json'));
  if(!response.ok)throw new Error('Unable to load locale: '+lang);

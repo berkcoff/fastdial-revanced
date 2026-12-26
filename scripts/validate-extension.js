@@ -56,6 +56,10 @@ if (!donationSource.includes('chrome.storage.local.get') || !donationSource.incl
 if (!donationSource.includes('chrome.storage.onChanged') || !donationSource.includes('changes.uiLanguage')) fail('Donation page must update immediately when the interface language changes.');
 if (!donationSource.includes('navigator.language')) fail('Standalone donation page must retain its browser-language fallback.');
 
+if (!donationSource.includes("stored.uiLanguage||'en'")) fail('Extension donation page must default to English when no language preference is saved.');
+for (const [file, source] of [['New Tab', newtabSource], ['Popup', fs.readFileSync(path.join(root, 'js/popup.js'), 'utf8')], ['Donate', fs.readFileSync(path.join(root, 'js/donate.js'), 'utf8')], ['Options', fs.readFileSync(path.join(root, 'js/options-simple.js'), 'utf8')]]) {
+  if (source.includes("getUILanguage().toLowerCase().startsWith('ru')")) fail(file + ' must not use the browser locale as the first-install language.');
+}
 const donationHtml = fs.readFileSync(path.join(root, 'donate.html'), 'utf8');
 const donationCss = fs.readFileSync(path.join(root, 'css/donate.css'), 'utf8');
 if (!donationHtml.includes('id="backToFastDial"') || !donationSource.includes('window.location.href')) fail('Donation page must provide a Back to FastDial button that returns to the extension New Tab page.');
@@ -131,6 +135,10 @@ if (!backgroundSource.includes('async handleExtensionClick()') ||
   fail('Bulk screenshot refresh must process FastDial bookmarks through createScreenshotForUrl().');
 }
 
+if (!backgroundSource.includes('screenshotZoomFactor: 1.2,') ||
+    !backgroundSource.includes("key === 'screenshotZoomFactor' && result[key] === 2")) {
+  fail('Screenshot zoom must default to 120% and migrate the previous stored 200% value.');
+}
 if (!backgroundSource.includes('const captureDelay = Math.max(delay, 600);') ||
     !backgroundSource.includes('setTimeout(applyCapture, captureDelay);')) {
   fail('captureVisibleTab calls must respect Chrome capture throttling limits.');

@@ -1044,7 +1044,7 @@ class FastDialNewTab {
 
   async loadI18n() {
     const stored = await chrome.storage.local.get('uiLanguage');
-    const lang = stored.uiLanguage || (chrome.i18n.getUILanguage().toLowerCase().startsWith('ru') ? 'ru' : 'en');
+    const lang = stored.uiLanguage || 'en';
     this.i18n = FD_I18N[lang] || FD_I18N.en;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { const key=el.dataset.i18n; if(this.i18n[key]) el.textContent=this.i18n[key]; });

@@ -16,7 +16,7 @@ class FastDialPopup {
     try {
       const data = await chrome.storage.local.get(['uiLanguage']);
       const language = data.uiLanguage ||
-        (chrome.i18n.getUILanguage().toLowerCase().startsWith('ru') ? 'ru' : 'en');
+        'en';
       this.i18n = FD_I18N[language] || FD_I18N.en;
       document.documentElement.lang = language;
       document.querySelectorAll('[data-i18n]').forEach((element) => {

@@ -18,7 +18,7 @@ const msg=key=>messages[key]?.message||(typeof chrome!=='undefined'&&chrome.i18n
 async function loadLanguage(){
  const extensionApi=typeof chrome!=='undefined'&&!!chrome.storage?.local;
  let preferred;
- if(extensionApi){const stored=await chrome.storage.local.get('uiLanguage');preferred=stored.uiLanguage||(chrome.i18n.getUILanguage().toLowerCase().startsWith('ru')?'ru':'en');}else preferred=navigator.language||'en';
+ if(extensionApi){const stored=await chrome.storage.local.get('uiLanguage');preferred=stored.uiLanguage||'en';}else preferred=navigator.language||'en';
  const lang=String(preferred).toLowerCase().startsWith('ru')?'ru':'en';
  const response=await fetch(extensionApi?chrome.runtime.getURL('_locales/'+lang+'/messages.json'):'_locales/'+lang+'/messages.json');
  if(!response.ok)throw new Error('Unable to load locale: '+lang);
