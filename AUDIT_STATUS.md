@@ -35,7 +35,7 @@ Published baseline: v1.0.6 remains unchanged
 The canonical policy is privacy.html at the repository root. GitHub Pages serves it at:
 https://berkcoff.github.io/fastdial-revanced/privacy.html
 
-The public page was observed to be stale before this update. It will become current when this commit is pushed to the Pages branch. Verify the live HTTPS page after push.
+The public page was stale before the push. GitHub Pages workflow 51928106795 completed successfully after the push. The live HTTPS URL now returns HTTP 200 and was checked for the Limited Use statement, updated Top Sites consent wording, default-search-provider disclosure, and optional all-sites permission disclosure; all checks passed.
 
 ## Remaining outside local code
 
