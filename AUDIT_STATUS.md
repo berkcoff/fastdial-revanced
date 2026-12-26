@@ -2,49 +2,70 @@
 
 Date: 2026-12-26
 Repository: C:\Users\evgeny\fastDial
-Release candidate: 1.0.7
-Published baseline: v1.0.6 remains unchanged
+Reviewed version: 1.0.8
+GitHub release: v1.0.8
+Release commit: a0d44d561137ece9578cfb9b953fb261d4e1625f
+CWS status: not submitted; Developer Dashboard review remains outstanding.
 
-## Remediation completed
+## Remediation and implementation review
 
 - New Tab search uses chrome.search.query() and Chrome's configured default search provider.
-- Local and public Privacy Policy source is updated with the exact Chrome Web Store Limited Use statement and disclosures for bookmarks, optional Top Sites, search text, local screenshots/cache, page previews, and network requests to the relevant sites.
+- Local and public Privacy Policy contain the Chrome Web Store Limited Use statement and disclosures for bookmarks, optional Top Sites, search text, local screenshots/cache, page previews, and relevant network requests.
 - Preview reads metadata from the supplied bookmark URL after checking optional site permission.
 - Screenshot generation is local; no remote screenshot service is used.
-- Bulk screenshot access requests optional <all_urls> only after the user initiates the action. The user manually ran a complete refresh in the remote-debugging test Chrome and reported that all screenshots completed without errors.
+- Bulk screenshot access requests optional <all_urls> only after the user initiates the action.
 - topSites is optional and requested only for the explicit import action.
 - Broad tabs and scripting permissions are absent.
-- Removed the Omnibox declaration and its unused/incorrect handler.
-- Removed the donation link from New Tab. The donation page, donation scripts/styles, and donation QR assets are excluded from the CWS package while remaining in the source repository.
-- Added package-builder checks to reject donation assets, Omnibox, broad permissions, and a missing Limited Use statement.
-- Updated the Chrome Web Store preparation guide and listing/permission justifications.
-- Captured genuine screenshots from the running remote-debugging Chrome profile: store-assets/screenshots/01-dashboard.png and 02-settings.png (1280×800 each).
+- The unused Omnibox declaration/handler has been removed.
+- Genuine store screenshots are present: store-assets/screenshots/01-dashboard.png and 02-settings.png (1280×800 each).
 
-## Validation
+## Permission assessment: optional <all_urls>
+
+Chrome's current Tabs API documentation states that captureVisibleTab() requires either <all_urls> or activeTab. The activeTab permission is temporary host access for the tab associated with a user invocation; it is not a general grant for every unrelated website origin.
+
+The current bulk workflow creates/navigates temporary tabs to bookmark URLs that can belong to arbitrary origins, activates those tabs, and calls captureVisibleTab() on the active page. For this implementation, the optional <all_urls> grant is used to authorize captures across those arbitrary origins. It is requested at runtime only after a user-initiated bulk screenshot action; it is not a required install-time host permission.
+
+Assessment:
+- Correctly declared as optional_host_permissions, not required host_permissions.
+- Runtime request is placed in user-initiated screenshot actions.
+- The permission remains broad and grants site access across origins while granted; optional status reduces install-time exposure but does not make the granted permission narrow.
+- The current implementation does not prove that <all_urls> is the only possible design. A narrower alternative is to collect the bookmark origins and request optional host access for those specific origins before capture. That alternative has not been implemented or tested in v1.0.8.
+- Dashboard justification must explain the exact bulk-capture workflow and why arbitrary bookmark origins are involved. Do not claim that every captureVisibleTab() call inherently requires <all_urls>; Chrome also documents activeTab as an alternative for the current tab.
+
+Suggested Developer Dashboard justification:
+"Optional access to all websites is requested only when the user starts bulk screenshot creation or refresh. FastDial opens temporary tabs for the user's saved bookmark URLs and uses chrome.tabs.captureVisibleTab() to capture each active page. The permission is needed because the operation may span arbitrary website origins; it is not requested at installation and is not used for background browsing or data collection."
+
+Official documentation:
+- Tabs API / captureVisibleTab permissions: https://developer.chrome.com/docs/extensions/reference/api/tabs
+- Optional permissions and host permissions: https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions
+
+## Validation of v1.0.8
 
 - npm test: PASS.
 - JavaScript syntax checks: PASS for release package scripts and runtime JavaScript.
 - npm run package: PASS.
-- Package builder reports 35 files.
-- ZIP: dist/fastdial-revanced-1.0.7-cws.zip.
-- The package is built from the same local source reviewed by the validator.
-- The user's full manual screenshot refresh in the remote-debugging profile completed without errors (user-reported runtime verification).
+- Release ZIP: dist/fastdial-revanced-1.0.8-cws.zip.
+- ZIP SHA-256: 2428A9272B3EF0EC7E006E63F0009C4833CE8BBD10CA4BDC9742660E93B4928C.
+- Archive contains 46 files; ZIP integrity and the expected packaged donation page, scripts/styles, and seven QR assets were verified.
+- Package builder reports a successful v1.0.8 build from the current source.
+- The user previously reported a complete manual screenshot refresh in the remote-debugging Chrome profile without errors. A separate runtime smoke test of the exact v1.0.8 ZIP has not been recorded as completed in this audit.
 
 ## Privacy Policy deployment
 
 The canonical policy is privacy.html at the repository root. GitHub Pages serves it at:
 https://berkcoff.github.io/fastdial-revanced/privacy.html
 
-The public page was stale before the push. GitHub Pages workflow 51928106795 completed successfully after the push. The live HTTPS URL now returns HTTP 200 and was checked for the Limited Use statement, updated Top Sites consent wording, default-search-provider disclosure, and optional all-sites permission disclosure; all checks passed.
+The live HTTPS URL was checked for HTTP 200 and for the Limited Use statement, updated Top Sites consent wording, default-search-provider disclosure, and optional all-sites permission disclosure; all checks passed.
 
-## Remaining outside local code
+## Remaining before CWS submission
 
 - Chrome Web Store Developer Dashboard is not controlled by this repository. Publisher identity/2-step verification, final data-use declarations, remote-code declaration, store listing fields, and permission justifications must be reviewed there.
-- Google requires at least one real 1280×800 or 640×400 screenshot; two real screenshots are now prepared. Store screenshots are distinct from the optional promotional tile.
-- No Chrome Web Store submission has been made. A GitHub release is not CWS approval.
+- Confirm that the Dashboard's <all_urls> justification matches the actual implementation and clearly explains the user-triggered bulk screenshot feature.
+- Upload the exact reviewed v1.0.8 ZIP and genuine screenshots.
+- Run a smoke test with the exact v1.0.8 ZIP in the already-open test Chrome profile before submission.
+- Review all Dashboard warnings. No Chrome Web Store submission has been made; a GitHub release is not CWS approval.
 
 ## Release safeguards
 
-- v1.0.6 source/tag/release is not modified.
-- No force push, reset, rebase, or destructive Git operation is used.
-- The final CWS ZIP and store screenshots are release artifacts.
+- v1.0.8 is the current GitHub release baseline.
+- No commit, push, tag, or release operation was performed as part of this documentation update.

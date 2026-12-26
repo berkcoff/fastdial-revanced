@@ -913,19 +913,28 @@ class FastDialNewTab {
     const title = document.getElementById('modalTitle');
     const titleInput = document.getElementById('bookmarkTitle');
     const urlInput = document.getElementById('bookmarkUrl');
-    
+    const typeSelect = document.getElementById('bookmarkType');
+    const urlGroup = document.getElementById('urlGroup');
+
     if (bookmark) {
+      const isFolder = !bookmark.url;
       title.textContent = this.t('modalEdit');
-      titleInput.value = bookmark.title;
-      urlInput.value = bookmark.url;
+      titleInput.value = bookmark.title || '';
+      urlInput.value = bookmark.url || '';
+      typeSelect.value = isFolder ? 'folder' : 'bookmark';
+      typeSelect.disabled = true;
+      urlGroup.style.display = isFolder ? 'none' : 'block';
       modal.dataset.bookmarkId = bookmark.id;
     } else {
       title.textContent = this.t('modalAdd');
       titleInput.value = '';
       urlInput.value = '';
+      typeSelect.value = 'bookmark';
+      typeSelect.disabled = false;
+      urlGroup.style.display = 'block';
       delete modal.dataset.bookmarkId;
     }
-    
+
     modal.style.display = 'flex';
     titleInput.focus();
   }
