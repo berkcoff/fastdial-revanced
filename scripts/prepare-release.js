@@ -41,7 +41,7 @@ for (const rel of dirs) {
 
 const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8').replace(/^\uFEFF/, ''));
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8').replace(/^\uFEFF/, ''));
-if (manifest.version !== pkg.version || manifest.version !== '1.0.8') throw new Error('Expected matching release version 1.0.8.');
+if (manifest.version !== pkg.version) throw new Error('Manifest and package.json versions must match.');
 if (manifest.omnibox) throw new Error('Omnibox must not be included in the CWS package.');
 if (manifest.permissions.includes('tabs') || manifest.permissions.includes('scripting')) throw new Error('Unnecessary broad permissions detected.');
 if (!manifest.permissions.includes('search')) throw new Error('Chrome Search API permission is missing.');

@@ -2,9 +2,9 @@
 
 Date: 2026-12-26
 Repository: C:\Users\evgeny\fastDial
-Reviewed version: 1.0.8
-GitHub release: v1.0.8
-Release commit: a0d44d561137ece9578cfb9b953fb261d4e1625f
+Reviewed version: 1.0.9
+GitHub release: v1.0.9
+Release source commit: 89f01d8ba2a21843687ece98b1a0e261808b6afb
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
 ## Remediation and implementation review
@@ -39,16 +39,16 @@ Official documentation:
 - Tabs API / captureVisibleTab permissions: https://developer.chrome.com/docs/extensions/reference/api/tabs
 - Optional permissions and host permissions: https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions
 
-## Validation of v1.0.8
+## Validation of v1.0.9
 
 - npm test: PASS.
 - JavaScript syntax checks: PASS for release package scripts and runtime JavaScript.
 - npm run package: PASS.
-- Release ZIP: dist/fastdial-revanced-1.0.8-cws.zip.
-- ZIP SHA-256: 2428A9272B3EF0EC7E006E63F0009C4833CE8BBD10CA4BDC9742660E93B4928C.
+- Release ZIP: dist/fastdial-revanced-1.0.9-cws.zip.
+- ZIP SHA-256: BFF5D1AC78977F9BBF9DBE6421387DE711AD8B55F10846402B0A7B209ABD1490.
 - Archive contains 46 files; ZIP integrity and the expected packaged donation page, scripts/styles, and seven QR assets were verified.
-- Package builder reports a successful v1.0.8 build from the current source.
-- The user previously reported a complete manual screenshot refresh in the remote-debugging Chrome profile without errors. A separate runtime smoke test of the exact v1.0.8 ZIP has not been recorded as completed in this audit.
+- Package builder reports a successful v1.0.9 build.
+- The user previously reported a complete manual screenshot refresh in the remote-debugging Chrome profile without errors. A separate runtime smoke test of the exact v1.0.9 ZIP has not been recorded as completed in this audit.
 
 ## Privacy Policy deployment
 
@@ -61,11 +61,17 @@ The live HTTPS URL was checked for HTTP 200 and for the Limited Use statement, u
 
 - Chrome Web Store Developer Dashboard is not controlled by this repository. Publisher identity/2-step verification, final data-use declarations, remote-code declaration, store listing fields, and permission justifications must be reviewed there.
 - Confirm that the Dashboard's <all_urls> justification matches the actual implementation and clearly explains the user-triggered bulk screenshot feature.
-- Upload the exact reviewed v1.0.8 ZIP and genuine screenshots.
-- Run a smoke test with the exact v1.0.8 ZIP in the already-open test Chrome profile before submission.
+- Upload the exact reviewed v1.0.9 ZIP and genuine screenshots.
+- Run a smoke test with the exact v1.0.9 ZIP in the already-open test Chrome profile before submission.
 - Review all Dashboard warnings. No Chrome Web Store submission has been made; a GitHub release is not CWS approval.
 
 ## Release safeguards
 
-- v1.0.8 is the current GitHub release baseline.
-- No commit, push, tag, or release operation was performed as part of this documentation update.
+- v1.0.8 is the previous GitHub release baseline (v1.0.8); v1.0.9 includes navigation fixes.
+- v1.0.9 is prepared from the navigation fixes on main; the release tag and GitHub asset identify the exact source/package.
+
+
+## v1.0.9 changes
+- Includes localized nested-folder breadcrumbs and the corrected Back-to-main navigation.
+- Opens bookmark tiles in a new active tab through chrome.tabs.create() when the corresponding setting is enabled, avoiding popup blocking.
+- npm test: PASS; npm run package: PASS; ZIP manifest version 1.0.9 and 46 archive entries verified.

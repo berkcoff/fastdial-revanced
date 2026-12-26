@@ -1,6 +1,6 @@
 {
   "name": "fastdial-revanced",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "main": "background.js",
   "scripts": {
     "test": "node scripts/validate-extension.js",

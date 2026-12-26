@@ -1,5 +1,5 @@
 # Chrome Web Store preparation — FastDial Revanced
-Updated: 2026-12-26 | Reviewed release: v1.0.8
+Updated: 2026-12-26 | Reviewed release: v1.0.9
 
 ## Single purpose
 FastDial Revanced replaces Chrome's New Tab page with a visual dashboard for viewing and organizing Chrome bookmarks. Related features include nested bookmark folders, layout customization, local screenshots and page previews, and backup/restore. Search uses Chrome's Search API and the default search provider configured by the user.
@@ -41,7 +41,7 @@ The extension does not request the broad tabs or scripting permission.
 ### Important review note: optional <all_urls>
 Chrome documents that tabs.captureVisibleTab() requires either <all_urls> or activeTab. activeTab grants temporary host access to the tab associated with the user's invocation; it does not provide blanket access to every unrelated bookmark origin visited by the bulk workflow. The current implementation captures pages across arbitrary bookmark domains in temporary tabs, so it requests optional <all_urls> after the user initiates the operation.
 
-This is an implementation-specific justification, not a claim that every captureVisibleTab() use requires <all_urls>. A narrower alternative would be to request optional host access for the exact bookmark origins being processed, then capture only those origins. That would require a separate implementation change and testing; it is not what v1.0.8 currently does.
+This is an implementation-specific justification, not a claim that every captureVisibleTab() use requires <all_urls>. A narrower alternative would be to request optional host access for the exact bookmark origins being processed, then capture only those origins. That would require a separate implementation change and testing; it is not what v1.0.9 currently does.
 
 Dashboard justification (suggested wording):
 "Optional access to all websites is requested only when the user starts bulk screenshot creation or refresh. FastDial opens temporary tabs for the user's saved bookmark URLs and uses chrome.tabs.captureVisibleTab() to capture each active page. The permission is needed because the operation may span arbitrary website origins; it is not requested at installation and is not used for background browsing or data collection."
@@ -78,14 +78,20 @@ Do not submit mockups or screenshots with fabricated feature states.
 - [ ] Set single purpose and Productivity category.
 - [ ] Upload at least one genuine 1280×800 or 640×400 screenshot.
 - [ ] Optionally upload the 440×280 promotional tile.
-- [ ] Upload the exact reviewed v1.0.8 ZIP.
+- [ ] Upload the exact reviewed v1.0.9 ZIP.
 - [ ] Review all warnings before submission.
 Dashboard account state and CWS submission status are not accessible from the local repository. A GitHub release is not a Chrome Web Store submission or approval.
 
 ## Build and verification
-Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.8-cws.zip before upload.
+Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.9-cws.zip before upload.
 
 ## Version history
 - 1.0.6 — previously published GitHub release; unchanged.
 - 1.0.7 — superseded preparation candidate.
-- 1.0.8 — current GitHub release and reviewed CWS package candidate.
+- 1.0.8 — previous GitHub release baseline; v1.0.9 includes subsequent navigation fixes.
+
+
+## v1.0.9 release notes
+- Preserve the FastDial dashboard when opening bookmark tiles in a new tab; use Chrome's tabs API rather than a delayed popup.
+- Add localized folder breadcrumb navigation and a consistent Back action for nested folders.
+- Keep the CWS package contents and permission model aligned with the reviewed v1.0.8 baseline.
