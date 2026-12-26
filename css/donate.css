@@ -5,7 +5,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#f1eaf
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none}
 .brand img{width:30px;height:30px}
-.back-link{color:var(--purple);text-decoration:none;font-weight:600}
+.back-button{min-height:40px;padding:0 16px;border:1px solid var(--purple);border-radius:10px;background:var(--purple);color:#fff;font:600 13px "Segoe UI",Arial,sans-serif;cursor:pointer;white-space:nowrap}.back-button:hover{background:#6242b2;border-color:#6242b2}
 .intro{text-align:center;margin:0 auto 28px;max-width:620px}
 .eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--purple);margin:0 0 8px}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}

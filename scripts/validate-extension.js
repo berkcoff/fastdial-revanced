@@ -51,6 +51,16 @@ if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry poi
 
 const newtabSource = fs.readFileSync(path.join(root, 'js/newtab.js'), 'utf8');
 const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
+const donationSource = fs.readFileSync(path.join(root, 'js/donate-web.js'), 'utf8');
+if (!donationSource.includes('chrome.storage.local.get') || !donationSource.includes('chrome.runtime.getURL')) fail('Extension donation page must load the selected UI language from local storage and packaged locale files.');
+if (!donationSource.includes('chrome.storage.onChanged') || !donationSource.includes('changes.uiLanguage')) fail('Donation page must update immediately when the interface language changes.');
+if (!donationSource.includes('navigator.language')) fail('Standalone donation page must retain its browser-language fallback.');
+
+const donationHtml = fs.readFileSync(path.join(root, 'donate.html'), 'utf8');
+const donationCss = fs.readFileSync(path.join(root, 'css/donate.css'), 'utf8');
+if (!donationHtml.includes('id="backToFastDial"') || !donationSource.includes('window.location.href')) fail('Donation page must provide a Back to FastDial button that returns to the extension New Tab page.');
+if (donationHtml.includes('github.com/berkcoff/fastdial-revanced') || donationHtml.includes('class="brand" href=')) fail('Donation page branding must not link to GitHub.');
+if (!donationCss.includes('.back-button{')) fail('Donation page back button must use the page button styling.');
 if (!newtabHtml.includes('donate.html')) fail('Local donation page link must remain available from New Tab.');
 if (!/chrome\.search\.query\s*\(/.test(newtabSource)) fail('New Tab search must call chrome.search.query().');
 if (/google\.com\/search\?q=/i.test(newtabSource)) fail('Do not hardcode a search provider in the New Tab page.');

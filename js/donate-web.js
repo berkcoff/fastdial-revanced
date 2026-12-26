@@ -14,10 +14,13 @@ POL:{label:'Polygon (POL)',network:'Polygon PoS',address:'0x849196dAD45384a9980d
 };
 const $=id=>document.getElementById(id);
 let messages={};
-const msg=key=>messages[key]?.message||key;
+const msg=key=>messages[key]?.message||(typeof chrome!=='undefined'&&chrome.i18n?chrome.i18n.getMessage(key):'')||key;
 async function loadLanguage(){
- const lang=(navigator.language||'en').toLowerCase().startsWith('ru')?'ru':'en';
- const response=await fetch('_locales/'+lang+'/messages.json');
+ const extensionApi=typeof chrome!=='undefined'&&!!chrome.storage?.local;
+ let preferred;
+ if(extensionApi){const stored=await chrome.storage.local.get('uiLanguage');preferred=stored.uiLanguage||(chrome.i18n.getUILanguage().toLowerCase().startsWith('ru')?'ru':'en');}else preferred=navigator.language||'en';
+ const lang=String(preferred).toLowerCase().startsWith('ru')?'ru':'en';
+ const response=await fetch(extensionApi?chrome.runtime.getURL('_locales/'+lang+'/messages.json'):'_locales/'+lang+'/messages.json');
  if(!response.ok)throw new Error('Unable to load locale: '+lang);
  messages=await response.json();
  document.documentElement.lang=lang;
@@ -40,11 +43,14 @@ function render(){
  const n=selected();if(!n)return;$('networkName').textContent=networkMessage(n);$('walletAddress').textContent=n.address;$('qrImage').src='images/donations/'+n.qr;$('copyStatus').textContent='';
 }
 async function init(){
+ const backButton=document.getElementById('backToFastDial');
+ backButton.addEventListener('click',()=>{window.location.href='newtab.html';});
  await loadLanguage();const select=$('assetSelect');
  Object.entries(A).forEach(([key,asset])=>{const option=document.createElement('option');option.value=key;option.textContent=asset.label;select.append(option);});
  const xrp=document.createElement('option');xrp.value='XRP';xrp.disabled=true;xrp.textContent=msg('donateXrpOption');select.append(xrp);
  select.addEventListener('change',render);$('networkSelect').addEventListener('change',render);
  $('copyAddress').addEventListener('click',async()=>{const n=selected();if(!n)return;try{await navigator.clipboard.writeText(n.address);$('copyStatus').textContent=msg('donateCopied');}catch(error){$('copyStatus').textContent=msg('donateCopyFailed');}});
  render();
+ if(typeof chrome!=="undefined"&&chrome.storage?.onChanged)chrome.storage.onChanged.addListener(async(changes,areaName)=>{if(areaName==="local"&&changes.uiLanguage){const asset=document.getElementById("assetSelect").value;const network=document.getElementById("networkSelect").value;await loadLanguage();document.getElementById("assetSelect").value=asset;const xrpOption=document.querySelector("#assetSelect option[value=XRP]");if(xrpOption)xrpOption.textContent=msg("donateXrpOption");render();document.getElementById("networkSelect").value=network;render();}});
 }
 document.addEventListener('DOMContentLoaded',()=>{init().catch(error=>console.error('Donation page initialization failed:',error));});
