@@ -853,8 +853,9 @@ class FastDialNewTab {
     }
   }
   
-  async requestScreenshotPermission() {
-    const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
+  async requestScreenshotPermission(url = null) {
+    const origin = url ? new URL(url).origin + '/*' : '<all_urls>';
+    const granted = await chrome.permissions.request({ origins: [origin] });
     if (!granted) {
       this.showDragFeedback(this.t('permissionDenied'), 'error');
       return false;
@@ -864,7 +865,7 @@ class FastDialNewTab {
 
   async refreshScreenshot(url) {
     try {
-      if (!url || !await this.requestScreenshotPermission()) return;
+      if (!url || !await this.requestScreenshotPermission(url)) return;
       this.showDragFeedback(this.t('refreshing') || this.t('refresh'), 'info');
       const result = await chrome.runtime.sendMessage({ action: 'createScreenshot', url });
       if (!result || !result.success) throw new Error(result?.error || 'Screenshot refresh failed');
@@ -979,24 +980,14 @@ class FastDialNewTab {
         await chrome.bookmarks.update(bookmarkId, updateData);
       } else {
         // РЎРѕР·РґР°РµРј РЅРѕРІСѓСЋ Р·Р°РєР»Р°РґРєСѓ РёР»Рё РїР°РїРєСѓ
-        if (type === 'folder') {
-          await chrome.runtime.sendMessage({
-            action: 'createFolder',
-            title: title,
-            parentId: this.currentFolderId
-          });
-        } else {
-          await chrome.runtime.sendMessage({
-            action: 'saveBookmark',
-            title: title,
-            url: url,
-            parentId: this.currentFolderId
-          });
-        }
+        const response = type === 'folder'
+          ? await chrome.runtime.sendMessage({ action: 'createFolder', title, parentId: this.currentFolderId })
+          : await chrome.runtime.sendMessage({ action: 'saveBookmark', title, url, parentId: this.currentFolderId });
+        if (!response?.success) throw new Error(response?.error || 'The item could not be saved.');
       }
       
       this.hideBookmarkModal();
-      await this.loadBookmarks(this.currentFolderId);
+      if (bookmarkId) await this.loadBookmarks(this.currentFolderId);
       
     } catch (error) {
       console.error('Failed to save bookmark:', error);

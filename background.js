@@ -326,6 +326,39 @@ class FastDialService {
     });
   }
   
+  async saveBookmark(url, title, parentId = null) {
+    const bookmarkUrl = String(url || '').trim();
+    const bookmarkTitle = String(title || '').trim();
+    if (!this.isValidUrl(bookmarkUrl) || !/^https?:\/\//i.test(bookmarkUrl)) throw new Error('Only valid HTTP and HTTPS pages can be saved to FastDial.');
+    if (!bookmarkTitle) throw new Error('Bookmark title cannot be empty.');
+    const targetFolderId = String(parentId || this.rootFolderId || '');
+    if (!targetFolderId) throw new Error('FastDial root folder is not available.');
+    const [targetFolder] = await chrome.bookmarks.get(targetFolderId);
+    if (!targetFolder || targetFolder.url) throw new Error('The selected FastDial folder does not exist.');
+
+    const created = await chrome.bookmarks.create({ parentId: targetFolderId, title: bookmarkTitle, url: bookmarkUrl });
+    this.reloadFastDialTabs();
+    console.log('FastDial bookmark created:', created.id, created.url);
+    return created;
+  }
+
+  async saveBookmarkToFolder(url, title, folderId) {
+    return this.saveBookmark(url, title, folderId);
+  }
+
+  async createFolder(title, parentId = null) {
+    const folderTitle = String(title || '').trim();
+    if (!folderTitle) throw new Error('Folder title cannot be empty.');
+    const targetFolderId = String(parentId || this.rootFolderId || '');
+    if (!targetFolderId) throw new Error('FastDial root folder is not available.');
+    const [targetFolder] = await chrome.bookmarks.get(targetFolderId);
+    if (!targetFolder || targetFolder.url) throw new Error('The selected FastDial folder does not exist.');
+
+    const created = await chrome.bookmarks.create({ parentId: targetFolderId, title: folderTitle });
+    this.reloadFastDialTabs();
+    return created;
+  }
+
   setupEventListeners() {
     chrome.action.onClicked.addListener((tab) => {
       this.handleExtensionClick();
@@ -344,10 +377,12 @@ class FastDialService {
       if (info.menuItemId.startsWith('save-to-')) {
         const folderId = info.menuItemId.replace('save-to-', '');
         // Р В Р’В Р РЋРЎСџР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В windowId Р В Р’В Р РЋРІР‚В tabId Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚вЂќР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В·Р В Р’В Р РЋРІР‚ВР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚вЂњР В Р’В Р РЋРІР‚Сћ Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В° Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚СњР В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљР’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚В
-        this.saveBookmarkToFolder(tab.url, tab.title, folderId, tab.windowId, tab.id);
+        this.saveBookmarkToFolder(tab.url, tab.title, folderId, tab.windowId, tab.id)
+          .catch(error => console.error('Failed to save page to FastDial folder:', error));
       } else if (info.menuItemId === 'save-to-fastdial-simple') {
         // Р В Р’В Р РЋРЎСџР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В windowId Р В Р’В Р РЋРІР‚В tabId Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚вЂќР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В·Р В Р’В Р РЋРІР‚ВР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚вЂњР В Р’В Р РЋРІР‚Сћ Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В° Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚СњР В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљР’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚В
-        this.saveBookmark(tab.url, tab.title, null, tab.windowId, tab.id);
+        this.saveBookmark(tab.url, tab.title, null, tab.windowId, tab.id)
+          .catch(error => console.error('Failed to save page to FastDial:', error));
       } else if (info.menuItemId === 'fastdial-capture-current') {
         if (!tab || !tab.url || !this.isValidUrl(tab.url)) {
           console.error('Screenshot menu clicked without a valid page tab:', tab);
@@ -375,43 +410,25 @@ class FastDialService {
           console.error('FastDial screenshot failed [' + stage + ']:', message);
         };
 
-        // The context-menu invocation grants activeTab for this page; no persistent site permission is needed.
+        const originPattern = new URL(screenshotUrl).origin + '/*';
         chrome.action.setBadgeBackgroundColor({ color: '#2563eb' });
         chrome.action.setBadgeText({ text: '...' });
-        const parsedScreenshotUrl = new URL(screenshotUrl);
-        const captureDelay = parsedScreenshotUrl.hostname === 'yandex.ru' && parsedScreenshotUrl.pathname.startsWith('/pogoda') ? 2800 : 500;
-        setTimeout(() => {
-          chrome.tabs.get(tab.id, currentTab => {
-            if (chrome.runtime.lastError || !currentTab || currentTab.status !== 'complete') {
-              failScreenshot('tab-not-ready', chrome.runtime.lastError ? chrome.runtime.lastError.message : 'Page did not finish loading.');
-              return;
-            }
-            if (currentTab.windowId !== tab.windowId || currentTab.url !== screenshotUrl) {
-              failScreenshot('tab-changed', 'The active page changed before screenshot capture.');
-              return;
-            }
-            chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 82 }, dataUrl => {
-              if (chrome.runtime.lastError) { failScreenshot('capture', chrome.runtime.lastError.message); return; }
-              if (!dataUrl || !dataUrl.startsWith('data:image/jpeg;base64,')) {
-                failScreenshot('capture', 'Chrome did not return a JPEG screenshot.');
-                return;
-              }
-              this.saveScreenshot(screenshotUrl, dataUrl).then(async () => {
-                const exactKey = screenshotStorageKey(screenshotUrl);
-                const normalizedKey = screenshotStorageKey(normalizeScreenshotUrl(screenshotUrl));
-                const keys = exactKey === normalizedKey ? [exactKey] : [exactKey, normalizedKey];
-                const stored = await chrome.storage.local.get(keys);
-                const verified = keys.some(key => typeof stored[key] === 'string' && stored[key].startsWith('data:image/jpeg;base64,') && stored[key].length > 1000);
-                if (!verified) throw new Error('JPEG screenshot was not found under exact or normalized URL key after save.');
-                chrome.action.setBadgeBackgroundColor({ color: '#16803c' });
-                chrome.action.setBadgeText({ text: 'OK' });
-                reportScreenshotResult('saved-verified', 'JPEG screenshot saved and verified in local storage.');
-                console.log('FastDial screenshot saved and verified:', screenshotUrl, keys);
-                this.reloadFastDialTabs();
-              }).catch(error => failScreenshot('save-or-verify', error));
-            });
-          });
-        }, captureDelay);
+        chrome.permissions.request({ origins: [originPattern] }, async granted => {
+          if (chrome.runtime.lastError || !granted) {
+            failScreenshot('permission', chrome.runtime.lastError?.message || 'Site access was not granted.');
+            return;
+          }
+          try {
+            await this.createScreenshotForUrl(screenshotUrl, 0, true, null, tab.windowId, tab.id);
+            chrome.action.setBadgeBackgroundColor({ color: '#16803c' });
+            chrome.action.setBadgeText({ text: 'OK' });
+            reportScreenshotResult('saved-verified', 'JPEG screenshot saved and verified in local storage.');
+            console.log('FastDial screenshot saved and verified:', screenshotUrl);
+            this.reloadFastDialTabs();
+          } catch (error) {
+            failScreenshot('capture-or-save', error);
+          }
+        });
       } else if (info.menuItemId === 'fastdial-options') {
         chrome.tabs.create({ url: 'options.html' });
       }
@@ -429,6 +446,9 @@ class FastDialService {
           // Р В Р’В Р В Р вЂ№Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В·Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†РІР‚С™Р’В¬Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ў Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р вЂ™Р’В°Р В Р’В Р РЋРІР‚СњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚В
           const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
           if (tab && tab.url && this.isValidUrl(tab.url)) {
+            const originPattern = new URL(tab.url).origin + '/*';
+            const granted = await chrome.permissions.request({ origins: [originPattern] });
+            if (!granted) throw new Error('Site permission was not granted for screenshot capture.');
             await this.createScreenshotForUrl(tab.url, 0, true, null, tab.windowId, tab.id);
           }
         } else if (command === 'fastdial-create-all-screenshots') {
@@ -462,6 +482,8 @@ class FastDialService {
   async createScreenshotForUrl(url, retryCount = 0, userInitiated = false, previousTabId = null, windowId = null, tabId = null) {
     const target = new URL(url);
     if (!['http:', 'https:'].includes(target.protocol)) throw new Error('Unsupported screenshot URL scheme.');
+    const hasHostPermission = await chrome.permissions.contains({ origins: [target.origin + '/*'] });
+    if (!hasHostPermission) throw new Error('Site permission is required before capturing this page.');
 
     let targetTabId = tabId;
     let targetWindowId = windowId;

@@ -51,6 +51,8 @@ if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry poi
 
 const newtabSource = fs.readFileSync(path.join(root, 'js/newtab.js'), 'utf8');
 const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
+const newtabCss = fs.readFileSync(path.join(root, 'css/newtab.css'), 'utf8');
+if (!newtabCss.includes('.modal-footer > .primary-btn,') || !newtabCss.includes('.modal-footer > .secondary-btn {') || !newtabCss.includes('width: 112px;') || !newtabCss.includes('height: 42px;') || !newtabCss.includes('margin: 0;')) fail('Add/Edit modal Save and Cancel buttons must have matching dimensions and no inherited top margin.');
 const donationSource = fs.readFileSync(path.join(root, 'js/donate-web.js'), 'utf8');
 if (!donationSource.includes('chrome.storage.local.get') || !donationSource.includes('chrome.runtime.getURL')) fail('Extension donation page must load the selected UI language from local storage and packaged locale files.');
 if (!donationSource.includes('chrome.storage.onChanged') || !donationSource.includes('changes.uiLanguage')) fail('Donation page must update immediately when the interface language changes.');
@@ -82,6 +84,15 @@ if (!newtabSource.includes("async getBookmarkUrlsRecursive(folderId)")) {
 }
 
 const backgroundSource = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
+if (!/async saveBookmark\(url, title, parentId = null\)/.test(backgroundSource) ||
+    !/async saveBookmarkToFolder\(url, title, folderId\)/.test(backgroundSource) ||
+    !/async createFolder\(title, parentId = null\)/.test(backgroundSource)) {
+  fail('Background bookmark and folder creation handlers must be implemented.');
+}
+if (!/const response = type === 'folder'[\s\S]*?if \(!response\?\.success\)/.test(newtabSource)) {
+  fail('The Add dialog must surface failed bookmark and folder creation responses.');
+}
+
 if (/chrome\\.omnibox|onInputEntered|Omnibox action/i.test(backgroundSource)) fail('Omnibox handler must be removed from the CWS build.');
 if (!backgroundSource.includes('async waitForTabComplete(tabId, timeoutMs = 60000)')) {
   fail('Temporary-tab screenshot capture requires a defined waitForTabComplete helper.');

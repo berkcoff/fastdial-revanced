@@ -609,3 +609,19 @@ body {
 }
 
 .donation-link{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 12px;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:19px;font-weight:700;transition:all .2s ease}.donation-link:hover{background:rgba(255,255,255,.32);transform:scale(1.06)}
+
+/* Keep the Add/Edit modal action buttons visually identical. */
+.modal-footer > .primary-btn,
+.modal-footer > .secondary-btn {
+    box-sizing: border-box;
+    width: 112px;
+    min-width: 112px;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
