@@ -370,7 +370,7 @@ class FastDialService {
     });
 
     // Р В Р’В Р РЋРІР‚С”Р В Р’В Р вЂ™Р’В±Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В±Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋРІР‚Сњ Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РІР‚С™Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р Р‹Р В Р РЏ Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚Сњ
-    chrome.contextMenus.onClicked.addListener((info, tab) => {
+    chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       console.log('Context menu clicked:', info.menuItemId, 'tab:', tab && tab.id, 'url:', tab && tab.url);
       
       // Р В Р’В Р РЋРІР‚С”Р В Р’В Р вЂ™Р’В±Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В±Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р вЂ™Р’Вµ Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р РЋРІР‚вЂќР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“ Р В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р Р‹Р В РІР‚в„–
@@ -410,16 +410,14 @@ class FastDialService {
           console.error('FastDial screenshot failed [' + stage + ']:', message);
         };
 
-        const originPattern = new URL(screenshotUrl).origin + '/*';
-        chrome.action.setBadgeBackgroundColor({ color: '#2563eb' });
-        chrome.action.setBadgeText({ text: '...' });
-        chrome.permissions.request({ origins: [originPattern] }, async granted => {
+        chrome.permissions.request({ origins: ['<all_urls>'] }, async granted => {
           if (chrome.runtime.lastError || !granted) {
-            failScreenshot('permission', chrome.runtime.lastError?.message || 'Site access was not granted.');
+            failScreenshot('permission', chrome.runtime.lastError?.message || 'All-sites screenshot permission was not granted.');
             return;
           }
           try {
-            await this.createScreenshotForUrl(screenshotUrl, 0, true, null, tab.windowId, tab.id);
+            // captureVisibleTab requires <all_urls> or activeTab; a per-origin grant is not sufficient.
+            await this.createScreenshotForUrl(screenshotUrl, 0, false, null, tab.windowId, tab.id);
             chrome.action.setBadgeBackgroundColor({ color: '#16803c' });
             chrome.action.setBadgeText({ text: 'OK' });
             reportScreenshotResult('saved-verified', 'JPEG screenshot saved and verified in local storage.');
@@ -443,12 +441,9 @@ class FastDialService {
     chrome.commands?.onCommand?.addListener(async (command) => {
       try {
         if (command === 'fastdial-create-screenshot') {
-          // Р В Р’В Р В Р вЂ№Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В·Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†РІР‚С™Р’В¬Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ў Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р вЂ™Р’В°Р В Р’В Р РЋРІР‚СњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚В
           const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
           if (tab && tab.url && this.isValidUrl(tab.url)) {
-            const originPattern = new URL(tab.url).origin + '/*';
-            const granted = await chrome.permissions.request({ origins: [originPattern] });
-            if (!granted) throw new Error('Site permission was not granted for screenshot capture.');
+            // The keyboard shortcut itself grants activeTab for the current tab.
             await this.createScreenshotForUrl(tab.url, 0, true, null, tab.windowId, tab.id);
           }
         } else if (command === 'fastdial-create-all-screenshots') {
@@ -482,7 +477,9 @@ class FastDialService {
   async createScreenshotForUrl(url, retryCount = 0, userInitiated = false, previousTabId = null, windowId = null, tabId = null) {
     const target = new URL(url);
     if (!['http:', 'https:'].includes(target.protocol)) throw new Error('Unsupported screenshot URL scheme.');
-    const hasHostPermission = await chrome.permissions.contains({ origins: [target.origin + '/*'] });
+    // A keyboard shortcut grants activeTab for its invoked tab; other flows require <all_urls>.
+    const hasActiveTabGrant = userInitiated && tabId !== null && tabId !== undefined;
+    const hasHostPermission = hasActiveTabGrant || await chrome.permissions.contains({ origins: ['<all_urls>'] });
     if (!hasHostPermission) throw new Error('Site permission is required before capturing this page.');
 
     let targetTabId = tabId;
@@ -676,7 +673,10 @@ class FastDialService {
         // Р В Р’В Р РЋРЎСџР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р Р‹Р В Р РЏР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В¶Р В Р’В Р РЋРІР‚СњР В Р Р‹Р РЋРІР‚Сљ Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚В Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р’В Р РЋР’В (Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚В Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°)
         const delay = this.settings.get('delayCreatingScreenshot') || 500;
         const captureDelay = Math.max(delay, 600);
-        const zoomFactor = this.settings.get('screenshotZoomFactor') || 1;
+        const screenshotUrl = new URL(url);
+        const isChromeWebStorePage = screenshotUrl.hostname === 'chromewebstore.google.com' || (screenshotUrl.hostname === 'chrome.google.com' && screenshotUrl.pathname.startsWith('/webstore'));
+        // Chrome blocks zoom/script-style operations on its extensions gallery; capture it at the current zoom.
+        const zoomFactor = isChromeWebStorePage ? 1 : (this.settings.get('screenshotZoomFactor') || 1);
         
         const applyCapture = () => {
           chrome.tabs.captureVisibleTab(windowId, { format: 'jpeg', quality: 72 }, (dataUrl) => {
@@ -1028,17 +1028,15 @@ class FastDialService {
             sendResponse({ success: false, error: error.message });
           }
           break;
-          
         case 'createScreenshot':
           try {
             const target = new URL(request.url);
             if (target.protocol !== 'http:' && target.protocol !== 'https:') {
               throw new Error('Unsupported screenshot URL scheme.');
             }
-            const originPattern = target.origin + '/*';
-            const hasAccess = await chrome.permissions.contains({ origins: [originPattern] });
+            const hasAccess = await chrome.permissions.contains({ origins: ['<all_urls>'] });
             if (!hasAccess) {
-              sendResponse({ success: false, error: 'Site permission is required before capturing this bookmark.' });
+              sendResponse({ success: false, error: 'The optional all-sites permission is required to capture bookmark screenshots.' });
               break;
             }
             await this.createScreenshotForUrl(target.href, 0, true);

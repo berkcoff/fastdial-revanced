@@ -853,9 +853,9 @@ class FastDialNewTab {
     }
   }
   
-  async requestScreenshotPermission(url = null) {
-    const origin = url ? new URL(url).origin + '/*' : '<all_urls>';
-    const granted = await chrome.permissions.request({ origins: [origin] });
+  async requestScreenshotPermission() {
+    // captureVisibleTab requires activeTab or the optional <all_urls> permission.
+    const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
     if (!granted) {
       this.showDragFeedback(this.t('permissionDenied'), 'error');
       return false;
@@ -865,7 +865,8 @@ class FastDialNewTab {
 
   async refreshScreenshot(url) {
     try {
-      if (!url || !await this.requestScreenshotPermission(url)) return;
+      if (!url) return;
+      if (!await this.requestScreenshotPermission()) return;
       this.showDragFeedback(this.t('refreshing') || this.t('refresh'), 'info');
       const result = await chrome.runtime.sendMessage({ action: 'createScreenshot', url });
       if (!result || !result.success) throw new Error(result?.error || 'Screenshot refresh failed');
