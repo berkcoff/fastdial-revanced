@@ -2,9 +2,9 @@
 
 Date: 2026-12-27
 Repository: C:\Users\evgeny\fastDial
-Reviewed version: 1.0.12
-GitHub release: v1.0.12
-Release base commit: 9d124f2 (one-time welcome implementation)
+Reviewed version: 1.0.13
+GitHub release: v1.0.13 (publication in progress)
+Release base commit: e28a47c6ef7f156f9b884fff891c10e7e4ddfd8a (v1.0.12 baseline)
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
 ## Remediation and implementation review
@@ -17,7 +17,7 @@ CWS status: not submitted; Developer Dashboard review remains outstanding.
 - topSites is optional and requested only for the explicit import action.
 - Broad tabs and scripting permissions are absent.
 - The unused Omnibox declaration/handler has been removed.
-- Genuine store screenshots are present: store-assets/screenshots/01-dashboard.png and 02-settings.png (1280×800 each).
+- Store screenshots are present: store-assets/screenshots/1.png, 2.png, and 3.png (1280x800 each); promotional tile: store-assets/promo-440x280.png (440x280).
 
 ## Permission assessment: optional <all_urls>
 
@@ -125,4 +125,13 @@ pm test: PASS. Packaging and live Chrome visual verification are pending.
 - The first-run state is stored locally; users who first open a nested folder still see the welcome on their first root visit.
 - Version synchronized in manifest.json, package.json, and package-lock.json.
 - npm test and npm run package are run as part of release preparation.
+- GitHub release is not a Chrome Web Store submission or approval.
+
+
+## v1.0.13 release
+
+- Replaced the previous store screenshot assets with three refreshed 1280x800 screenshots.
+- Retained the 440x280 promotional tile.
+- Synchronized manifest.json, package.json, and package-lock.json to version 1.0.13.
+- npm test and npm run package validation are recorded with this release.
 - GitHub release is not a Chrome Web Store submission or approval.

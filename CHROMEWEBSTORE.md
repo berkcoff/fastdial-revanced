@@ -1,5 +1,5 @@
 # Chrome Web Store preparation — FastDial Revanced
-Updated: 2026-12-27 | Reviewed release: v1.0.12
+Updated: 2026-12-27 | Reviewed release: v1.0.13
 
 ## Single purpose
 FastDial Revanced replaces Chrome's New Tab page with a visual dashboard for viewing and organizing Chrome bookmarks. Related features include nested bookmark folders, layout customization, local screenshots and page previews, and backup/restore. Search uses Chrome's Search API and the default search provider configured by the user.
@@ -78,12 +78,12 @@ Do not submit mockups or screenshots with fabricated feature states.
 - [ ] Set single purpose and Productivity category.
 - [ ] Upload at least one genuine 1280×800 or 640×400 screenshot.
 - [ ] Optionally upload the 440×280 promotional tile.
-- [ ] Upload the exact reviewed v1.0.12 ZIP.
+- [ ] Upload the exact reviewed v1.0.13 ZIP.
 - [ ] Review all warnings before submission.
 Dashboard account state and CWS submission status are not accessible from the local repository. A GitHub release is not a Chrome Web Store submission or approval.
 
 ## Build and verification
-Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.12-cws.zip before upload.
+Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.13-cws.zip before upload.
 
 ## Version history
 - 1.0.6 — previously published GitHub release; unchanged.
@@ -125,3 +125,9 @@ The extension UI currently includes English, Russian, Spanish, Brazilian Portugu
 - Chrome-native context-menu, command, and manifest strings use the same catalogs through chrome.i18n.
 - The previous independent Settings and donation translation scripts have been removed.
 - privacy.html is intentionally English-only.
+
+
+## v1.0.13 release notes
+- Refresh the Chrome Web Store screenshot set with three genuine 1280x800 captures.
+- Retain the 440x280 promotional tile.
+- Synchronize package, manifest, and lockfile version to 1.0.13.
