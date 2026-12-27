@@ -1,10 +1,10 @@
 # FastDial Revanced — Chrome Web Store audit
 
-Date: 2026-12-26
+Date: 2026-12-27
 Repository: C:\Users\evgeny\fastDial
-Reviewed version: 1.0.11
-GitHub release: v1.0.11
-Release base commit: 61011ee3789774681206d43d36b42fcac3554532
+Reviewed version: 1.0.12
+GitHub release: v1.0.12
+Release base commit: 9d124f2 (one-time welcome implementation)
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
 ## Remediation and implementation review
@@ -116,4 +116,13 @@ pm test: PASS. Packaging and live Chrome visual verification are pending.
 - Removed the obsolete Apps bar setting from Settings and popup; Settings branding uses the extension icon.
 - Version synchronized in manifest.json, package.json, and package-lock.json.
 - npm test and npm run package passed; release ZIP verification details are recorded with the GitHub release.
+- GitHub release is not a Chrome Web Store submission or approval.
+
+
+## v1.0.12 release
+
+- Welcome message is limited to the first visit to an empty root dashboard and is not shown when creating or opening empty folders.
+- The first-run state is stored locally; users who first open a nested folder still see the welcome on their first root visit.
+- Version synchronized in manifest.json, package.json, and package-lock.json.
+- npm test and npm run package are run as part of release preparation.
 - GitHub release is not a Chrome Web Store submission or approval.
