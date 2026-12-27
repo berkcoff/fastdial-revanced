@@ -51,6 +51,12 @@ if (manifest.options_page !== manifest.options_ui?.page) fail('Options entry poi
 
 const newtabSource = fs.readFileSync(path.join(root, 'js/newtab.js'), 'utf8');
 const newtabHtml = fs.readFileSync(path.join(root, 'newtab.html'), 'utf8');
+if (!newtabSource.includes("chrome.storage.local.get('fdWelcomeMessageShown')") ||
+    !newtabSource.includes("String(this.currentFolderId) === String(this.rootFolderId || '')") ||
+    !newtabSource.includes('await this.initUI();')) {
+  fail('The welcome message must be shown only once on the empty root dashboard, never in newly created folders.');
+}
+
 const newtabCss = fs.readFileSync(path.join(root, 'css/newtab.css'), 'utf8');
 if (!newtabCss.includes('.modal-footer > .primary-btn,') || !newtabCss.includes('.modal-footer > .secondary-btn {') || !newtabCss.includes('width: 112px;') || !newtabCss.includes('height: 42px;') || !newtabCss.includes('margin: 0;')) fail('Add/Edit modal Save and Cancel buttons must have matching dimensions and no inherited top margin.');
 const donationSource = fs.readFileSync(path.join(root, 'js/donate-web.js'), 'utf8');

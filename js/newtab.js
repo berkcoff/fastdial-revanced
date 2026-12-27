@@ -26,6 +26,7 @@ class FastDialNewTab {
     this.bookmarks = [];
     this.currentContextBookmark = null;
     this.currentFolderId = this.getCurrentFolderId();
+    this.showWelcomeForSession = false;
     this.folderStack = [];
     this.init();
   }
@@ -44,7 +45,7 @@ class FastDialNewTab {
     await this.loadBookmarks();
     
     // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј UI
-    this.initUI();
+    await this.initUI();
     
     // РќР°СЃС‚СЂР°РёРІР°РµРј РѕР±СЂР°Р±РѕС‚С‡РёРєРё СЃРѕР±С‹С‚РёР№
     this.setupEventListeners();
@@ -84,19 +85,33 @@ class FastDialNewTab {
     }
   }
   
-  initUI() {
+  async initUI() {
     const welcomeMessage = document.getElementById('welcomeMessage');
     const bookmarksGrid = document.getElementById('bookmarksGrid');
-    
-    if (this.bookmarks.length === 0) {
-      welcomeMessage.style.display = 'block';
-      bookmarksGrid.style.display = 'none';
-    } else {
-      welcomeMessage.style.display = 'none';
-      bookmarksGrid.style.display = 'grid';
+    const isRootFolder = !this.currentFolderId ||
+      String(this.currentFolderId) === String(this.rootFolderId || '');
+    let showWelcome = isRootFolder && this.showWelcomeForSession && this.bookmarks.length === 0;
+
+    if (isRootFolder && !this.showWelcomeForSession) {
+      try {
+        const state = await chrome.storage.local.get('fdWelcomeMessageShown');
+        if (!state.fdWelcomeMessageShown) {
+          this.showWelcomeForSession = this.bookmarks.length === 0;
+          showWelcome = this.showWelcomeForSession;
+          // Persist the first root-dashboard visit, but keep the message visible in this tab.
+          await chrome.storage.local.set({ fdWelcomeMessageShown: true });
+        }
+      } catch (error) {
+        console.warn('Unable to read first-run welcome state:', error);
+        this.showWelcomeForSession = this.bookmarks.length === 0;
+        showWelcome = this.showWelcomeForSession;
+      }
     }
+
+    welcomeMessage.style.display = showWelcome ? 'block' : 'none';
+    bookmarksGrid.style.display = showWelcome ? 'none' : 'grid';
   }
-  
+
   /**
    * РЎРѕР·РґР°РµС‚ СЃРєСЂРёРЅС€РѕС‚С‹ РґР»СЏ РІСЃРµС… Р·Р°РєР»Р°РґРѕРє, Сѓ РєРѕС‚РѕСЂС‹С… РёС… РЅРµС‚
    * РСЃРїРѕР»СЊР·СѓРµС‚ batch processing СЃ РѕРіСЂР°РЅРёС‡РµРЅРёРµРј РЅР° РєРѕР»РёС‡РµСЃС‚РІРѕ РѕРґРЅРѕРІСЂРµРјРµРЅРЅС‹С… Р·Р°РїСЂРѕСЃРѕРІ
@@ -208,7 +223,7 @@ class FastDialNewTab {
       grid.appendChild(bookmarkElement);
     }
     
-    this.initUI();
+    await this.initUI();
     
     // Screenshots are created only after an explicit user action.
     if (!this.storageChangeListenerAdded) {
