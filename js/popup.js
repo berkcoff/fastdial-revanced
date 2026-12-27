@@ -5,7 +5,6 @@ class FastDialPopup {
     this.settings = {
       quantityX: 6,
       maxPageWidth: 90,
-      showAppsBar: true,
       openLinksInNewTab: false
     };
     this.i18n = FD_I18N.en;
@@ -32,17 +31,15 @@ class FastDialPopup {
 
   async loadSettings() {
     const data = await chrome.storage.local.get([
-      'quantityX', 'maxPageWidth', 'showAppsBar', 'openLinksInNewTab'
+      'quantityX', 'maxPageWidth', 'openLinksInNewTab'
     ]);
     this.settings = {
       quantityX: Number(data.quantityX) || 6,
       maxPageWidth: Number(data.maxPageWidth) || 90,
-      showAppsBar: data.showAppsBar !== false,
       openLinksInNewTab: !!data.openLinksInNewTab
     };
     document.getElementById('columns').value = this.settings.quantityX;
     document.getElementById('pageWidth').value = this.settings.maxPageWidth;
-    document.getElementById('showAppsBar').checked = this.settings.showAppsBar;
     document.getElementById('openLinksInNewTab').checked = this.settings.openLinksInNewTab;
     this.updateRangeLabels();
   }
@@ -60,10 +57,6 @@ class FastDialPopup {
       this.updateRangeLabels();
     });
     pageWidth.addEventListener('change', () => this.saveSettings());
-    document.getElementById('showAppsBar').addEventListener('change', (event) => {
-      this.settings.showAppsBar = event.target.checked;
-      this.saveSettings();
-    });
     document.getElementById('openLinksInNewTab').addEventListener('change', (event) => {
       this.settings.openLinksInNewTab = event.target.checked;
       this.saveSettings();

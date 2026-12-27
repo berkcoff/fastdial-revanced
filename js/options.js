@@ -10,7 +10,6 @@ class FastDialOptions {
       screenshotQuality: 4,
       
       // Настройки отображения
-      showAppsBar: true,
       hideAppsBarScroll: false,
       showBackLink: true,
       showPlusButton: true,
@@ -68,7 +67,6 @@ class FastDialOptions {
     document.getElementById('screenshotQuality').value = this.settings.screenshotQuality;
     
     // Настройки отображения
-    document.getElementById('showAppsBar').checked = this.settings.showAppsBar;
     document.getElementById('hideAppsBarScroll').checked = this.settings.hideAppsBarScroll;
     document.getElementById('showBackLink').checked = this.settings.showBackLink;
     document.getElementById('showPlusButton').checked = this.settings.showPlusButton;
@@ -122,7 +120,6 @@ class FastDialOptions {
         screenshotQuality: parseInt(document.getElementById('screenshotQuality').value),
         
         // Настройки отображения
-        showAppsBar: document.getElementById('showAppsBar').checked,
         hideAppsBarScroll: document.getElementById('hideAppsBarScroll').checked,
         showBackLink: document.getElementById('showBackLink').checked,
         showPlusButton: document.getElementById('showPlusButton').checked,
@@ -180,7 +177,6 @@ class FastDialOptions {
           maxPageWidth: 90,
           st_thumbIndent: 15,
           screenshotQuality: 4,
-          showAppsBar: true,
           hideAppsBarScroll: false,
           showBackLink: true,
           showPlusButton: true,
