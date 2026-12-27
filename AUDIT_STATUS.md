@@ -2,9 +2,9 @@
 
 Date: 2026-12-26
 Repository: C:\Users\evgeny\fastDial
-Reviewed version: 1.0.10
-GitHub release: v1.0.10
-Release base commit: d75eea4173e2207198a075b9ef02335e0f32d750
+Reviewed version: 1.0.11
+GitHub release: v1.0.11
+Release base commit: 61011ee3789774681206d43d36b42fcac3554532
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
 ## Remediation and implementation review
@@ -108,3 +108,12 @@ The live HTTPS URL was checked for HTTP 200 and for the Limited Use statement, u
 l-NL fall back to English.
 -
 pm test: PASS. Packaging and live Chrome visual verification are pending.
+
+
+## v1.0.11 release
+
+- Removed redundant screenshot-storage disclosure text from New Tab and popup; retained the bulk screenshot permission notice.
+- Removed the obsolete Apps bar setting from Settings and popup; Settings branding uses the extension icon.
+- Version synchronized in manifest.json, package.json, and package-lock.json.
+- npm test and npm run package passed; release ZIP verification details are recorded with the GitHub release.
+- GitHub release is not a Chrome Web Store submission or approval.

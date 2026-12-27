@@ -1,5 +1,5 @@
 # Chrome Web Store preparation — FastDial Revanced
-Updated: 2026-12-26 | Reviewed release: v1.0.10
+Updated: 2026-12-26 | Reviewed release: v1.0.11
 
 ## Single purpose
 FastDial Revanced replaces Chrome's New Tab page with a visual dashboard for viewing and organizing Chrome bookmarks. Related features include nested bookmark folders, layout customization, local screenshots and page previews, and backup/restore. Search uses Chrome's Search API and the default search provider configured by the user.
@@ -78,12 +78,12 @@ Do not submit mockups or screenshots with fabricated feature states.
 - [ ] Set single purpose and Productivity category.
 - [ ] Upload at least one genuine 1280×800 or 640×400 screenshot.
 - [ ] Optionally upload the 440×280 promotional tile.
-- [ ] Upload the exact reviewed v1.0.10 ZIP.
+- [ ] Upload the exact reviewed v1.0.11 ZIP.
 - [ ] Review all warnings before submission.
 Dashboard account state and CWS submission status are not accessible from the local repository. A GitHub release is not a Chrome Web Store submission or approval.
 
 ## Build and verification
-Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.10-cws.zip before upload.
+Run npm test and npm run package. The package builder validates the manifest version, required/optional permissions, Limited Use statement, JavaScript syntax, and required extension resources. Inspect dist/fastdial-revanced-1.0.11-cws.zip before upload.
 
 ## Version history
 - 1.0.6 — previously published GitHub release; unchanged.
@@ -95,6 +95,12 @@ Run npm test and npm run package. The package builder validates the manifest ver
 - Preserve the FastDial dashboard when opening bookmark tiles in a new tab; use Chrome's tabs API rather than a delayed popup.
 - Add localized folder breadcrumb navigation and a consistent Back action for nested folders.
 - Keep the CWS package contents and permission model aligned with the reviewed v1.0.8 baseline.
+
+
+## v1.0.11 release notes
+- Remove redundant screenshot-storage disclosure text from the New Tab page and popup; retain the separate notice explaining optional broad access for bulk screenshot actions.
+- Remove the obsolete Apps bar setting from Settings and popup; replace the Settings lettermark with the extension icon.
+- Validate the updated package and localized UI resources before publication.
 
 
 ## v1.0.10 release notes
