@@ -3,7 +3,7 @@
 Date: 2026-12-27
 Repository: C:\Users\evgeny\fastDial
 Reviewed version: 1.0.13
-GitHub release: v1.0.13 (publication in progress)
+GitHub release: v1.0.13
 Release base commit: e28a47c6ef7f156f9b884fff891c10e7e4ddfd8a (v1.0.12 baseline)
 CWS status: not submitted; Developer Dashboard review remains outstanding.
 
@@ -135,3 +135,7 @@ pm test: PASS. Packaging and live Chrome visual verification are pending.
 - Synchronized manifest.json, package.json, and package-lock.json to version 1.0.13.
 - npm test and npm run package validation are recorded with this release.
 - GitHub release is not a Chrome Web Store submission or approval.
+
+- Published GitHub Release: https://github.com/berkcoff/fastdial-revanced/releases/tag/v1.0.13
+- Chrome Web Store package SHA-256: C528127B87F4C8F6F5CFC4E9EDAD254129A990A63AB39C0A8A90889FC31F8A56.
+- Store assets ZIP SHA-256: 4D798BD238770D5B054A1EA1B3B571D7344EDC661ECF5B848506D47DE2952C7E.
